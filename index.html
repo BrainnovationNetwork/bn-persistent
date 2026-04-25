@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1B365D">
+<title>Persistent Pain - Brainnovation Network</title>
+<style>
+:root{
+  --bn-navy:#1B365D;
+  --bn-navy-2:#0F2240;
+  --bn-blue:#407EC9;
+  --bn-light-blue:#8BD3E6;
+  --bn-teal:#6DCDB8;
+  --bn-gold:#F1B434;
+  --bn-pink:#E06287;
+  --bn-text:#1B365D;
+  --bn-muted:#5a6a82;
+  --bn-bg:#eef2f8;
+  --bn-card:#ffffff;
+  --bn-border:rgba(27,54,93,.10);
+  --radius:22px;
+  --radius-sm:14px;
+  --ease-spring:cubic-bezier(.34,1.4,.5,1);
+  --ease-out-quint:cubic-bezier(.22,1,.36,1);
+  --ease-in-quart:cubic-bezier(.5,0,.75,0);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bn-bg);color:var(--bn-text);
+  font-family:'Inter','Montserrat',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  min-height:100vh;
+  background:
+    radial-gradient(80% 60% at 100% 0%, rgba(64,126,201,.18), transparent 60%),
+    radial-gradient(70% 60% at 0% 100%, rgba(141,211,230,.20), transparent 55%),
+    radial-gradient(60% 50% at 50% 50%, rgba(109,205,184,.10), transparent 60%),
+    linear-gradient(180deg, #eaf0fa 0%, #e9eef8 35%, #f0f4fb 100%);
+  background-attachment:fixed;
+}
+.wrap{max-width:880px;margin:0 auto;padding:24px 22px 60px;position:relative}
+
+/* ---- header ---- */
+header.site{
+  display:flex;align-items:center;gap:14px;padding:10px 18px;margin-bottom:18px;
+  background:rgba(255,255,255,.55);
+  backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:18px;
+  box-shadow:0 8px 28px rgba(27,54,93,.08), inset 0 1px 0 rgba(255,255,255,.7);
+}
+.bn-logo{display:block;height:auto;width:auto;max-width:140px;max-height:34px;flex-shrink:0;
+  transition:transform 420ms var(--ease-spring), filter 220ms ease}
+.bn-logo.pulse{animation:logoPulse 700ms var(--ease-spring)}
+@keyframes logoPulse{
+  0%{transform:scale(1)}
+  35%{transform:scale(1.07);filter:drop-shadow(0 4px 14px rgba(64,126,201,.35))}
+  100%{transform:scale(1);filter:drop-shadow(0 0 0 transparent)}
+}
+header.site .title{color:var(--bn-navy);font-weight:700;font-size:14px;letter-spacing:.02em;flex:1}
+header.site .badge{font-size:11px;font-weight:700;color:var(--bn-blue);background:rgba(64,126,201,.10);padding:5px 10px;border-radius:99px;letter-spacing:.06em;text-transform:uppercase}
+
+h1{font-size:30px;line-height:1.2;margin:0 0 6px;color:var(--bn-navy);font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;margin:0 0 10px;color:var(--bn-navy);font-weight:700;letter-spacing:-.005em}
+h3{font-size:17px;margin:14px 0 8px;color:var(--bn-navy);font-weight:600}
+p{margin:0 0 14px}
+.lede{color:var(--bn-muted);margin:0 0 18px;font-size:15px;line-height:1.6}
+.tagline{font-style:italic;color:var(--bn-blue);font-size:16px;margin:0 0 20px;font-weight:500}
+
+/* ---- progress (modules) ---- */
+.progress-wrap{display:flex;align-items:center;gap:14px;margin:6px 0 18px;padding:14px 18px;
+  background:rgba(255,255,255,.55);backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.55);border-radius:14px;
+  box-shadow:0 4px 14px rgba(27,54,93,.05);
+}
+.progress-track{flex:1;height:6px;background:rgba(27,54,93,.12);border-radius:99px;overflow:hidden;position:relative}
+.progress-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--bn-blue),var(--bn-light-blue));border-radius:99px;width:0%;transition:width 700ms var(--ease-spring);box-shadow:0 0 12px rgba(64,126,201,.4)}
+.progress-text{font-size:11px;font-weight:800;color:var(--bn-muted);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+
+/* ---- stage and modules ---- */
+.module-stage{position:relative;transition:height 460ms var(--ease-out-quint);will-change:height}
+.module-stage.measuring{transition:none}
+.module{
+  position:absolute;top:0;left:0;width:100%;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(28px) saturate(170%);
+  -webkit-backdrop-filter:blur(28px) saturate(170%);
+  border:1px solid rgba(255,255,255,.6);
+  border-radius:var(--radius);
+  padding:38px 34px 32px;
+  box-shadow:
+    0 1px 2px rgba(27,54,93,.04),
+    0 8px 24px rgba(27,54,93,.07),
+    0 32px 80px rgba(27,54,93,.08),
+    inset 0 1px 0 rgba(255,255,255,.85);
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(18px) scale(.97);
+  filter:blur(0);
+  transition:
+    opacity 280ms var(--ease-in-quart),
+    transform 280ms var(--ease-in-quart),
+    filter 220ms var(--ease-in-quart);
+  will-change:opacity,transform,filter;
+}
+.module::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(110% 70% at 50% -8%,rgba(64,126,201,.10),transparent 55%);
+  opacity:.7;
+}
+.module.active{
+  position:relative;
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0) scale(1);
+  filter:blur(0);
+  transition:
+    opacity 540ms var(--ease-spring) 80ms,
+    transform 620ms var(--ease-spring) 80ms,
+    filter 220ms var(--ease-out-quint) 80ms;
+}
+.module.exiting-forward{
+  opacity:0;
+  transform:translateY(-18px) scale(.96);
+  filter:blur(8px);
+  transition:opacity 240ms var(--ease-in-quart),transform 280ms var(--ease-in-quart),filter 240ms var(--ease-in-quart);
+}
+.module.exiting-back{
+  opacity:0;
+  transform:translateY(18px) scale(.96);
+  filter:blur(8px);
+  transition:opacity 240ms var(--ease-in-quart),transform 280ms var(--ease-in-quart),filter 240ms var(--ease-in-quart);
+}
+.module.entering-back{transform:translateY(-18px) scale(.97)}
+.module.stale{display:none !important}
+.module.shake{animation:shake 360ms var(--ease-out-quint)}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* staggered children */
+.module.active > .module-body > *{
+  animation:moduleChild 620ms var(--ease-spring) backwards;
+}
+.module.active > .module-body > *:nth-child(1){animation-delay:140ms}
+.module.active > .module-body > *:nth-child(2){animation-delay:200ms}
+.module.active > .module-body > *:nth-child(3){animation-delay:260ms}
+.module.active > .module-body > *:nth-child(4){animation-delay:320ms}
+.module.active > .module-body > *:nth-child(5){animation-delay:380ms}
+.module.active > .module-body > *:nth-child(6){animation-delay:440ms}
+.module.active > .module-body > *:nth-child(7){animation-delay:500ms}
+@keyframes moduleChild{0%{opacity:0;transform:translateY(18px) scale(.97);filter:blur(4px)}60%{opacity:1;transform:translateY(-2px) scale(1.005);filter:blur(0)}100%{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+
+.mod-num{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--bn-blue);letter-spacing:.12em;text-transform:uppercase;background:rgba(64,126,201,.10);padding:6px 12px;border-radius:99px;margin-bottom:14px}
+.mod-num .dot{width:6px;height:6px;background:var(--bn-blue);border-radius:50%;box-shadow:0 0 8px rgba(64,126,201,.6)}
+.mod-title{font-size:24px;font-weight:700;color:var(--bn-navy);line-height:1.3;margin-bottom:10px;letter-spacing:-.005em}
+.mod-objective{color:var(--bn-muted);font-size:14px;font-weight:500;margin-bottom:22px;padding-left:14px;border-left:3px solid var(--bn-blue)}
+.module-body{position:relative;z-index:1}
+.body-text{font-size:16px;line-height:1.65;color:#293b54;margin-bottom:22px}
+.body-text p{margin-bottom:14px}
+.body-text p{margin:0 0 14px;font-size:16px;line-height:1.65;color:#293b54}
+.body-text p:last-child{margin-bottom:0}
+.body-text .body-heading{font-size:15px;font-weight:800;color:var(--bn-navy);text-transform:uppercase;letter-spacing:.06em;margin:24px 0 12px;padding-left:14px;border-left:3px solid var(--bn-blue)}
+.body-text .body-heading:first-child{margin-top:0}
+.body-text .body-quote{margin:18px 0;padding:18px 22px 18px 24px;background:linear-gradient(135deg,rgba(64,126,201,.08),rgba(141,211,230,.10));border-left:4px solid var(--bn-blue);border-radius:0 14px 14px 0;font-size:17px;line-height:1.55;font-weight:600;font-style:italic;color:var(--bn-navy);position:relative}
+.body-text .body-quote::before{content:\"\201C\";position:absolute;top:-12px;left:14px;font-size:48px;color:var(--bn-blue);font-family:Georgia,serif;line-height:1;background:var(--bn-card);padding:0 6px}
+.body-text .body-list,.body-text .body-list-num{margin:14px 0 18px;padding-left:0;list-style:none}
+.body-text .body-list li,.body-text .body-list-num li{position:relative;padding:6px 0 6px 30px;font-size:15.5px;line-height:1.6;color:#293b54;border-bottom:1px solid rgba(64,126,201,.08)}
+.body-text .body-list li:last-child,.body-text .body-list-num li:last-child{border-bottom:0}
+.body-text .body-list li::before{content:\"\";position:absolute;left:8px;top:14px;width:8px;height:8px;border-radius:50%;background:var(--bn-blue);box-shadow:0 0 0 3px rgba(64,126,201,.15)}
+.body-text .body-list-num{counter-reset:bn-step}
+.body-text .body-list-num li{counter-increment:bn-step;padding-left:42px}
+.body-text .body-list-num li::before{content:counter(bn-step);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--bn-blue),var(--bn-light-blue));color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(64,126,201,.30)}
+.body-text strong{font-weight:700;color:var(--bn-navy);background:linear-gradient(180deg,transparent 60%,rgba(241,180,52,.30) 60%);padding:0 2px}
+
+/* ---- key facts callout ---- */
+.key-facts{background:linear-gradient(135deg,rgba(64,126,201,.08),rgba(141,211,230,.10));border-left:4px solid var(--bn-blue);padding:16px 18px 12px;border-radius:0 14px 14px 0;margin:18px 0}
+.key-facts h4{font-size:11px;font-weight:800;color:var(--bn-blue);letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
+.key-facts ul{margin:0;padding-left:18px}
+.key-facts li{margin:0 0 8px;font-size:14px;color:#34465f}
+.key-facts li:last-child{margin-bottom:0}
+
+/* ---- myth callout ---- */
+.myth-card{background:linear-gradient(135deg,rgba(241,180,52,.08),rgba(224,98,135,.06));border:1px solid rgba(241,180,52,.30);border-radius:14px;padding:16px 18px;margin:18px 0;position:relative}
+.myth-card::before{content:"\2728";position:absolute;top:-12px;left:14px;background:var(--bn-card);padding:0 6px;font-size:18px}
+.myth-card h4{font-size:11px;font-weight:800;color:#a17500;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.myth-card p{margin:0;font-size:14px;color:#5a4a25}
+
+/* clinician note callout */
+.clinician-note{background:linear-gradient(135deg,rgba(64,126,201,.06),rgba(109,205,184,.08));border:1px solid rgba(64,126,201,.25);border-left:4px solid var(--bn-blue);border-radius:0 14px 14px 0;padding:16px 18px;margin:18px 0;position:relative}
+.clinician-note::before{content:"\2695\FE0F";position:absolute;top:-12px;left:14px;background:var(--bn-card);padding:0 6px;font-size:16px}
+.clinician-note h4{font-size:11px;font-weight:800;color:var(--bn-navy);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.clinician-note p{margin:0;font-size:13.5px;color:#34465f;line-height:1.55}
+
+/* ---- citations toggle ---- */
+.citations{margin-top:18px;font-size:12px}
+.citations summary{cursor:pointer;font-weight:600;color:var(--bn-muted);font-size:12px;letter-spacing:.05em;text-transform:uppercase;list-style:none;display:inline-flex;align-items:center;gap:6px}
+.citations summary::-webkit-details-marker{display:none}
+.citations summary::before{content:"\203A";display:inline-block;transition:transform .25s var(--ease-out-quint);font-weight:800}
+.citations[open] summary::before{transform:rotate(90deg)}
+.citations ol{margin:8px 0 0;padding-left:18px;color:var(--bn-muted);line-height:1.5}
+.citations li{margin-bottom:6px;font-size:11px}
+
+/* ---- nav ---- */
+.module-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;padding:12px 16px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.55);border-radius:14px}
+.btn{
+  appearance:none;border:0;background:var(--bn-navy);color:#fff;font-weight:600;
+  padding:13px 22px;border-radius:12px;font-size:15px;cursor:pointer;
+  font-family:inherit;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  transition:background 200ms var(--ease-out-quint),transform 200ms var(--ease-spring),box-shadow 200ms var(--ease-out-quint);
+  box-shadow:0 4px 14px rgba(27,54,93,.18);
+}
+.btn:hover{background:#142844;transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,54,93,.28)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn:disabled{background:#9aa5b8;cursor:not-allowed;transform:none;box-shadow:none;opacity:.65}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--bn-navy);border:1.5px solid rgba(27,54,93,.15);box-shadow:0 2px 8px rgba(27,54,93,.06)}
+.btn.ghost:hover{background:rgba(255,255,255,.95);border-color:var(--bn-blue)}
+.btn.ghost-hidden{visibility:hidden}
+.btn .arrow{font-size:18px;line-height:1}
+
+/* ---- click ripple ---- */
+.click-ripple{
+  position:fixed;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(64,126,201,.50) 0%,rgba(64,126,201,.18) 35%,rgba(64,126,201,0) 70%);
+  transform:translate(-50%,-50%) scale(0);
+  animation:clickRipple 700ms var(--ease-out-quint) forwards;
+  z-index:9999;
+  width:140px;height:140px;
+}
+@keyframes clickRipple{0%{transform:translate(-50%,-50%) scale(.1);opacity:1}80%{opacity:.3}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
+
+/* ---- interactivity components ---- */
+
+/* reveal_cards */
+.reveal-stack{display:grid;gap:12px;margin:14px 0}
+.reveal-card{
+  position:relative;background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1.5px solid rgba(64,126,201,.20);border-radius:14px;
+  padding:18px 20px;cursor:pointer;text-align:left;font-family:inherit;
+  transition:transform 280ms var(--ease-spring),box-shadow 280ms var(--ease-out-quint),border-color 220ms ease,background 220ms ease;
+  overflow:hidden;
+}
+.reveal-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(27,54,93,.12);border-color:var(--bn-blue)}
+.reveal-card .reveal-front{font-weight:600;color:var(--bn-navy);font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.reveal-card .reveal-front::after{content:"+";font-size:22px;color:var(--bn-blue);font-weight:300;transition:transform .35s var(--ease-spring)}
+.reveal-card[data-revealed="true"] .reveal-front::after{transform:rotate(45deg)}
+.reveal-card .reveal-back{
+  font-size:14px;color:#3b4f6e;margin-top:0;max-height:0;overflow:hidden;
+  transition:max-height 460ms var(--ease-out-quint),margin-top 280ms ease,opacity 320ms ease;
+  opacity:0;
+}
+.reveal-card[data-revealed="true"]{background:rgba(255,255,255,.92);border-color:var(--bn-blue);box-shadow:0 8px 22px rgba(64,126,201,.18)}
+.reveal-card[data-revealed="true"] .reveal-back{max-height:600px;margin-top:12px;opacity:1}
+
+/* before_after */
+.before-after{margin:14px 0}
+.ba-tabs{display:inline-flex;background:rgba(27,54,93,.06);border-radius:99px;padding:4px;margin-bottom:14px;gap:0}
+.ba-tab{appearance:none;border:0;background:transparent;color:var(--bn-muted);font-weight:600;padding:8px 18px;border-radius:99px;cursor:pointer;font-family:inherit;font-size:14px;transition:all 280ms var(--ease-spring)}
+.ba-tab.active{background:var(--bn-navy);color:#fff;box-shadow:0 4px 12px rgba(27,54,93,.25)}
+.ba-panels{position:relative;min-height:120px}
+.ba-panel{
+  position:absolute;inset:0;background:rgba(255,255,255,.65);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid rgba(64,126,201,.18);border-radius:14px;padding:18px 20px;
+  opacity:0;pointer-events:none;transform:translateY(8px);
+  transition:opacity 320ms var(--ease-out-quint),transform 380ms var(--ease-spring);
+}
+.ba-panel.active{position:relative;opacity:1;pointer-events:auto;transform:translateY(0)}
+.ba-panel h5{font-size:13px;font-weight:800;color:var(--bn-blue);text-transform:uppercase;letter-spacing:.08em;margin:0 0 8px}
+.ba-panel p{font-size:14px;color:#34465f;margin:0 0 8px;line-height:1.6}
+
+/* diagram_click */
+.diagram{position:relative;background:rgba(255,255,255,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(64,126,201,.18);border-radius:16px;padding:20px;margin:14px 0;min-height:280px}
+.diagram-svg{width:100%;height:auto;display:block}
+.diagram-hotspot{cursor:pointer;transition:transform 280ms var(--ease-spring),filter 280ms ease}
+.diagram-hotspot:hover{filter:drop-shadow(0 0 8px rgba(64,126,201,.6))}
+.diagram-hotspot.active{filter:drop-shadow(0 0 12px rgba(64,126,201,.9))}
+.diagram-info{margin-top:12px;padding:14px 16px;background:rgba(64,126,201,.08);border-left:3px solid var(--bn-blue);border-radius:0 12px 12px 0;font-size:14px;color:#34465f;min-height:56px;transition:background 280ms ease}
+.diagram-info strong{color:var(--bn-navy)}
+
+/* drag_match */
+.drag-match{margin:14px 0}
+.dm-instruction{font-size:13px;color:var(--bn-muted);margin-bottom:14px;font-style:italic}
+.dm-board{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dm-col{background:rgba(255,255,255,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(64,126,201,.15);border-radius:14px;padding:16px;min-height:60px}
+.dm-col h5{font-size:11px;font-weight:800;color:var(--bn-blue);text-transform:uppercase;letter-spacing:.08em;margin:0 0 10px}
+.dm-item{padding:10px 14px;background:rgba(255,255,255,.85);border:1.5px solid rgba(64,126,201,.18);border-radius:10px;margin-bottom:8px;cursor:grab;font-size:14px;color:var(--bn-navy);font-weight:500;user-select:none;transition:transform 200ms var(--ease-spring),box-shadow 200ms ease,border-color 200ms ease}
+.dm-item:active{cursor:grabbing}
+.dm-item.dragging{opacity:.5;transform:scale(.97)}
+.dm-item.matched{background:rgba(109,205,184,.18);border-color:var(--bn-teal);color:#0e5240}
+.dm-slot{padding:14px 16px;background:rgba(64,126,201,.04);border:1.5px dashed rgba(64,126,201,.30);border-radius:10px;margin-bottom:8px;min-height:48px;display:flex;align-items:center;font-size:14px;color:var(--bn-muted);transition:all 200ms ease}
+.dm-slot.over{background:rgba(64,126,201,.10);border-color:var(--bn-blue);border-style:solid}
+.dm-slot.filled{border-style:solid;border-color:var(--bn-teal);background:rgba(109,205,184,.10);color:var(--bn-navy);font-weight:500}
+.dm-slot .dm-target{display:block;font-size:13px;color:var(--bn-muted);margin-bottom:4px;font-style:italic}
+.dm-feedback{margin-top:14px;padding:12px 16px;border-radius:12px;font-size:14px;font-weight:500;display:none}
+.dm-feedback.success{display:block;background:rgba(109,205,184,.18);border-left:3px solid var(--bn-teal);color:#0e5240}
+
+/* micro_quiz */
+.mquiz{margin:14px 0}
+.mquiz-q{margin-bottom:18px}
+.mquiz-q:last-child{margin-bottom:0}
+.mquiz-prompt{font-size:15px;font-weight:600;color:var(--bn-navy);margin-bottom:12px;line-height:1.5}
+.mquiz-opts{display:flex;flex-direction:column;gap:8px}
+.mquiz-opt{appearance:none;border:1.5px solid rgba(64,126,201,.20);background:rgba(255,255,255,.7);color:var(--bn-navy);padding:13px 16px;border-radius:12px;font-size:14px;text-align:left;cursor:pointer;font-family:inherit;font-weight:500;transition:all 200ms var(--ease-spring);position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mquiz-opt:hover:not(:disabled){border-color:var(--bn-blue);background:rgba(255,255,255,.95);transform:translateY(-1px);box-shadow:0 6px 16px rgba(64,126,201,.12)}
+.mquiz-opt.correct{background:rgba(109,205,184,.20);border-color:var(--bn-teal);color:#0e5240}
+.mquiz-opt.correct::after{content:"\2713";color:var(--bn-teal);font-weight:800;font-size:18px}
+.mquiz-opt.incorrect{background:rgba(224,98,135,.18);border-color:var(--bn-pink);color:#7a1d3a}
+.mquiz-opt.incorrect::after{content:"\2715";color:var(--bn-pink);font-weight:800;font-size:18px}
+.mquiz-opt:disabled{cursor:default}
+.mquiz-explain{margin-top:12px;padding:12px 16px;background:rgba(64,126,201,.08);border-left:3px solid var(--bn-blue);border-radius:0 12px 12px 0;font-size:13px;color:#34465f;display:none}
+.mquiz-explain.show{display:block;animation:fadeIn 360ms var(--ease-spring)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* slider_explore */
+.slider-explore{margin:14px 0;padding:20px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(64,126,201,.16);border-radius:16px}
+.se-visual{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;background:rgba(255,255,255,.7);border-radius:12px;margin:14px 0}
+.se-body-figure{width:130px;height:auto;display:block}
+.se-body-figure .pain-region{transition:rx 220ms var(--ease-out-quint),ry 220ms var(--ease-out-quint),opacity 220ms var(--ease-out-quint),cy 220ms var(--ease-out-quint)}
+.se-vis-caption{font-size:11px;font-weight:700;color:var(--bn-muted);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.breath-stage{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+.breath-circle{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle at 35% 35%,var(--bn-light-blue),var(--bn-blue));box-shadow:0 8px 28px rgba(64,126,201,.35);transition:transform var(--breath-dur,4s) ease-in-out;will-change:transform}
+.breath-circle.inhale{transform:scale(1.7)}
+.breath-circle.exhale{transform:scale(.85)}
+.breath-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:14px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.4);pointer-events:none;letter-spacing:.04em}
+.bn-slider{display:block;width:100%;height:44px;margin:18px 0 6px;cursor:pointer;accent-color:var(--bn-blue);position:relative;z-index:5;pointer-events:auto !important;-webkit-transform:translateZ(0);transform:translateZ(0);-webkit-appearance:auto;touch-action:pan-y;-webkit-tap-highlight-color:rgba(0,0,0,0)}
+.se-label{font-size:14px;font-weight:600;color:var(--bn-navy);margin-bottom:12px}
+.se-anchors{display:flex;justify-content:space-between;font-size:12px;color:var(--bn-muted);margin-top:-8px;margin-bottom:14px}
+.se-output{padding:14px 16px;background:linear-gradient(135deg,rgba(27,54,93,.05),rgba(64,126,201,.08));border-radius:12px;font-size:14px;color:#34465f;min-height:60px;transition:background 280ms ease}
+.se-output strong{color:var(--bn-navy);display:block;margin-bottom:4px;font-size:15px}
+
+/* timeline_scrub */
+.timeline{margin:14px 0;padding:20px;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(64,126,201,.16);border-radius:16px}
+.tl-track{position:relative;height:6px;background:rgba(27,54,93,.12);border-radius:99px;margin:30px 16px 50px}
+.tl-fill{position:absolute;top:0;left:0;height:100%;background:linear-gradient(90deg,var(--bn-blue),var(--bn-light-blue));border-radius:99px;width:0%;transition:width 460ms var(--ease-spring)}
+.tl-marker{position:absolute;top:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:#fff;border:2.5px solid var(--bn-blue);cursor:pointer;transition:all 280ms var(--ease-spring);z-index:2}
+.tl-marker:hover,.tl-marker.active{transform:translate(-50%,-50%) scale(1.35);box-shadow:0 0 0 6px rgba(64,126,201,.20)}
+.tl-marker.active{background:var(--bn-blue)}
+.tl-label{position:absolute;top:24px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--bn-navy);white-space:nowrap}
+.tl-info{padding:14px 16px;background:linear-gradient(135deg,rgba(27,54,93,.05),rgba(64,126,201,.08));border-radius:12px;font-size:14px;color:#34465f;margin-top:14px;transition:background 320ms ease}
+.tl-info strong{color:var(--bn-navy);display:block;margin-bottom:4px;font-size:15px}
+
+
+/* drag_match bucket variant */
+.dm-board-bucket{display:grid;grid-template-columns:1fr;gap:14px}
+.dm-pool{display:flex;flex-wrap:wrap;gap:8px}
+.dm-pool .dm-item{margin-bottom:0}
+.dm-bucket{padding:14px 16px;background:rgba(64,126,201,.05);border:1.5px dashed rgba(64,126,201,.30);border-radius:12px;margin-bottom:10px;transition:all 200ms ease}
+.dm-bucket.over{background:rgba(64,126,201,.10);border-color:var(--bn-blue);border-style:solid}
+.dm-bucket-label{font-weight:700;color:var(--bn-navy);font-size:14px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.04em}
+.dm-bucket-items{display:flex;flex-wrap:wrap;gap:6px;min-height:36px}
+.dm-bucket-items .dm-item{background:rgba(109,205,184,.18);border-color:var(--bn-teal);color:#0e5240;cursor:default;font-size:13px;padding:6px 10px}
+@media (max-width:600px){.dm-board-bucket{grid-template-columns:1fr}}
+
+/* comparison_table */
+.cmp{margin:14px 0;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(64,126,201,.16);border-radius:16px;overflow:hidden}
+.cmp-grid{display:grid;gap:1px;background:rgba(64,126,201,.12)}
+.cmp-grid.cols-2{grid-template-columns:1fr 1fr}
+.cmp-grid.cols-3{grid-template-columns:1fr 1fr 1fr}
+.cmp-grid.cols-4{grid-template-columns:1fr 1fr 1fr 1fr}
+.cmp-cell{background:rgba(255,255,255,.85);padding:12px 14px;font-size:13px;color:#34465f;line-height:1.5}
+.cmp-cell.head{background:rgba(64,126,201,.08);font-weight:700;color:var(--bn-navy);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cmp-cell.row-label{font-weight:600;color:var(--bn-navy);background:rgba(255,255,255,.95)}
+
+/* completion screen */
+.completion{text-align:center;padding:30px 20px}
+.completion h1{font-size:28px;margin-bottom:6px}
+.completion-icon{font-size:56px;margin-bottom:14px;display:inline-block;animation:bounceIn 800ms var(--ease-spring)}
+@keyframes bounceIn{0%{transform:scale(0)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+.completion-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;margin:24px 0}
+.completion-stats .stat{padding:14px 16px;background:rgba(64,126,201,.08);border-radius:12px}
+.completion-stats .stat .n{font-size:24px;font-weight:800;color:var(--bn-navy)}
+.completion-stats .stat .l{font-size:11px;color:var(--bn-muted);font-weight:700;letter-spacing:.05em;text-transform:uppercase}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(0);background:var(--bn-navy);color:#fff;padding:11px 20px;border-radius:99px;font-size:14px;box-shadow:0 8px 22px rgba(27,54,93,.30);z-index:50;opacity:0;transition:opacity .25s,transform .25s var(--ease-spring);pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(-8px)}
+
+.hidden{display:none !important}
+
+/* responsive */
+@media (max-width:600px){
+  .wrap{padding:18px 14px 40px}
+  .module{padding:28px 22px 24px}
+  h1{font-size:24px}
+  .mod-title{font-size:20px}
+  .dm-board{grid-template-columns:1fr}
+  .cmp-grid.cols-3,.cmp-grid.cols-4{grid-template-columns:1fr 1fr;font-size:12px}
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms !important;animation-duration:.01ms !important;animation-iteration-count:1 !important;scroll-behavior:auto !important}
+}
+button:focus-visible,.reveal-card:focus-visible,.mquiz-opt:focus-visible{outline:3px solid var(--bn-gold);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div class="wrap">
+  <header class="site no-ripple">
+    <svg class="bn-logo" viewBox="0 0 1786 600" role="img" aria-label="Brainnovation Network" xmlns="http://www.w3.org/2000/svg"><path fill="#c0c39c" stroke="#c0c39c" d="m1522.5 0 2.5.5-2.5.5zm7 0 2.5.5-2.5.5zm-9 1v1zm13 0 2.5 1.5-1.5-.5q-2.4-.1-1-1Zm-15 1v1zm-2 1 .5.5-3.5 3.5-.5-.5zm21 0 3.5 3.5-.5.5-3.5-3.5zm-25 5v1zm29 0v1zm-30 2v1zm31 0v1zm1 3 .5 29.5h-1zm-33 1 .5 27.5h-1zm1 30 .5 1.5h-1zm31 1v1zm-30 2q2.5 1 1 2-2.5-1-1-2Zm29 0v1zm-1 2 .5.5-3.5 3.5-.5-.5zm-26 1 2.5 2.5-.5.5-2.5-2.5zm4 3v1zm17 0v1zm-15 1v1zm13 0v1zm-10 1 2.5.5-2.5.5zm5 0 3.5.5-3.5.5zm3 33v1zm6 3v1zm-22 1q1.5 1-1 2-1.5-1 1-2Zm25 2v1zm-28 2v1zm-1 2v1zm148 2 2.5.5-2.5.5zm6 0 2.5.5-2.5.5zm-9 1v1zm13 0v1zm-15 1v1zm17 0v1zm2 1 2.5 2.5-.5.5-2.5-2.5zm4 5v1zm1 2v1zm1 3 .5 7.5h-1zm-1 10v1zm-1 2q1.5 1-1 2-1.5-1 1-2Zm-54 8v1zm-1 2v1zm-1 2 .5 1.5h-1zm-9 7 .5 7.5h-1zm9 2 .5 1.5h-1zm-184 3 5.5.5-5.5.5zm185 0v1zm-189 1 1.5.5-1.5.5zm13 0v1zm-15 1q1.5 1-1 2-1.5-1 1-2Zm17 0q2.5 1 1 2-2.5-1-1-2Zm175 0q2.5 1 1 2-2.5-1-1-2Zm-10 3 2.5 4.5q-1 1.5-2-1-1.7-1.5-.5-3.5Zm14 1q2.5 1 1 2-2.5-1-1-2Zm20 0q1.5 1-1 2-1.5-1 1-2Zm-221 1q1.5 1-1 2-1.5-1 1-2Zm204 1v1zm14 0v1zm-11 1 1.5.5-1.5.5zm7 0 1.5.5-1.5.5zm-216 1 .5 1.5h-1zm192 1 4.5 4.5-.5.5-4.5-4.5zm-193 3 .5 5.5h-1zm199 2v1zm2 1v1zm3 1 1.5.5-1.5.5zm7 2 .5.5-62 62 .5.5 105.5.5-107.5.5-.5-.5zm-210 2v1zm2 4v1zm90 53 .5 1.5h-1zm21 0v1zm-2 1v1zm-2 1v1zm-4 1v1zm9 0 .5 1.5h-1zm-1189 1 7.5.5-7.5.5zm779 0 7.5.5-7.5.5zm249 0 65.5.5-65.5.5zm138 0v1zm199 0 57.5.5-57.5.5zm-1369 1 1.5.5q-5.7 1.8-8.5 6.5l-.5-.5 5.5-5.5zm13 0 1.5.5-1.5.5zm767 0v1zm13 0v1zm235 0 1.5.5-1.5.5zm72 0 1.5.5-1.5.5zm236 0v1zm30 0v1zm63 0 1.5.5-1.5.5zm-1413 1 5.5 4.5-.5.5-3-3q-3.8-.7-2-2Zm762 0v1zm17 0v1zm231 0v1zm77 0q2.5 1 1 2-2.5-1-1-2Zm66 0v1zm25 0q2.5 1 1 2-2.5-1-1-2Zm144 0v1zm26 0v1zm68 0q2.5 1 1 2-2.5-1-1-2Zm-656 1 .5.5-4.5 4.5-.5-.5zm21 0 3.5 3.5-.5.5-3.5-3.5zm227 0 .5.5-4 4-1.5 2.5.5-1.5zm316 0 4.5 4.5-.5.5-4.5-4.5zm22 0 .5.5-4.5 4.5-.5-.5zm-256 1 2.5 2.5-.5.5-2.5-2.5zm329 0q2.5 1 1 2-2.5-1-1-2Zm-290 3q2.5 1 1 2-2.5-1-1-2Zm19 0q1.5 1-1 2-1.5-1 1-2Zm35 0q2.5 1 1 2-2.5-1-1-2Zm-1177 1v1zm779 0 1.5 2.5h-1zm308 0v1zm329 0v1zm-1446 1v1zm779 0v1zm377 0 1.5.5-1.5.5zm13 0v1zm41 0 1.5.5-1.5.5zm143 0v1zm12 0v1zm-1334 1v1zm1087 0v1zm42 0 5.5.5-5.5.5zm53 0v1zm234 0v1zm-1448 1 .5 1.5h-1zm779 0 .5 1.5h-1zm248 0 .5 1.5h-1zm328 0v1zm10 0 .5 1.5h-1zm-1332 1 .5 3.5h-1zm779 0 .5 1.5h-1zm308 0 .5 3.5h-1zm93 1 .5 8.5h-1zm236 0 .5 8.5h-1zm-93 2 .5 4.5h-1zm-1357 1 .5 1.5h-1zm34 3 .5 2.5h-1zm1087 0 .5 2.5h-1zm-308 1 .5 2.5h-1zm-33 1 .5 1.5h-1zm248 0 .5 1.5h-1zm338 0 .5 1.5h-1zm-1365 1 2.5 4.5q-1 1.5-2-1zm1355 0 .5 1.5-2.5 3.5.5-1.5zm-1323 1 .5 1.5-5.5 6.5-.5-.5 4-4zm1087 0 .5 1.5q-1 2.5-2 1zm95 0v1zm234 0v1zm-668 1v1zm31 0v1zm217 0v1zm338 0v1zm81 1v1zm-666 1q2.5 1 1 2-2.5-1-1-2Zm29 0 .5.5-5.5 5.5-3 1v-1q5.8-1.2 8-6Zm219 0q2.8 4.8 8.5 6.5l-1.5.5-7.5-6.5zm338 0q2.5 1 1 2-2.5-1-1-2Zm-250 1 .5.5-3.5 3.5-.5-.5zm329 0 .5.5-3.5 3.5-.5-.5zm-1443 1q2.5 1 1 2-2.5-1-1-2Zm1367 1 2.5 2.5-.5.5-2.5-2.5zm-1364 1q2.5 1 1 2-2.5-1-1-2Zm779 0q2.5 1 1 2-2.5-1-1-2Zm564 0q1.5 1-1 2-1.5-1 1-2Zm-1324 1v1zm1087 0v1zm76 0 5.5.5-5.5.5zm253 0v1zm-1432 1 1.5.5-1.5.5zm14 0v1zm765 0 1.5.5-1.5.5zm322 0v1zm75 0v1zm11 0 1.5.5-1.5.5zm150 0v1zm28 0 1.5.5-1.5.5zm65 0v1zm-1427 1 8.5.5-8.5.5zm779 0 9.5.5-9.5.5zm248 0 68.5.5-68.5.5zm143 0 1.5.5-3.5 2.5-.5-.5zm17 0q2.5 1 1 2-2.5-1-1-2Zm36 0 108.5.5-108.5.5zm142 0 59.5.5-59.5.5zm-199 4 .5.5-2 2-1.5 3.5-.5-1.5zm-4 8 .5 72.5h-1zm33 8 .5 64.5h-1zm80 44 1.5.5-1.5.5zm7 0 1.5.5-1.5.5zm-10 1v1zm14 0v1zm-16 1q1.5 1-1 2-1.5-1 1-2Zm18 0q2.5 1 1 2-2.5-1-1-2Zm-22 4q1.5 1-1 2-1.5-1 1-2Zm-2 3v1zm-1 2 .5 1.5h-1zm0 9 .5 1.5h-1zm-100 3v1zm31 0v1zm70 0v1zm-100 2v1zm29 0v1zm72 0v1zm-100 2 3.5 3.5-.5.5-3.5-3.5zm27 0 .5.5-4.5 4.5-2 1q-1.5-1 1-2zm-22 4 2.5 1.5-1.5.5q-2.5-1-1-2Zm4 2 1.5.5-1.5.5zm8 0 1.5.5-1.5.5zm154 17q2.5 1 1 2-2.5-1-1-2Zm2 3v1zm1 3 .5 1.5h-1zm0 7 .5 1.5h-1zm-1 4v1zm-1 2q1.5 1-1 2-1.5-1 1-2Zm-4 4q1.5 1-1 2-1.5-1 1-2Zm-19 1v1zm2 1v1zm14 0v1zm-12 1 1.5.5-1.5.5zm9 0 1.5.5-1.5.5z" opacity=".1"/><path fill="#bab7a2" stroke="#bab7a2" d="m1525.5 0 7 1q5.5 2 8.5 6.5l2 4v33q-2 5.5-6.5 8.5l-4 2q-4.2-.7-6 1l-9-3-3.5-3.5-3-6v-32q2-5.5 6.5-8.5zm137 100 6 1 4 2 4.5 4.5 2 4v11l-3 5-27.5 27.5-5 3-8 1-6-2-4.5-3.5-4-8v-6l3-7 29.5-29.5zm-51 45 1.5 10.5q2.7 5.8 7.5 9.5l7 3 7.5.5-64 64 .5.5h109q6.2 2.3 9.5 7.5l2 4v9l-3 6-2.5 2.5-5 3h-111l-7-7-4-2q-4.2.7-6-1l-2 1-1.5-1.5v-11l.5-1.5-4-1-5.5-4.5-2-3-2-6v-3l3-8zm-176 5h10l5 3 63.5 63.5 2 4 1 7-3 8-3.5 3.5-5 3h-10l-6-3-62.5-62.5-3-6v-9l1-3 4.5-5.5zm-1088 83h10q6 2 9.5 6.5l2 4 1 7-3 8-4.5 4.5-4 2h-11l-3-1-5.5-4.5-3-6v-8l2-5 5.5-5.5zm779 0h11q5.5 2 8.5 6.5l3 7v5l-2 6-5.5 5.5-4 2h-11l-7.5-4.5-4-8v-7l2-5 5.5-5.5zm249 0h69q6 2 9.5 6.5l2 4 1 7-3 8-4.5 4.5-4 2h-71q-6.2-2.3-9.5-7.5l-2-5v-7q2.3-6.7 7.5-10.5zm337 0h61q6 2 9.5 6.5l2 4v11q-2 5.5-6.5 8.5l-4 2h-62l-3-1-3-3h-1.5l-4-8.5v-7l2-5 5.5-5.5zm-190 31h9l6.5 3v10.5l5 7v67q-2 5.5-6.5 8.5l-3 2-9 1-7-3-4.5-4.5-2-4v-76l4-6V268h1.5zm103 65 8 1 5 3 45.5 45.5 3 5 1 8-2 6-3.5 4.5-8 4h-6l-7-3-47.5-47.5-3-7v-6l2-5 3.5-4.5 5-3q3.3.8 4-1Z"/><path fill="#3d4046" stroke="#3d4046" d="m1523.5 88 1.5.5-1.5.5zm7 0v1zm-10 1v1zm13 0v1zm-15 1v1zm17 0v1zm3 2q2.5 1 1 2-2.5-1-1-2Zm3 4v1zm1 2v1zm-31 1v1zm32 2 .5 1.5h-1zm-33 1 .5 110.5h-1zm7 126v1zm19 0v1zm-15 2v1zm11 0v1zm-7 1 3.5.5-3.5.5zm23 25v1zm-2 1v1zm-2 1 .5.5-4.5 4.5-.5-.5zm-1474 5 4.5.5-4.5.5zm7 1 2.5.5-2.5.5zm1462 0v1zm-1458 1 1.5.5-1.5.5zm3 1 1.5.5-1.5.5zm1454 0v1zm-1451 1v1zm2 1v1zm2 1 2.5 2.5-.5.5-2.5-2.5zm951 0 26.5.5-26.5.5zm-947 3 3.5 3.5-.5.5-3.5-3.5zm5 6q2.5 1 1 2-2.5-1-1-2Zm2 3v1zm1 2v1zm-75 2 31.5.5-32 .5-.5 38-.5-37.5zm76 0 .5 1.5h-1zm-40 1 1.5.5-1.5.5zm1480 0 57.5 57.5-.5.5-57.5-57.5zm-1477 1q3.9.6 5.5 3.5l-.5.5-2-2-3-1zm38 2 .5 1.5h-1zm936 2v1zm-967 1q2.9 1.6 3.5 5.5h-1l-3-5zm32 2 .5 9.5h-1zm934 0 .5.5-3.5 3.5-.5-.5zm-856 2h6l.5.5V323l-7-.5 6-.5v-24.5q-.1-1.1-5.5-.5zm262 0 13.5.5-13.5.5zm129 0 13.5.5-13.5.5zm122 0 15.5.5-15.5.5zm517 0 14.5.5-14.5.5zm141 0 13.5.5-13.5.5zm-1176 1 1.5.5-1.5.5zm261 0 1.5.5-1.5.5zm23 0 1.5.5-1.5.5zm107 0 1.5.5-1.5.5zm23 0 1.5.5-1.5.5zm98 0 1.5.5-1.5.5zm25 0 2.5.5-2.5.5zm491 0 2.5.5-2.5.5zm26 0 1.5.5-1.5.5zm116 0 1.5.5-1.5.5zm23 0 1.5.5-1.5.5zm-1197 1 1.5.5-1.5.5zm67 0 4.5.5-4.5.5zm15 0 3.5.5-3.5.5zm179 0 1.5.5-1.5.5zm31 0 1.5.5-1.5.5zm99 0 1.5.5-1.5.5zm31 0 1.5.5-1.5.5zm90 0v1zm34 0 1.5.5-1.5.5zm213 0 4.5.5-4.5.5zm15 0 3.5.5-3.5.5zm84 0 2.5.5-2.5.5zm170 0 1.5.5-1.5.5zm35 0 1.5.5-1.5.5zm107 0 1.5.5-1.5.5zm31 0 1.5.5-1.5.5zm-1298 1 .5 2.5h-1zm95 0v1zm64 0 1.5.5-1.5.5zm27 0 1.5.5-1.5.5zm24 0 .5 14.5-.5.5-5.5-5.5.5-.5 4 4 .5-.5zm26 0 .5 112.5h-1zm52 0 .5 112.5h-1zm25 0 .5 112.5h-1zm26 0 1 10 3-3 .5.5-4.5 4.5-.5-.5zm16 0 1.5.5-1.5.5zm38 0v1zm92 0v1zm37 0 1.5.5-1.5.5zm83 0 1.5.5-1.5.5zm42 0 1.5.5-1.5.5zm71 0v1zm60 0v1zm73 0 1.5.5-1.5.5zm27 0 1.5.5-1.5.5zm24 0 .5 14.5-.5.5-5.5-5.5.5-.5 4 4 .5-.5zm26 0 .5 112.5h-1zm14 0 .5 23h18.5l1.5 1.5-.5 55.5-.5-56h-20zm78 0 .5 24-31-.5 30-.5zm47 0 .5 112.5h-1zm54 0 1.5.5-1.5.5zm42 0 1.5.5-1.5.5zm85 0 1 10 3-3 .5.5-4.5 4.5-.5-.5zm16 0 1.5.5-1.5.5zm38 0v1zm-1210 1 1.5.5-4.5 2.5q-1.5-1 1-2zm63 0 1.5.5-1.5.5zm35 0 1.5.5-1.5.5zm163 0v1zm42 0v1zm88 0v1zm42 0v1zm78 0v1zm47 0v1zm197 0 1.5.5-1.5.5zm35 0 1.5.5-1.5.5zm237 0v1zm47 0 1.5.5-1.5.5zm96 0v1zm42 0v1zm-1152 1 1.5.5-1.5.5zm41 0v1zm158 0v1zm46 0v1zm84 0v1zm46 0v1zm73 0v1zm52 0 1.5.5-1.5.5zm38 0v1zm29 0v1zm58 0v1zm29 0v1zm38 0 1.5.5-1.5.5zm41 0v1zm231 0 1.5.5-1.5.5zm53 0v1zm91 0v1zm46 0v1zm-1156 1v1zm45 0 4.5 2.5-1.5-.5-3-1zm154 0q1.5 1-1 2-1.5-1 1-2Zm50 0v1zm80 0v1zm50 0q2.5 1 1 2-2.5-1-1-2Zm69 0v1zm57 0v1zm187 0v1zm45 0v1zm227 0v1zm57 0v1zm87 0v1zm50 0v1zm-1221 1q1.5 1-1 2-1.5-1 1-2Zm61 0v1zm253 0q2.5 1 1 2-2.5-1-1-2Zm76 0q1.5 1-1 2-1.5-1 1-2Zm119 0v1zm61 0 3.5 2.5-1.5-.5q-3.8-.7-2-2Zm34 0 .5 1.5h-1zm114 0 .5 1.5h-1zm35 0v1zm49 0v1zm223 0q1.5 1-1 2l-2 1q-1.5-1 1-2zm61 0v1zm83 0q1.5 1-1 2-1.5-1 1-2Zm54 0 2.5 2.5-.5.5-2.5-2.5zm-1164 1v1zm200 0q1.5 1-1 2-1.5-1 1-2Zm186 0 2.5 2.5-.5.5-2.5-2.5zm62 0q1.5 1-1 2-1.5-1 1-2Zm126 0v1zm56 0v1zm62 0v1zm53 0v1zm284 0q2.5 1 1 2-2.5-1-1-2Zm-1091 1 .5.5-5.5 5.5-.5-.5zm60 0q1.5 1-1 2l-2 1q-1.5-1 1-2zm57 0q2.5 1 1 2-2.5-1-1-2Zm273 0 .5.5-3.5 3.5-.5-.5zm362 0v1zm57 0 2.5 2.5-.5.5-2.5-2.5zm-488 1 4.5 4.5-.5.5-4.5-4.5zm186 0q1.5 1-1 2-1.5-1 1-2Zm71 0q2.5 1 1 2-2.5-1-1-2Zm30 0v1zm112 0v1zm30 0q1.5 1-1 2-1.5-1 1-2Zm273 0q1.5 1-1 2-1.5-1 1-2Zm71 0q2.5 1 1 2-2.5-1-1-2Zm136 0 4.5 4.5-.5.5-4.5-4.5zm-1314 1 .5 2.5h-1zm27 0 .5 2.5h-1zm694 0v1zm54 0v1zm-187 1 .5.5-4.5 4.5-.5-.5zm243 0 .5.5-3.5 3.5-.5-.5zm350 0 3.5 3.5-.5.5-3.5-3.5zm-1043 1 .5.5-9.5 9.5-.5-.5zm528 0 8.5 8.5-.5.5-8.5-8.5zm27 0v1zm81 0 .5 1.5h-1zm29 0v1zm300 0 .5.5-8.5 8.5-.5-.5zm-381 1v1zm-723 1 .5 1.5q-1 2.5-2 1zm27 0 .5 1.5h-1zm513 0 2.5 2.5-.5.5-2.5-2.5zm155 0 .5 1.5h-1zm108 0 .5 1.5h-1zm-79 1 .5 1.5h-1zm50 0 .5 1.5h-1zm546 0 2.5 2.5-.5.5-2.5-2.5zm-908 1q2.5 1 1 2-2.5-1-1-2Zm-386 1v1zm557 0 .5.5-4.5 4.5-.5-.5zm113 0v1zm106 0v1zm-804 1 .5.5-4.5 4.5-.5-.5zm545 0v1zm182 0 .5 1.5h-1zm48 0 .5 1.5h-1zm416 0 3.5 3.5-.5.5-3.5-3.5zm-1164 1v1zm389 0v1zm283 0 .5 1.5h-1zm104 0 .5 1.5h-1zm23 0 .5.5-2.5 2.5-.5-.5zm499 0v1zm-779 1 1.5 2.5h-1zm-520 1q1.5 1-1 2-1.5-1 1-2Zm391 0v1zm311 0 .5 1.5h-1zm46 0v1zm552 0v1zm-626 1v1zm102 0v1zm295 0 .5.5-2.5 2.5-.5-.5zm-1103 1q1.5 1-1 2l-1.5-.5zm137 0q1.5 1-1 2-1.5-1 1-2Zm287 0v1zm162 0q1.5 1-1 2-1.5-1 1-2Zm99 0q2.5 1 1 2-2.5-1-1-2Zm516 0q2.5 1 1 2-2.5-1-1-2Zm132 0v1zm215 0 2.5.5-2.5.5zm7 0v1zm-1525 1 .5.5-2.5 2.5-.5-.5zm150 0 2.5.5-2.5.5zm11 0 2.5.5-2.5.5zm179 0 2.5.5-2.5.5zm9 0 2.5.5-2.5.5zm120 0 2.5.5-2.5.5zm10 0 2.5.5-2.5.5zm45 0v1zm76 0 4.5.5-4.5.5zm8 0 3.5.5-3.5.5zm97 0v1zm44 0v1zm49 0-.5 1.5-1.5 2.5.5-1.5zm44 0 2.5.5-2.5.5zm10 0 2.5.5-2.5.5zm264 0 4.5.5-4.5.5zm8 0 3.5.5-3.5.5zm125 0 1.5.5-1.5.5zm9 0 2.5.5-2.5.5zm257 0 1.5.5-1.5.5zm-1549 1v1zm180 0 1.5.5-1.5.5zm20 0v1zm170 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm41 0 .5 1.5h-1zm71 0 1.5.5-1.5.5zm18 0v1zm112 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm63 0v1zm100 0v1zm61 0 1.5.5-1.5.5zm20 0v1zm254 0 1.5.5-1.5.5zm19 0v1zm114 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm41 0 .5 1.5h-1zm209 0q1.5 1-1 2-1.5-1 1-2Zm-1552 1 2.5.5-2.5.5zm119 0 1.5.5-1.5.5zm25 0q1.5 1-1 2-1.5-1 1-2Zm39 0v1zm25 0v1zm165 0v1zm23 0v1zm106 0 1.5.5-4.5 2.5q-1.5-1 1-2zm23 0q3.9.6 5.5 3.5l-.5.5-2-2-3-1zm39 0 .5 1.5h-1zm29 0q1.5 1-1 2-1.5-1 1-2Zm39 0 1.5.5-1.5.5zm25 0v1zm39 0v1zm179 0v1zm25 0v1zm209 0v1zm39 0 1.5.5-1.5.5zm25 0v1zm39 0q2.5 1 1 2-2.5-1-1-2Zm70 0v1zm23 0v1zm-1189 1v1zm65 0v1zm29 0v1zm161 0v1zm27 0q2.5 1 1 2-2.5-1-1-2Zm232 0v1zm29 0v1zm58 0 .5 1.5h-1zm28 0v1zm42 0v1zm28 0 .5 1.5h-1zm57 0 1.5.5-2.5 1.5q-1.5-1 1-2Zm30 0v1zm244 0v1zm29 0 2.5 1.5-1.5-.5q-2.4-.1-1-1Zm105 0v1zm27 0q2.5 1 1 2-2.5-1-1-2Zm242 0 .5.5-4.5 4.5-.5-.5zm-1436 1v1zm66 0v1zm33 0q2.5 1 1 2-2.5-1-1-2Zm157 0 .5.5-2.5 2.5-.5-.5zm66 0 .5 1.5h-1zm193 0v1zm33 0v1zm36 0 2.5 4.5h-1l-2-4zm207 0q2.5 1 1 2-2.5-1-1-2Zm204 0v1zm36 0q1.5 1-1 2-1.5-1 1-2Zm134 0q1.5 1-1 2-1.5-1 1-2Zm66 0 .5 1.5h-1zm-1233 1v1zm31 0v1zm35 0 .5.5-7.5 7.5-.5-.5zm224 0 3.5 3.5-.5.5-3.5-3.5zm164 0 .5 1.5h-1zm26 0v1zm35 0 .5.5-2.5 2.5-.5-.5zm37 0 2.5 2.5-.5.5-2.5-2.5zm171 0v1zm35 0 .5.5-2.5 2.5-.5-.5zm310 0q2.5 1 1 2-2.5-1-1-2Zm35 0v1zm96 0 3.5 3.5-.5.5-3.5-3.5zm-1277 1 .5.5-2.5 2.5-.5-.5zm76 0 .5.5-2.5 2.5-.5-.5zm106 0 5.5 5.5-.5.5-5.5-5.5zm281 0 .5.5-3.5 3.5-.5-.5zm222 0v1zm28 0v1zm40 0v1zm28 0v1zm93 0 5.5 5.5-.5.5-5.5-5.5zm200 0v1zm34 0 .5.5-6.5 6.5-.5-.5zm-1000 1v1zm449 0v1zm243 0v1zm382 0v1zm-779 1 .5 1.5h-1zm311 0 .5 1.5h-1zm38 0 .5 1.5h-1zm321 0v1zm77 0q2.5 1 1 2-2.5-1-1-2Zm162 0 .5 2.5h-1zm-1316 1q1.5 1-1 2-1.5-1 1-2Zm111 0 .5 1.5h-1zm394 0q2.5 1 1 2-2.5-1-1-2Zm55 0 .5 1.5h-1zm130 0v1zm94 0v1zm19 0v1zm384 0v1zm328 0v1zm-1181 1q1.5 1-1 2-1.5-1 1-2Zm42 0q2.5 1 1 2-2.5-1-1-2Zm161 0 .5 2.5h-1zm134 0v1zm405 0v1zm167 0q1.5 1-1 2-1.5-1 1-2Zm42 0 2.5 4.5h-1l-2-4zm-1288 1v1zm466 0q1.5 1-1 2-1.5-1 1-2Zm128 0 .5.5-2.5 2.5-.5-.5zm49 0 2.5 2.5-.5.5-2.5-2.5zm51 0 .5 1.5h-1zm28 0 .5 1.5h-1zm36 0 .5 1.5h-1zm28 0 .5 1.5h-1zm51 0 .5.5-2.5 2.5-.5-.5zm680 0v1zm-1515 1v1zm75 0q1.5 1-1 2-1.5-1 1-2Zm36 0v1zm397 0v1zm52 0v1zm113 0v1zm130 0v1zm273 0 .5 1.5h-1zm82 0q2.5 1 1 2-2.5-1-1-2Zm31 0v1zm-1187 1v1zm331 0v1zm46 0 .5 1.5h-1zm506 0q2.5 1 1 2-2.5-1-1-2Zm357 0v1zm-1238 1q2.5 1 1 2-2.5-1-1-2Zm137 0q1.5 1-1 2-1.5-1 1-2Zm53 0v1zm215 0 .5 76.5h-1zm53 0v1zm47 0 .5 1.5h-1zm184 0v1zm28 0 .5 1.5h-1zm34 0 .5 1.5h-1zm28 0v1zm19 0 .5 1.5h-1zm304 0q1.5 1-1 2-1.5-1 1-2Zm84 0 .5 1.5h-1zm324 0 .5 1.5h-1zm-1441 1v1zm37 0 .5 1.5h-1zm222 0v1zm227 0v1zm30 0-.5 1.5-.5 1.5-.5-1.5zm55 0v1zm30 0 .5 1.5h-1zm158 0v1zm243 0 .5 1.5h-1zm85 0 2.5 4.5h-1l-2-4zm81 0v1zm77 0 .5 75.5h-1zm-1311 1q2.5 1 1 2-2.5-1-1-2Zm188 0v1zm185 0 .5 1.5h-1zm314 0 .5 1.5h-1zm88 0 .5 1.5h-1zm105 0v1zm402 0 .5 1.5h-1zm-1217 1v1zm67 0v1zm322 0v1zm49 0 .5 1.5h-1zm135 0v1zm77 0v1zm32 0v1zm77 0v1zm273 0v1zm136 0 .5 1.5h-1zm-1044 1v1zm135 0 .5 1.5h-1zm227 0 .5 1.5h-1zm117 0 .5 2.5h-1zm126 0 .5 1.5h-1zm87 0v1zm303 0 .5 1.5h-1zm-1180 1 3.5 3.5-.5.5-3.5-3.5zm60 0 .5 1.5h-1zm38 0 .5 1.5h-1zm29 0v1zm449 0v1zm59 0v1zm49 0v1zm86 0v1zm49 0v1zm244 0 .5 1.5h-1zm29 0v1zm-906 1 .5 1.5h-1zm184 0 .5 4.5h-1zm342 0v1zm30 0v1zm136 0 .5 1.5h-1zm401 0 .5 70.5h-1zm-830 1 .5 69.5h-1zm126 0 .5 1.5h-1zm243 0 .5 1.5h-1zm334 0 .5 1.5h-1zm-1026 1v1zm510 0v1zm49 0v1zm84 0v1zm322 0v1zm90 0 .5 2.5h-1zm-994 1 .5 1.5h-1zm313 0 .5 67.5h-1zm46 0 .5 2.5h-1zm119 0 .5 3.5h-1zm48 0v1zm28 0v1zm48 0 .5 3.5h-1zm90 0 .5 1.5h-1zm-875 1 2.5 2.5-.5.5-2.5-2.5zm55 0 .5 66.5h-1zm38 0 .5 3.5h-1zm477 0 .5 1.5h-1zm112 0 .5 1.5h-1zm82 0 .5 1.5h-1zm294 0 .5 3.5h-1zm91 0 .5 2.5h-1zm-1224 1 35.5.5-36 .5v42h33.5v1h-33l-1.5-1.5v-41zm196 0 .5 1.5h-1zm512 0 .5 2.5h-1zm180 0 .5 1.5h-1zm273 0 .5 1.5h-1zm-1122 1 1.5.5-1.5.5zm746 0v1zm26 0v1zm-769 1 1.5.5-1.5.5zm217 0 .5 3.5h-1zm499 0v1zm80 0v1zm-793 1q2.5 1 1 2-2.5-1-1-2Zm33 0v1zm708 0 .5 1.5h-1zm24 0 .5 1.5h-1zm141 0 .5 5.5h-1zm-307 1 .5 10.5h-1zm-596 1 4.5 4.5-.5.5-4.5-4.5zm31 0v1zm680 0v1zm78 0v1zm50 0 .5 8.5h-1zm338 0 .5 8.5h-1zm-1030 1 .5 6.5h-1zm592 0 .5 1.5h-1zm22 0 .5 1.5h-1zm351 0 .5 6.5h-1zm93 0 .5 6.5h-1zm-1173 1v1zm629 0 .5 4.5h-1zm51 0 .5 1.5h-1zm76 0 .5 1.5h-1zm-755 2 .5 1.5h-1zm707 0 .5 1.5h-1zm20 0 .5 1.5h-1zm-47 1v1zm74 0v1zm116 0 .5 5.5h-1zm-898 1v1zm29 1 .5 2.5h-1zm177 0 .5 3.5h-1zm503 0 .5 1.5h-1zm27 0v1zm18 0v1zm27 0 .5 1.5h-1zm-780 1v1zm709 2v1zm27 0v1zm16 0v1zm27 0v1zm-778 1 .5 1.5h-1zm113 0 .5 3.5h-1zm540 0 .5 1.5h-1zm425 0 .5 3.5h-1zm-1050 1 .5 12.5h-1zm113 0 .5 1.5h-1zm540 0 .5 3.5h-1zm124 0 .5 3.5h-1zm28 0 .5 1.5h-1zm273 0 .5 1.5h-1zm63 0 .5 1.5h-1zm-607 1 .5 2.5h-1zm28 0 .5 1.5h-1zm119 0v1zm27 0v1zm14 0v1zm27 0v1zm118 0 .5 1.5h-1zm-692 1 .5 1.5h-1zm994 0 .5 2.5h-1zm-545 1 .5 1.5h-1zm58 0 .5 1.5h-1zm39 0 .5 1.5h-1zm27 0 .5 1.5h-1zm-634 1v1zm449 0 .5 1.5h-1zm146 0v1zm97 0 .5 1.5h-1zm273 0v1zm61 0 .5 1.5h-1zm-966 1 .5 1.5h-1zm692 0 .5 1.5h-1zm-780 1 .5 1.5h-1zm537 0 .5 1.5h-1zm29 0 .5 1.5h-1zm31 0v1zm27 0 .5 1.5h-1zm10 0 .5 1.5h-1zm27 0v1zm304 0 .5 1.5h-1zm-936 1v1zm420 0 .5 1.5h-1zm29 0v1zm214 0 .5 1.5h-1zm29 0v1zm273 0v1zm59 0v1zm29 0 .5 1.5h-1zm-1196 1 .5 2.5h-1zm201 0v1zm573 0 .5 1.5h-1zm119 0v1zm92 0 .5 2.5h-1zm-841 1v1zm449 0v1zm57 0v1zm62 0v1zm27 0 .5 1.5h-1zm8 0 .5 1.5h-1zm89 0v1zm273 0v1zm57 0v1zm-1051 1 .5 1.5h-1zm85 0v1zm479 0 .5 1.5h-1zm213 0v1zm188 0 .5 1.5h-1zm-935 1q2.5 1 1 2-2.5-1-1-2Zm419 0v1zm30 0v1zm55 0q1.5 1-1 2-1.5-1 1-2Zm64 0 .5 1.5h-1zm60 0 .5 1.5h-1zm34 0 .5 1.5h-1zm30 0v1zm273 0q2.5 1 1 2-2.5-1-1-2Zm55 0v1zm30 0 .5 1.5h-1zm-996 1q1.5 1-1 2-1.5-1 1-2Zm541 0 .5 1.5h-1zm6 0 .5 1.5h-1zm145 0q1.5 1-1 2-1.5-1 1-2Zm-892 1v1zm596 0 3.5 3.5-.5.5-3.5-3.5zm83 0 .5 1.5h-1zm160 0 2.5 2.5-.5.5-2.5-2.5zm148 0v1zm95 0 .5 1.5h-1zm83 0 .5.5-2.5 2.5-.5-.5zm-1048 1v1zm31 0 7.5 7.5-.5.5-7.5-7.5zm418 0v1zm82 0 .5.5-6.5 6.5-.5-.5zm67 0v1zm58 0v1zm36 0 .5 1.5h-1zm304 0 6.5 6.5-.5.5-6.5-6.5zm82 0v1zm-1196 1v1zm199 0 .5.5-5.5 5.5-.5-.5zm544 0v1zm4 0v1zm144 0 .5.5-5.5 5.5-.5-.5zm98 0 2.5 3.5-.5.5-2.5-2.5zm-870 1 .5 1.5h-1zm449 0 3.5 6.5q-1 1.5-2-1l-2-4zm111 0v1zm38 0 .5 1.5h-1zm56 0 .5 1.5h-1zm311 0v1zm111 0 .5 1.5h-1zm-1196 1 .5.5-4.5 4.5-.5-.5zm30 0 .5 1.5h-1zm782 0v1zm-209 1 2.5 2.5-.5.5-2.5-2.5zm76 0 .5 1.5q-1 2.5-2 1zm66 0v1zm2 0v1zm339 0v1zm-965 1v1zm598 0v1zm54 0v1zm40 0v1zm34 0 2.5 2.5-.5.5-2.5-2.5zm114 0 .5 1.5h-1zm200 0 .5.5-2.5 2.5-.5-.5zm34 0v1zm-108 1v1zm-1058 1v1zm93 0v1zm71 0q1.5 1-1 2-1.5-1 1-2Zm414 0q2.5 1 1 2-2.5-1-1-2Zm35 0q1.5 1-1 2-1.5-1 1-2Zm172 0v1zm71 0q1.5 1-1 2-1.5-1 1-2Zm110 0 2.5 1.5-1.5.5q-2.5-1-1-2Zm128 0q2.5 1 1 2-2.5-1-1-2Zm71 0-.5 1.5-1.5 2.5.5-1.5zm-1200 1q1.5 1-1 2l-1.5-.5zm165 0v1zm518 0v1zm43 0v1zm52 0v1zm79 0 2.5 1.5-1.5.5q-2.5-1-1-2Zm237 0v1zm69 0v1zm-1129 1 .5 1.5h-1zm95 0v1zm38 0v1zm29 0v1zm420 0v1zm29 0v1zm176 0v1zm67 0v1zm80 0 .5 1.5h-1zm37 0v1zm127 0v1zm29 0v1zm-1165 1v1zm173 0v1zm25 0v1zm385 0v1zm39 0 1.5.5-1.5.5zm24 0 1.5.5-1.5.5zm40 0q1.5 1-1 2-1.5-1 1-2Zm45 0 .5 1.5h-1zm50 0 .5 1.5h-1zm84 0v1zm24 0 1.5.5-1.5.5zm123 0 16.5.5-16.5.5zm87 0q2.5 1 1 2-2.5-1-1-2Zm39 0 1.5.5-1.5.5zm25 0v1zm-1167 1 1.5.5-1.5.5zm138 0q2.5 1 1 2-2.5-1-1-2Zm41 0 1.5.5-1.5.5zm19 0 1.5.5-1.5.5zm431 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm183 0q2.5 1 1 2-2.5-1-1-2Zm41 0 1.5.5-1.5.5zm19 0 1.5.5-1.5.5zm255 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm-1122 1v1zm142 0 2.5.5-2.5.5zm10 0 2.5.5-2.5.5zm395 0q2.5 1 1 2-2.5-1-1-2Zm45 0 4.5.5-4.5.5zm7 0 4.5.5-4.5.5zm235 0 2.5.5-2.5.5zm10 0 2.5.5-2.5.5zm92 0v1zm173 0 3.5.5-3.5.5zm7 0 3.5.5-3.5.5zm48 0q1.5 1-1 2-1.5-1 1-2Zm-517 1q1.5 1-1 2-1.5-1 1-2Zm48 0v1zm48 0v1zm321 0q2.5 1 1 2-2.5-1-1-2Zm-1065 1q1.5 1-1 2-1.5-1 1-2Zm100 0q2.5 1 1 2-2.5-1-1-2Zm692 0q2.5 1 1 2-2.5-1-1-2Zm146 0 1.5 2.5q-1 1.5-2-1zm-195 1 .5 1.5h-1zm420 0 .5.5-9.5 9.5-.5-.5zm-612 1 8.5 8.5-.5.5-8.5-8.5zm95 0 .5.5-7.5 7.5-.5-.5zm51 0v1zm-699 1q1.5 1-1 2-1.5-1 1-2Zm796 0 8.5 8.5-.5.5-8.5-8.5zm274 0 6.5 6.5-.5.5-6.5-6.5zm-965 1 7.5 7.5-.5.5-7.5-7.5zm595 0 .5 1.5h-1zm44 0v1zm198 0v1zm-66 2 .5 14.5h-1v-12l-1-1zm67 0 7.5 7.5-.5.5-7.5-7.5zm-759 1 .5 13.5h-1zm517 0v1zm42 0v1zm-561 2 .5.5-2.5 2.5-.5-.5zm520 0 .5 1.5h-1zm40 0 .5 1.5h-1zm-749 1 .5.5-2.5 2.5-.5-.5zm570 1 2.5 2.5-.5.5-2.5-2.5zm75 0q1.5 1-1 2-1.5-1 1-2Zm441 0q2.5 1 1 2-2.5-1-1-2Zm75 0 .5.5-2.5 2.5-.5-.5zm-1040 1 4.5 3.5-1.5-.5-3.5-2.5zm589 0v1zm38 0v1zm65 0 2.5 2.5-.5.5-2.5-2.5zm-817 1v1zm188 0 .5.5-2.5 2.5-.5-.5zm458 0q1.5 1-1 2-1.5-1 1-2Zm234 0 .5.5-2.5 2.5-.5-.5zm213 0q2.5 1 1 2-2.5-1-1-2Zm-1095 1v1zm580 0v1zm385 0 3.5 2.5-1.5-.5q-3.8-.7-2-2Zm198 0v1zm-1165 1v1zm584 0 4.5 2.5-1.5.5-3.5-2.5zm63 0v1zm72 0v1zm36 0v1zm70 0v1zm275 0v1zm63 0q1.5 1-1 2l-3 1v-1zm-1165 1v1zm137 0v1zm53 0q1.5 1-1 2l-2 1q-1.5-1 1-2zm457 0v1zm182 0 4.5 2.5-1.5.5-3.5-2.5zm53 0v1zm222 0v1zm-1107 1 1.5.5-1.5.5zm142 0v1zm506 0v1zm77 0 .5 1.5h-1zm34 0 .5 1.5h-1zm124 0q1.5 1-1 2l-3 1v-1zm94 0 1.5.5-1.5.5zm132 0v1zm-1112 1 1.5.5-1.5.5zm147 0v1zm451 0v1zm51 0v1zm334 0 1.5.5-1.5.5zm131 0v1zm51 0v1zm-1170 1 2.5.5-2.5.5zm154 0v1zm41 0 1.5.5-1.5.5zm410 0 1.5.5-1.5.5zm46 0 1.5.5-1.5.5zm195 0v1zm145 0 2.5.5-2.5.5zm130 0 1.5.5-1.5.5zm47 0v1zm-1177 1 5.5.5-5.5.5zm166 0v1zm36 0v1zm415 0 1.5.5-1.5.5zm40 0 1.5.5-1.5.5zm86 0v1zm32 0v1zm82 0 1.5.5-1.5.5zm37 0v1zm111 0 5.5.5-5.5.5zm128 0 1.5.5-1.5.5zm40 0 1.5.5-1.5.5zm-1004 1 1.5.5-1.5.5zm30 0v1zm421 0 1.5.5-1.5.5zm33 0 1.5.5-1.5.5zm208 0v1zm29 0 1.5.5-1.5.5zm247 0 1.5.5-1.5.5zm33 0 1.5.5-1.5.5zm-997 1 2.5.5-2.5.5zm21 0 1.5.5-1.5.5zm431 0 2.5.5-2.5.5zm23 0 2.5.5-2.5.5zm217 0 2.5.5-2.5.5zm21 0 1.5.5-1.5.5zm255 0 2.5.5-2.5.5zm23 0 2.5.5-2.5.5zm-984 1 8.5.5-8.5.5zm453 0 9.5.5-9.5.5zm239 0 8.5.5-8.5.5zm277 0 9.5.5-9.5.5zm309 26 10.5.5-10.5.5zm-703 8 .5 148.5h-1zm10 0v1zm86 0 .5 128.5q-1 1.5-2-1l1-1zm-85 2q2.5 1 1 2-2.5-1-1-2Zm2 3q2.5 1 1 2-2.5-1-1-2Zm259.5 2 11 .5-10 .5-.5 22zm-257.5 1q2.5 1 1 2-2.5-1-1-2Zm2 3q2.5 1 1 2-2.5-1-1-2Zm2 3q2.5 1 1 2-2.5-1-1-2Zm2 3q2.5 1 1 2-2.5-1-1-2Zm-10 3q2.8 1.3.5 2.5l-.5 126.5zm12 0q2.5 1 1 2-2.5-1-1-2Z" opacity=".3"/><path fill="#3d4046" stroke="#3d4046" d="M835.5 471q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm-10 3q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm-10 3q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm243 2 .5 1.5-2.5 2.5-.5-.5zm-253 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm649 1q2.8-.2 2.5.5v10q-1 2.5-5.5 1.5v-1h4.5v-10l-2-.5zm-500 1 2.5.5-2.5.5zm16 0 3.5.5-3.5.5zm344 0 3.5.5-3.5.5zm18 0 2.5.5-2.5.5zm115 0 1.5.5-1.5.5zm-652 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm142 0 1.5.5-1.5.5zm27 0 1.5.5-1.5.5zm65 0 1.5.5-1.5.5zm268 0 1.5.5-1.5.5zm29 0 1.5.5-1.5.5zm105 0v1zm-497 1v1zm34 0 1.5.5-1.5.5zm45 0 .5 9.5h-1zm76 0 .5 1.5h-1zm12 0 .5 1.5h-1zm130 0v1zm12 0v1zm50 0 1.5.5-1.5.5zm37 0 1.5.5-1.5.5zm76 0 1 17 1.5-.5-2.5 2.5-.5-.5zm22 0v1zm-497 1v1zm40 0v1zm188 0 .5 1.5h-1zm14 0 .5 1.5h-1zm118 0v1zm42 0 1.5.5-1.5.5zm93 0v1zm108 0 .5.5-2.5 2.5-.5-.5zm15 0v1zm-764 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm132 0v1zm44 0 1.5.5-1.5.5zm257 0 .5 1.5h-1zm58 0v1zm48 0v1zm88 0v1zm-497 1v1zm49 0v1zm266 0 .5 1.5h-1zm44 0v1zm52 0v1zm84 0v1zm124 0 .5.5-2.5 2.5-.5-.5zm-621 1v1zm53 0q2.5 1 1 2-2.5-1-1-2Zm112 0 .5 1.5h-1zm12 0 .5 1.5h-1zm56 0 .5 1.5h-1zm16 0 .5 1.5h-1zm110 0v1zm56 0v1zm80 0q1.5 1-1 2-1.5-1 1-2Zm-633 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm124 0v1zm359 0q1.5 1-1 2-1.5-1 1-2Zm60 0v1zm187 0 .5.5-2.5 2.5-.5-.5zm-608 1 .5.5-2.5 2.5-.5-.5zm60 0q2.5 1 1 2-2.5-1-1-2Zm248 0 .5 1.5h-1zm115 0q2.5 1 1 2-2.5-1-1-2Zm73 0 .5.5-8.5 8.5-.5-.5zm-468 1 5.5.5-5.5.5zm208 0 .5 1.5h-1zm84 0v1zm38 0q1.5 1-1 2-1.5-1 1-2Zm262 0 .5.5-3.5 3.5-.5-.5zm-752 1 2.5 2.5-.5.5-2.5-2.5zm153 0 2.5.5-2.5.5zm17 0 2.5.5-2.5.5zm25 0 8.5 8.5-.5.5-8.5-8.5zm107 0v1zm12 0v1zm72 0v1zm128 0 2.5.5-2.5.5zm16 0 2.5.5-2.5.5zm28 0 3.5 3.5-.5.5-3.5-3.5zm178 0 .5.5-3.5 3.5-.5-.5zm-723 1q2.5 1 1 2-2.5-1-1-2Zm115 0 .5.5-8.5 8.5-.5-.5zm21 0 1.5.5-1.5.5zm26 0v1zm264 0 .5 1.5h-1zm48 0 .5.5-9.5 9.5-.5-.5zm23 0 1.5.5-1.5.5zm25 0 1.5.5-1.5.5zm110 0 1.5.5-1.5.5zm-499 1 1.5.5-1.5.5zm32 0v1zm189 0 .5 1.5h-1zm84 0 .5 1.5h-1zm56 0 1.5.5-1.5.5zm32 0v1zm103 0 1.5.5-1.5.5zm-498 1v1zm36 0 4.5 2.5-1.5-.5-3-1zm123 0 .5 1.5h-1zm12 0 .5 1.5h-1zm72 0v1zm118 0v1zm36 0 1.5.5-1.5.5zm99 0v1zm107 0 .5.5-3.5 3.5-.5-.5zm-744 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm127 0v1zm360 0 1.5.5-4.5 2.5q-1.5-1 1-2zm42 0v1zm93 0 1.5.5-2.5 1.5q-1.5-1 1-2Zm94 0 .5.5-2.5 2.5-.5-.5zm-591 1q1.5 1-1 2-1.5-1 1-2Zm298 0 .5 1.5h-1zm108 0v1zm-360 1q2.5 1 1 2-2.5-1-1-2Zm180 0v1zm11 0v1zm11 0v1zm62 0v1zm98 0q2.5 1 1 2-2.5-1-1-2Zm86 0q1.5 1-1 2-1.5-1 1-2Zm-629 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm120 0 .5.5-3.5 3.5-.5-.5zm167 0v1zm12 0 .5 1.5h-1zm181 0q1.5 1-1 2-1.5-1 1-2Zm-121 1 .5 1.5h-1zm255 0 .5.5-7.5 7.5-.5-.5zm95 0 .5.5-2.5 2.5-.5-.5zm15 0 .5.5-2.5 2.5-.5-.5zm-551 1 3.5 3.5-.5.5-3.5-3.5zm175 0v1zm13 0v1zm11 0 .5 1.5h-1zm48 0 .5 1.5h-1zm12 0 .5 1.5h-1zm103 0 7.5 7.5-.5.5-7.5-7.5zm15 0 2.5 2.5-.5.5-2.5-2.5zm-560 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm286 0 .5 1.5h-1zm188 0 .5.5-5.5 5.5-.5-.5zm-288 1q2.5 1 1 2-2.5-1-1-2Zm112 0 .5 1.5h-1zm58 0 .5 1.5h-1zm-257 1q1.5 1-1 2-1.5-1 1-2Zm246 0v1zm15 0 .5 1.5h-1zm11 0 .5 1.5h-1zm331 0 .5.5-2.5 2.5-.5-.5zm15 0 .5.5-3.5 3.5-.5-.5zm-727 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm110 0 .5.5-3.5 3.5-.5-.5zm305 0v1zm12 0v1zm28 0q1.5 1-1 2-1.5-1 1-2Zm94 0q2.5 1 1 2-2.5-1-1-2Zm-363 1v1zm99 0 .5 1.5h-1zm12 0 .5 1.5h-1zm56 0 .5 1.5h-1zm-258 1-.5 1.5-1.5 2.5.5-1.5zm79 0q2.5 1 1 2-2.5-1-1-2Zm168 0v1zm17 0 .5 1.5h-1zm11 0 .5 1.5h-1zm-380 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm185 0 2.5 4.5h-1l-2-4zm227 0 .5 1.5h-1zm12 0 .5 1.5h-1zm27 0v1zm98 0 2.5 3.5q-1 1.5-2-1zm144 0 .5.5-2.5 2.5-.5-.5zm15 0 .5.5-3.5 3.5-.5-.5zm-424 1 .5 1.5h-1zm66 0 .5 1.5h-1zm114 0 .5.5-2.5 2.5-.5-.5zm136 0q1.5 1-1 2-1.5-1 1-2Zm-496 1q1.5 1-1 2-1.5-1 1-2Zm70 0q2.5 1 1 2-2.5-1-1-2Zm122 0 .5 1.5h-1zm43 0 .5 1.5h-1zm19 0 .5 1.5h-1zm11 0 .5 1.5h-1zm81 0v1zm87 0q2.5 1 1 2-2.5-1-1-2Zm-547 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm687 0 .5.5-3.5 3.5-.5-.5zm-599 1v1zm259 0 .5 1.5h-1zm62 0 .5 1.5h-1zm12 0 .5 1.5h-1zm26 0v1zm149 0v1zm-496 1v1zm74 0v1zm109 0 .5 1.5h-1zm53 0 .5 1.5h-1zm21 0 .5 1.5h-1zm11 0 .5 1.5h-1zm91 0v1zm78 0q2.5 1 1 2-2.5-1-1-2Zm13 0 1.5 3.5h-1q-1.7-1.5-.5-3.5Zm150 0 .5.5-2.5 2.5-.5-.5zm-710 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm85 0 .5 1.5h-1zm99 0v1zm109 0 .5 1.5h-1zm151 0v1zm149 0v1zm-496 1v1zm76 0 .5 1.5h-1zm171 0 .5 1.5h-1zm74 0 .5 1.5h-1zm38 0v1zm224 0 .5.5-2.5 2.5-.5-.5zm-495 1 .5 1.5h-1zm97 0 .5 1.5h-1zm51 0 .5 1.5h-1zm23 0 .5 1.5h-1zm50 0v1zm37 0v1zm94 0v1zm-547 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm82 0v1zm12 0v1zm198 0 .5 1.5h-1zm73 0v1zm88 0v1zm137 0v1zm101 0 .5.5-3.5 3.5-.5-.5zm-519 1v1zm169 0 .5 1.5h-1zm195 0 .5 1.5h-1zm12 0v1zm-467 1 .5 1.5h-1zm12 0v1zm91 0 .5 1.5h-1zm146 0 .5 1.5h-1zm25 0 .5 1.5h-1zm48 0 .5 1.5h-1zm12 0 .5 1.5h-1zm25 0v1zm12 0v1zm221 0 .5.5-2.5 2.5-.5-.5zm-683 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm279 0 .5 1.5h-1zm85 0v1zm223 0 .5 2.5h-1zm-416 1v1zm120 0 .5 1.5h-1zm244 0v1zm12 0 .5 1.5h-1zm137 0 .5.5-3.5 3.5-.5-.5zm-594 1v1zm248 0v1zm16 0 .5 1.5h-1zm58 0 .5 1.5h-1zm25 0 .5 1.5h-1zm12 0v1zm-459 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm76 0v1zm105 0 .5 2.5h-1zm97 0 .5 1.5h-1zm47 0v1zm38 0v1zm35 0 .5 1.5h-1zm266 0 .5.5-2.5 2.5-.5-.5zm-494 1 .5 1.5h-1zm364 0v1zm-447 1 .5 1.5h-1zm203 0 .5 1.5h-1zm45 0v1zm18 0 .5 1.5h-1zm93 0v1zm100 0 .5 1.5h-1zm-556 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm322 0v1zm40 0 .5 1.5h-1zm45 0 .5 1.5h-1zm25 0 .5 1.5h-1zm242 0 .5.5-3.5 3.5-.5-.5zm-601 1 .5 1.5h-1zm204 0 .5 1.5h-1zm118 0 .5 1.5h-1zm138 0 .5 2.5h-1zm124 0 .5.5-2.5 2.5-.5-.5zm-368 1 .5 1.5h-1zm43 0v1zm20 0 .5 1.5h-1zm91 0 .5 2.5h-1zm-453 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm82 0 .5 3.5h-1zm85 0 .5 6-86-.5 85-.5zm11 0 .5 6.5h-1zm141 0v1zm42 0 .5 1.5h-1zm43 0 .5 1.5h-1zm-128 1 .5 1.5h-1zm116 0 .5 1.5h-1zm151 0 .5 3.5h-1zm108 0q1.5 1-1 2-1.5-1 1-2Zm16 0 .5.5-3.5 3.5-.5-.5zm-338 1v1zm-339 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm286 0 .5 1.5h-1zm30 0v1zm33 0v1zm11 0 .5 1.5h-1zm67 0 .5 5.5h-1zm103 0 .5 4.5h-1zm-462 1 .5 14.5h-1zm333 0 .5 1.5h-1zm-126 1 .5 1.5h-1zm51 0v1zm63 0 .5 1.5h-1zm49 0 .5 12.5h-1zm222 0v1zm-670 1 2.5 2.5-.5.5-2.5-2.5zm12 0q2.5 1 1 2-2.5-1-1-2Zm313 0 .5 1.5h-1zm35 0v1zm11 0 .5 1.5h-1zm-74 1 .5 1.5h-1zm113 0 .5 1.5h-1zm260 0 2.5 2.5-.5.5-2.5-2.5zm-335 1 .5 1.5h-1zm-321 1 2.5 2.5-.5.5-2.5-2.5zm272 0v1zm38 0 .5 1.5h-1zm37 0v1zm37 0 .5 1.5h-1zm-395 1q2.5 1 1 2-2.5-1-1-2Zm369 0v1zm286 0 4.5 4.5-.5.5-4.5-4.5zm-360 1v1zm36 0 .5 1.5h-1zm75 0 .5 1.5h-1zm-122 1 .5 1.5h-1zm36 0 .5 1.5h-1zm39 0v1zm-357 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm356 0v1zm24 0v1zm280 0 11.5 11.5-.5.5-11.5-11.5zm-587 1 96.5.5-96.5.5zm209 0 .5 1.5h-1zm34 0 .5 1.5h-1zm104 0 .5 6.5h-1zm-115 1 .5 1.5h-1zm41 0v1zm45 0v1zm132 0 .5 4.5h-1zm-533 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm269 0v1zm86 0v1zm22 0 .5 1.5h-1zm-64 1 .5 1.5h-1zm-32 1 .5 1.5h-1zm64 0v1zm43 0 .5 1.5h-1zm144 0 .5 3.5h-1zm116 0 7.5 7.5-.5.5-7.5-7.5zm-658 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm69 0 .5 2.5h-1zm199 0 .5 1.5h-1zm32 0v1zm54 0 .5 1.5h-1zm-44 1 .5 1.5h-1zm64 0 .5 1.5h-1zm-30 1v1zm84 0 .5 2.5h-1zm-438 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm278 0v1zm19 0v1zm56 0 .5 1.5h-1zm30 0v1zm-327 1 .5 2.5h-1zm211 0v1zm40 0 .5 1.5h-1zm209 0 .5 1.5h-1zm-173 1v1zm28 0v1zm44 0 .5 1.5h-1zm-425 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm66 0 .5 1.5h-1zm211 0 .5 1.5h-1zm17 0v1zm58 0 .5 1.5h-1zm28 0 .5 1.5h-1zm145 0 .5 1.5h-1zm-259 1 .5 1.5h-1zm38 0 .5 1.5h-1zm121 0v1zm-83 1 .5 1.5h-1zm26 0 .5 1.5h-1zm145 0v1zm-523 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm53 0 .5 1.5h-1zm12 0 .5 1.5h-1zm226 0v1zm60 0 .5 1.5h-1zm315 0 11.5 11.5-.5.5-11.5-11.5zm-390 1 .5 1.5h-1zm101 0v1zm35 0v1zm12 0 .5 1.5h-1zm98 0 .5 1.5h-1zm130 0 7.5 7.5-.5.5-7.5-7.5zm-387 1 .5 1.5h-1zm36 0v1zm40 0 .5 1.5h-1zm169 0v1zm-520 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm64 0 .5 1.5h-1zm224 0 .5 1.5h-1zm62 0 .5 1.5h-1zm13 0 .5 1.5h-1zm-311 1v1zm322 0 .5 1.5h-1zm37 0v1zm12 0v1zm84 0 .5 1.5h-1zm-361 1 2.5 1.5-1.5-.5q-2.4-.1-1-1Zm118 0 .5 1.5h-1zm11 0 .5 1.5h-1zm23 0v1zm42 0 .5 1.5h-1zm179 0v1zm-529 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm63 0v1zm222 0 .5 1.5h-1zm137 0v1zm-371 1v1zm97 0v1zm201 0v1zm11 0 .5 1.5h-1zm50 0v1zm94 0v1zm12 0 .5 1.5h-1zm-452 1v1zm79 0v1zm7 0v1zm47 0 .5 2.5h-1zm77 0 .5 1.5h-1zm21 0v1zm44 0 .5 1.5h-1zm32 0 .5 1.5h-1zm52 0v1zm-433 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm50 0v1zm100 0 1.5 2.5h-1zm111 0 .5 1.5h-1zm21 0 .5 1.5h-1zm127 0v1zm92 0q1.5 1-1 2-1.5-1 1-2Zm-438 1v1zm77 0v1zm208 0v1zm9 0 .5 1.5h-1zm65 0 3.5 4.5-.5.5-2.5-2.5zm91 0v1zm-462 1 1.5 2.5q-1 1.5-2-1zm241 0v1zm46 0 .5 1.5h-1zm30 0 .5 1.5h-1zm42 0 1.5 2.5q-1 1.5-2-1zm-420 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm62 0q2.5 1 1 2-2.5-1-1-2Zm75 0v1zm45 0 .5 2.5h-1zm78 0 .5 1.5h-1zm11 0 .5 1.5h-1zm8 0 .5 1.5h-1zm218 0q1.5 1-1 2-1.5-1 1-2Zm13 0v1zm146 0 7.5 7.5-.5.5-7.5-7.5zm-508 1v1zm46 0 .5 1.5h-1zm153 0v1zm-211 1q1.5 1-1 2-1.5-1 1-2Zm153 0v1zm48 0 .5 1.5h-1zm17 0 .5 1.5h-1zm155 0q1.5 1-1 2-1.5-1 1-2Zm-519 1q2.5 1 1 2-2.5-1-1-2Zm12 0q2.5 1 1 2-2.5-1-1-2Zm49 0v1zm96 0v1zm218 0 .5 1.5h-1zm45 0v1zm85 0 .5.5-7.5 7.5-.5-.5zm179 0 11.5 11.5-.5.5-11.5-11.5zm-609 1 6.5 6.5-.5.5-6.5-6.5zm130 0 1.5 2.5q-1 1.5-2-1zm66 0 .5 1.5h-1zm11 0 .5 1.5h-1zm6 0v1zm70 0 .5 1.5h-1zm-296 1q2.5 1 1 2-2.5-1-1-2Zm94 0v1zm37 0 .5 1.5h-1zm105 0v1zm50 0 .5 1.5h-1zm73 0q2.5 1 1 2-2.5-1-1-2Zm14 0 4.5 4.5-.5.5-4.5-4.5zm82 0v1zm-515 1q2.5 1 1 2-2.5-1-1-2Zm141 0 .5.5-5.5 5.5-.5-.5zm220 0 .5 1.5h-1zm11 0 .5 1.5h-1zm-219 1v1zm117 0 .5 1.5h-1zm11 0 .5 1.5h-1zm4 0v1zm72 0 .5 1.5h-1zm-295 1 2.5 2.5-.5.5-2.5-2.5zm130 0v1zm13 0q2.5 1 1 2-2.5-1-1-2Zm90 0 .5 1.5h-1zm52 0 .5 1.5h-1zm74 0 3.5 3.5-.5.5-3.5-3.5zm92 0 .5.5-2.5 2.5-.5-.5zm-511 1 2.5 2.5-.5.5-2.5-2.5zm150 0 .5.5-2.5 2.5-.5-.5zm41 1 2.5 4.5q-1 1.5-2-1-1.7-1.5-.5-3.5Zm91 0v1zm74 0 .5 1.5h-1zm2 0v1zm11 0 .5 1.5h-1zm68 0 2.5 2.5-.5.5-2.5-2.5zm-168 1 .5 1.5h-1zm11 0 1.5 2.5q-1 1.5-2-1zm12 0 .5 1.5h-1zm54 0 .5 1.5h-1zm328 0 7.5 7.5-.5.5-7.5-7.5zm-594 1q2.5 1 1 2-2.5-1-1-2Zm52 0q1.5 1-1 2-1.5-1 1-2Zm359 0q1.5 1-1 2l-2 1q-1.5-1 1-2zm-488 1q2.5 1 1 2-2.5-1-1-2Zm61 0 3.5 3.5-.5.5-3.5-3.5zm144 0q2.5 1 1 2-2.5-1-1-2Zm149 0v1zm11 0 .5 1.5h-1zm73 0 4.5 2.5-1.5.5-3.5-2.5zm66 0 .5.5-2.5 2.5-.5-.5zm-424 1v1zm46 0v1zm17 0 .5.5-4.5 4.5-.5-.5zm145 0 .5 1.5h-1zm-206 1v1zm42 0v1zm84 0v1zm59 0v1zm77 0v1zm139 0v1zm-481 1q2.5 1 1 2-2.5-1-1-2Zm82 0v1zm38 0v1zm88 0 1.5.5-1.5.5zm214 0 3.5 3.5-.5.5-3.5-3.5zm20 0v1zm36 0 1.5.5-1.5.5zm-393 1v1zm32 0v1zm73 0 3.5 3.5-.5.5-3.5-3.5zm22 0 2.5.5-2.5.5zm73 0 .5 1.5h-1zm77 0 .5 1.5h-1zm82 0 1.5.5-1.5.5zm32 0v1zm21 0 .5.5-2.5 2.5-.5-.5zm-432 1 2.5 2.5-.5.5-2.5-2.5zm23 0 1.5.5-1.5.5zm25 0 1.5.5-1.5.5zm153 0 .5 1.5h-1zm77 0v1zm104 0 1.5.5-1.5.5zm25 0 1.5.5-1.5.5zm219 0 9.5 9.5-.5.5-9.5-9.5zm-689 1q2.5 1 1 2-2.5-1-1-2Zm90 0 3.5.5-3.5.5zm14 0 3.5.5-3.5.5zm29 0 .5.5-2.5 2.5-.5-.5zm316 0 2.5.5-2.5.5zm16 0 2.5.5-2.5.5zm-183 1 .5 1.5h-1zm143 0q2.5 1 1 2-2.5-1-1-2Zm66 0q1.5 1-1 2-1.5-1 1-2Zm-424 1q2.5 1 1 2-2.5-1-1-2Zm275 0v1zm17 0v1zm-357 1q2.5 1 1 2-2.5-1-1-2Zm127 0v1zm65 0 4.5 2.5-1.5.5-3.5-2.5zm71 0v1zm163 0v1zm60 0q1.5 1-1 2l-5 2v-1zm191 0 5.5 5.5-.5.5-5.5-5.5zm-609 1v1zm57 0q1.5 1-1 2l-1.5-.5zm154 0 .5 1.5h-1zm149 0v1zm-358 1v1zm271 0v1zm15 0 .5 1.5h-1zm74 0v1zm-428 1q2.5 1 1 2-2.5-1-1-2Zm70 0v1zm49 0v1zm77 0v1zm66 0 .5 1.5h-1zm168 0v1zm-358 1 1.5.5-1.5.5zm45 0v1zm81 0 1.5.5-1.5.5zm78 0 .5 1.5h-1zm156 0v1zm44 0v1zm-401 1v1zm39 0v1zm89 0 2.5.5-2.5.5zm137 0v1zm13 0v1zm82 0v1zm38 0v1zm-395 1 1.5.5-1.5.5zm32 0 1.5.5-1.5.5zm328 0 1.5.5-1.5.5zm31 0 1.5.5-1.5.5zm-387 1 3.5.5-3.5.5zm22 0 2.5.5-2.5.5zm339 0 2.5.5-2.5.5zm20 0 3.5.5-3.5.5zm-372 1 5.5.5-5.5.5zm361 0 4.5.5-4.5.5z" opacity=".3"/><path fill="#295f9c" stroke="#295f9c" d="m1525.5 88 7 1q5.5 2 8.5 6.5l3 8v109l-4 4-2 4-1 7-2.5 2.5-3 1h-9l-3-1-2.5-2.5-1-7-5-7v-113l2-5 4.5-4.5zm28 167 1.5.5-1.5.5zm4 1 2.5.5-2.5.5zm4 1v1zm2 1 7.5 7.5-.5.5-7.5-7.5z"/><path fill="#3e3e40" stroke="#3e3e40" d="M1547.5 257v1zm-7 6v1zm-1465 1v1zm1464 1v1zm-1456 1v1zm1455 2v1zm-1447 2v1zm9 9v1zm1443 5v1zm-1440 1v1zm-34 2v1zm35 1v1zm938 0v1zm-966 5v1zm965 0v1zm-964 2v1zm963 0v1zm-858 2v1zm262 0v1zm146 0v1zm105 0v1zm343 0v1zm192 0v1zm123 0v1zm-914 1v1zm156 0v1zm441 0v1zm312 0v1zm-1086 1v1zm207 0v1zm96 0v1zm158 0v1zm45 0v1zm116 0v1zm318 0v1zm176 0v1zm-1206 1v1zm64 0v1zm30 0v1zm167 0v1zm168 0v1zm195 0v1zm60 0v1zm72 0v1zm30 0v1zm-788 1v1zm304 0v1zm86 0v1zm120 0v1zm49 0v1zm232 0v1zm235 0v1zm49 0v1zm138 0v1zm-1215 1v1zm62 0v1zm42 0v1zm286 0v1zm211 0v1zm114 0v1zm81 0v1zm230 0v1zm-920 1v1zm333 0v1zm190 0v1zm58 0v1zm111 0v1zm-690 1v1zm149 0v1zm54 0v1zm256 0v1zm182 0v1zm51 0v1zm222 0v1zm144 0v1zm54 0v1zm-1283 1v1zm505 0v1zm62 0v1zm65 0v1zm451 0v1zm65 0v1zm-1091 1q1.5 1-1 2-1.5-1 1-2Zm117 0v1zm273 0v1zm246 0v1zm56 0v1zm117 0v1zm-751 1v1zm449 0v1zm71 0v1zm31 0v1zm110 0v1zm31 0v1zm273 0v1zm145 0 .5.5-3.5 3.5-.5-.5zm-910 1 .5.5-2.5 2.5-.5-.5zm64 0q2.5 1 1 2-2.5-1-1-2Zm-201 1 3.5 3.5-.5.5-3.5-3.5zm383 0q1.5 1-1 2-1.5-1 1-2Zm133 0v1zm54 0v1zm406 0q2.5 1 1 2-2.5-1-1-2Zm-1043 1v1zm528 0q2.5 1 1 2-2.5-1-1-2Zm164 0v1zm273 0q1.5 1-1 2-1.5-1 1-2Zm-1024 1v1zm-80 2v1zm541 0v1zm-129 1v1zm909 0v1zm-624 1v1zm104 0v1zm298 0q1.5 1-1 2-1.5-1 1-2Zm-1101 1v1zm545 0v1zm130 0q2.5 1 1 2-2.5-1-1-2Zm-541 1q1.5 1-1 2-1.5-1 1-2Zm449 0q1.5 1-1 2-1.5-1 1-2Zm609 0q2.5 1 1 2-2.5-1-1-2Zm-646 1v1zm279 0v1zm-828 1v1zm182 1v1zm2 0v1zm189 0v1zm128 0v1zm2 0v1zm47 0v1zm154 0v1zm27 0v1zm46 0v1zm27 0v1zm70 0v1zm2 0v1zm406 0v1zm-1285 1v1zm29 0v1zm149 0v1zm190 0v1zm145 0v1zm73 0v1zm42 0v1zm57 0v1zm417 0v1zm42 0v1zm148 0v1zm252 0v1zm-1546 1v1zm114 0v1zm86 0v1zm188 0v1zm130 0v1zm108 0v1zm23 0v1zm181 0v1zm62 0v1zm273 0v1zm132 0v1zm247 0v1zm-1547 1v1zm113 0v1zm384 0v1zm26 0v1zm190 0v1zm27 0v1zm44 0v1zm85 0v1zm274 0v1zm-1033 1v1zm30 0v1zm255 0v1zm35 0v1zm159 0v1zm103 0v1zm175 0v1zm306 0v1zm35 0v1zm96 0v1zm240 0 .5.5-2.5 2.5-.5-.5zm-1335 1v1zm155 0v1zm537 0v1zm238 0v1zm134 0v1zm-1167 1v1zm554 0v1zm33 0v1zm48 0v1zm42 0v1zm81 0v1zm240 0v1zm72 0v1zm-1005 1v1zm41 0q2.5 1 1 2-2.5-1-1-2Zm187 0v1zm221 0v1zm516 0v1zm-1109 1v1zm667 0v1zm21 0v1zm94 0v1zm96 0 2.5 2.5-.5.5-2.5-2.5zm198 0v1zm237 0v1zm-598 1v1zm-718 1v1zm113 0v1zm78 0q2.5 1 1 2-2.5-1-1-2Zm316 0v1zm164 0v1zm407 0v1zm-744 1v1zm44 0v1zm865 0v1zm44 0v1zm-1290 1v1zm115 0v1zm30 0v1zm321 0v1zm98 0v1zm81 0v1zm162 0v1zm30 0v1zm273 0v1zm81 0v1zm-1114 1v1zm305 0v1zm29 0v1zm182 0v1zm193 0v1zm376 0v1zm129 0v1zm226 0v1zm-628 1v1zm-775 1v1zm29 0v1zm420 0v1zm113 0v1zm432 0v1zm-1101 1v1zm68 0v1zm389 0v1zm77 0v1zm156 0v1zm88 0v1zm379 0v1zm-830 1v1zm-324 1v1zm552 0v1zm28 0v1zm215 0v1zm360 0v1zm28 0v1zm323 0v1zm-1132 1v1zm79 0v1zm615 0v1zm215 0v1zm-568 1v1zm32 0v1zm135 0v1zm-752 1v1zm510 0v1zm49 0v1zm84 0v1zm49 0v1zm273 0v1zm137 0v1zm-1169 1v1zm1121 0v1zm-1082 1v1zm566 0v1zm48 0v1zm30 0v1zm-617 1v1zm512 0v1zm453 0v1zm-902 2v1zm525 0v1zm28 0v1zm-736 1v1zm-32 1v1zm843 0v1zm338 0v1zm-1179 1v1zm149 0v1zm564 0v1zm78 0v1zm323 0v1zm-1111 2 2.5 2.5-.5.5-2.5-2.5zm687 0v1zm-657 1v1zm89 1v1zm593 1v1zm74 0v1zm298 0v1zm0 2v1zm-965 1v1zm594 0v1zm46 0v1zm26 0v1zm-98 2v1zm-681 1v1zm562 0v1zm172 0v1zm18 0v1zm-612 1v1zm965 0v1zm-1078 1v1zm682 0v1zm68 0v1zm55 0v1zm-97 1v1zm16 0v1zm145 0v1zm-692 1v1zm-203 2v1zm140 0v1zm595 0v1zm14 0v1zm356 0v1zm63 0v1zm-1055 1v1zm566 0v1zm516 1v1zm-1195 1v1zm141 0v1zm692 0v1zm273 0v1zm61 0v1zm-456 1v1zm62 0v1zm120 0v1zm-243 1v1zm429 0v1zm-273 1v1zm388 0v1zm-545 1v1zm-650 2v1zm116 0v1zm29 0v1zm420 0v1zm84 0v1zm65 0v1zm58 0v1zm213 0v1zm125 0v1zm-911 1v1zm692 0v1zm-864 1v1zm713 0v1zm6 0v1zm336 0v1zm-965 1v1zm30 0v1zm419 0v1zm30 0v1zm51 0q1.5 1-1 2-1.5-1 1-2Zm68 0v1zm56 0v1zm38 0v1zm30 0v1zm147 0v1zm126 0q2.5 1 1 2-2.5-1-1-2Zm51 0v1zm30 0v1zm-997 2 .5.5-2.5 2.5-.5-.5zm371 0v1zm109 0v1zm65 0v1zm4 0v1zm143 0q1.5 1-1 2-1.5-1 1-2Zm-891 1 .5.5-3.5 3.5-.5-.5zm29 1v1zm542 0v1zm107 0v1zm409 0v1zm32 0q2.5 1 1 2-2.5-1-1-2Zm-964 1v1zm449 0v1zm41 0v1zm75 0v1zm25 0v1zm2 0v1zm25 0v1zm42 0v1zm347 0v1zm-589 1v1zm105 0v1zm171 0v1zm114 0v1zm126 0v1zm-1060 1v1zm165 0v1zm414 0v1zm35 0v1zm173 0v1zm70 0v1zm238 0v1zm-1129 1v1zm579 0v1zm310 0v1zm114 0v1zm128 0v1zm67 0v1zm-1200 1v1zm861 0v1zm28 0v1zm119 0v1zm90 0v1zm37 0v1zm-1138 1v1zm136 0v1zm62 0v1zm449 0v1zm516 0v1zm-985 1v1zm408 0v1zm42 0v1zm15 0v1zm227 0v1zm274 0v1zm57 0v1zm-517 1v1zm291 0v1zm128 0v1zm-1067 1v1zm102 0v1zm596 0v1zm46 0v1zm196 1v1zm-387 1q2.5 1 1 2-2.5-1-1-2Zm609 0q1.5 1-1 2-1.5-1 1-2Zm-1164 1v1zm647 0 .5.5-4.5 4.5-.5-.5zm296 0v1zm-144 1q2.5 1 1 2-2.5-1-1-2Zm274 0 3.5 3.5-.5.5-3.5-3.5zm-965 1 4.5 4.5-.5.5-4.5-4.5zm594 0v1zm42 0v1zm-184 2q2.5 1 1 2-2.5-1-1-2Zm386 0v1zm-243 1v1zm40 0v1zm60 0 2.5 2.5-.5.5-2.5-2.5zm355 0q1.5 1-1 2-1.5-1 1-2Zm-1166 3v1zm646 0v1zm312 0q2.5 1 1 2-2.5-1-1-2Zm131 0v1zm-515 1v1zm587 0v1zm-1164 1v1zm646 0v1zm70 0v1zm36 0v1zm68 0v1zm275 0v1zm-1097 1v1zm189 0v1zm692 0v1zm86 0v1zm-969 1v1zm586 0v1zm61 0v1zm455 0v1zm61 0v1zm-1026 1v1zm51 0v1zm400 0v1zm57 0v1zm184 0v1zm51 0v1zm93 0v1zm131 0v1zm57 0v1zm-1022 1v1zm47 0v1zm404 0v1zm53 0v1zm188 0v1zm47 0v1zm281 0v1zm-1168 1v1zm193 0v1zm649 0v1zm43 0v1zm-890 1v1zm158 0v1zm38 0v1zm413 0v1zm279 0v1zm109 0v1zm171 0v1zm-1007 1v1zm32 0v1zm692 0v1zm248 1v1zm-949 1v1zm439 0v1zm15 0v1zm238 0v1zm278 0v1zm-395 38v1zm2 3v1zm2 3v1zm2 3v1zm2 3v1zm2 3v1zm-10 1q2.5 1 1 2-2.5-1-1-2Zm12 2v1zm-9 2v1zm11 1v1zm-9 2v1zm11 1v1zm-9 2v1zm11 1v1zm244 1v1zm-253 1v1zm252 1q1.5 1-1 2-1.5-1 1-2Zm-80 1v1zm355 0v1zm6 0v1zm124 0v1zm-655 1v1zm178 0v1zm362 0v1zm-388 1v1zm92 0v1zm268 0v1zm32 0v1zm102 0v1zm-497 1v1zm298 0v1zm11 0v1zm-456 1v1zm186 0v1zm118 0v1zm200 0v1zm135 0v1zm109 0v1zm-606 1v1zm173 0v1zm444 0q1.5 1-1 2-1.5-1 1-2Zm-619 1v1zm413 0v1zm-551 1v1zm190 0v1zm252 0v1zm190 0v1zm109 1v1zm-608 1v1zm24 0v1zm36 0v1zm193 0v1zm170 0v1zm-404 1v1zm23 0v1zm277 0v1zm61 0v1zm22 0v1zm93 0q1.5 1-1 2-1.5-1 1-2Zm123 0v1zm-573 1v1zm79 0v1zm47 0v1zm235 0v1zm-525 1v1zm115 0q1.5 1-1 2-1.5-1 1-2Zm17 0v1zm51 0v1zm190 0v1zm101 0q1.5 1-1 2-1.5-1 1-2Zm54 0v1zm18 0v1zm176 0v1zm-592 1v1zm39 0v1zm321 0v1zm40 0v1zm-402 1v1zm298 0v1zm62 0v1zm122 0q1.5 1-1 2-1.5-1 1-2Zm122 0v1zm-730 1v1zm124 0v1zm165 0v1zm73 0v1zm10 0v1zm160 0v1zm-360 1v1zm128 0v1zm318 0v1zm97 0v1zm-529 1q2.5 1 1 2-2.5-1-1-2Zm177 0v1zm71 0v1zm47 0v1zm-479 1v1zm105 0q1.5 1-1 2-1.5-1 1-2Zm13 0v1zm231 0v1zm22 0v1zm50 0v1zm192 0q1.5 1-1 2-1.5-1 1-2Zm110 0q1.5 1-1 2-1.5-1 1-2Zm-187 1q2.5 1 1 2-2.5-1-1-2Zm66 0v1zm107 0q1.5 1-1 2-1.5-1 1-2Zm-347 1v1zm100 0v1zm-460 1v1zm346 0v1zm83 0v1zm120 0v1zm-363 1v1zm101 0v1zm184 0v1zm-480 1v1zm108 0v1zm507 0v1zm96 0v1zm13 0v1zm-713 1v1zm108 0q1.5 1-1 2-1.5-1 1-2Zm235 0v1zm112 0v1zm82 0q2.5 1 1 2-2.5-1-1-2Zm-362 1v1zm11 0v1zm-195 1v1zm104 0v1zm-93 1v1zm185 0v1zm110 0v1zm45 0v1zm123 0v1zm86 0v1zm50 0v1zm94 0v1zm13 0q1.5 1-1 2-1.5-1 1-2Zm-614 1v1zm11 0v1zm72 0v1zm248 0v1zm115 0v1zm-547 1v1zm195 0v1zm99 0v1zm127 0v1zm38 0v1zm-448 1v1zm174 0v1zm285 0v1zm-274 1v1zm109 0v1zm153 0v1zm91 0v1zm148 0v1zm-695 1v1zm184 0v1zm523 0v1zm-696 1v1zm537 0v1zm11 0v1zm44 0v1zm-507 1v1zm89 0v1zm192 0v1zm-375 1v1zm426 0v1zm121 0v1zm141 0v1zm-677 1v1zm281 0v1zm160 0v1zm148 0v1zm100 0v1zm-516 1v1zm192 0v1zm172 0v1zm-546 1v1zm101 0v1zm200 0v1zm48 0v1zm111 0v1zm97 0v1zm125 0q1.5 1-1 2-1.5-1 1-2Zm-671 1v1zm438 0v1zm-266 1v1zm10 0v1zm182 0v1zm37 0v1zm135 0v1zm146 0q1.5 1-1 2-1.5-1 1-2Zm-691 1v1zm98 0v1zm248 0v1zm-335 1v1zm289 0v1zm120 0v1zm255 0v1zm-385 1v1zm46 0v1zm38 0v1zm-372 1v1zm343 0v1zm64 0v1zm-396 1v1zm84 0v1zm588 0v1zm-350 1v1zm335 0v1zm-666 1v1zm340 0v1zm101 1v1zm102 0v1zm-461 1v1zm216 0v1zm32 0v1zm84 0v1zm262 0v1zm-674 1v1zm286 0v1zm51 0v1zm321 0 1.5.5-1.5.5zm-297 1v1zm40 0v1zm-311 1v1zm237 0v1zm-30 1v1zm39 0v1zm26 1v1zm38 1v1zm-28 1v1zm38 0v1zm248 0 3.5 2.5-.5.5-2-2q-2.4-.1-1-1Zm-370 1v1zm75 0v1zm-347 1v1zm357 1v1zm-9 1v1zm-346 1v1zm72 0v1zm199 0v1zm85 1v1zm-9 1v1zm43 0v1zm-388 1v1zm280 0v1zm381 0 3.5 3.5-.5.5-3.5-3.5zm-306 1v1zm-364 1v1zm355 0v1zm31 0v1zm-375 1v1zm385 0v1zm264 0 2.5 2.5-.5.5-2.5-2.5zm-380 1v1zm31 0v1zm219 0v1zm-528 1v1zm354 0v1zm-343 1v1zm527 0v1zm-230 1v1zm-306 1v1zm353 0v1zm82 0v1zm-424 1v1zm55 0v1zm459 0v1zm-220 1v1zm85 0v1zm-388 1v1zm276 0v1zm10 0v1zm-275 1v1zm511 0v1zm-457 1v1zm237 0v1zm75 0v1zm47 0v1zm-422 1v1zm309 0v1zm124 0v1zm97 0v1zm134 0 2.5 2.5-.5.5-2.5-2.5zm-653 1v1zm508 0v1zm159 0 3.5 3.5-.5.5-3.5-3.5zm-614 1v1zm11 0v1zm348 0v1zm-421 1v1zm156 0q1.5 1-1 2-1.5-1 1-2Zm51 0v1zm99 0v1zm53 0v1zm13 0v1zm10 0v1zm134 0v1zm11 0v1zm-516 1v1zm147 0v1zm116 0v1zm241 1v1zm11 0v1zm-524 1v1zm152 0v1zm43 0v1zm108 0v1zm55 0v1zm-347 1v1zm51 0v1zm99 0v1zm260 0v1zm91 0v1zm-438 1v1zm209 0v1zm150 0v1zm-431 1v1zm61 0v1zm239 0v1zm57 0v1zm63 0v1zm-409 1v1zm137 0v1zm218 0v1zm10 0v1zm132 0v1zm-446 1v1zm96 0v1zm114 0v1zm149 0v1zm12 0v1zm86 0v1zm151 0 2.5 2.5-.5.5-2.5-2.5zm-668 1v1zm192 0v1zm88 0v1zm17 0v1zm59 0v1zm-345 1v1zm144 0v1zm-93 1v1zm301 0v1zm58 0v1zm82 0q1.5 1-1 2-1.5-1 1-2Zm-501 1v1zm73 0 3.5 3.5-.5.5-3.5-3.5zm129 0v1zm83 0v1zm9 0v1zm390 1 3.5 3.5-.5.5-3.5-3.5zm-672 1v1zm50 0v1zm77 0 .5.5-2.5 2.5-.5-.5zm231 0v1zm51 0q2.5 1 1 2-2.5-1-1-2Zm90 0v1zm-509 1v1zm190 0v1zm12 0v1zm66 0v1zm14 0v1zm213 0q1.5 1-1 2-1.5-1 1-2Zm-217 1v1zm-87 1v1zm90 1v1zm156 0v1zm-306 1v1zm61 0v1zm484 0 2.5 2.5-.5.5-2.5-2.5zm-595 1v1zm126 0v1zm72 0q2.5 1 1 2-2.5-1-1-2Zm209 0v1zm-279 1v1zm157 0v1zm76 0v1zm44 0v1zm-275 1v1zm59 0v1zm77 0v1zm97 0v1zm40 0v1zm-397 1v1zm36 0v1zm72 0 2.5 2.5-.5.5-2.5-2.5zm19 0v1zm214 0q2.5 1 1 2-2.5-1-1-2Zm54 0v1zm-392 1v1zm30 0v1zm100 0v1zm259 0v1zm20 0v1zm-428 1v1zm23 0v1zm254 0v1zm105 0v1zm22 0v1zm-338 1v1zm295 0v1zm-358 1v1zm-65 1v1zm125 0v1zm67 0v1zm148 0v1zm15 0v1zm71 0v1zm58 0v1zm-361 1v1zm71 0v1zm234 0v1zm54 0v1zm208 0 3.5 3.5-.5.5-3.5-3.5zm-569 1v1zm75 0v1zm234 0v1zm50 0v1zm199 0 2.5 2.5-.5.5-2.5-2.5zm-677 1v1zm339 0v1zm137 0v1zm-403 1v1zm41 0v1zm319 0v1zm40 0v1zm-362 1v1zm325 0v1zm34 0v1zm-390 1v1zm386 0v1zm-19 1v1zm12 0v1z"/><path fill="#3e3e40" stroke="#3e3e40" d="M1551.5 256h5l6 2 61.5 61.5-10.5 1.5-7.5 5.5-4 7v4l-1.5 3.5-60.5-59.5-2-4v-8l3-7 3.5-3.5zM1 264h73.5l15 5 10.5 9.5 3 5 2 6v3l1 1v11l-1 1-1 7-3 6-8.5 9.5-7.5 4.5q11.8 4.7 19 14l6 12q-1 4 1 5v13l-1 1v4l-3 8-4 6-6.5 6.5-11 6-6 1-1 1h-4l-1 1H1zm26 21v39h38l8-4q4-3 6-9v-12l-2-5-7-7-6-1-1-1zm0 61v44h38l1-1 7-1 5-3 3-3 3-6q-1-5 1-6l-1-9-4-7-5-5-9-3zm1016-76h25v29h30v23h-30v53.5q2 6 6.5 9.5l6 3h18.5v23h-26.5l-1-1h-4l-6-3h-2l-9.5-7.5-7-12v-3l-2-5V322h-20v-23h15.5l4.5-3.5q1.7-1.8 1-6l1-1zm-859.5 27h6l.5.5V322h-8.5l-1 1-6 1q-7.7 3.3-12.5 9.5l-4 9V411h-26.5l-.5-.5V299h26v12.5h1l2.5-3.5 5-4 10-5 7-1zm262 0h15l1 1h4l6 2q11 4.5 17.5 13.5l5 9 2 6v5l1 1V411h-27v-71.5l-2-6-4-5V327h-1.5l-7-5-3-1h-6l-2-1-1 1h-6l-9 4-6.5 6.5-3 6q1 4-1 5V411h-25.5l-.5-.5V299h25v11.5l1.5.5 9-8 9-4 8-1zm129 0h15l1 1 8 1 13 7 6.5 6.5 6 11 1 6 1 1v6l1 1V411h-27v-69.5l-4-11-5.5-5.5-8-4h-6l-3-1-1 1h-5l-6 2-10.5 9.5-3 7V411h-26.5l-.5-.5V299h26v11.5l.5.5 4-4 12-7 6-2h4zm122 0h17l1 1h5l4 2h3l12 6 11.5 9.5 6 8 5 10 2 6v4l1 1 1 14-1 1v7q-2 1-1 5l-7 16-13.5 14.5-6 4-14 6q-3.2-.7-4 1h-6l-1 1h-13l-1-1h-6l-1-1h-3l-6-2-13-7-8.5-7.5-6-8-5-10-2-6v-3l-1-1-1-17 1-1v-6l1-1v-3l3-9q5.6-11.4 14.5-19.5l14-9h2l6-3 9-1zm1.5 24q-1 2-4 1l-9 5-7 7-3 5-2 6v3l-1 1v14l1 1 1 6 5 9 9 7 10 4h15q0-2 4-1l9-5 7-8 5-15v-10q-2-2-1-6l-6-12-6-7-8-4q-4 1-4-1zm514.5-24h17l1 1h5l1 1 6 1 14 7 10.5 9.5 7 10 4 9v3l2 5v5l1 1v12l-1 1v5l-1 1v3l-3 9q-5.2 10.8-13.5 18.5l-8 6-16 7q-3.2-.7-4 1h-6l-1 1h-13l-1-1-10-1-14-6q-9.8-5.7-16.5-14.5l-4-6-5-11v-3l-2-5v-10l-1-1 1-1v-10l1-1 2-10 7-13 7.5-8.5 13-9h2l5-3h3l4-2h5zm1.5 24-6 2-7 4-8 9-3 6-1 7-1 1v12q2 1 1 5l6 12 9 7 10 4h15q0-2 4-1l9-5 7-8 3-6 1-7 1-1v-13l-1-1v-3l-2-6-3-5-7-8-8-4q-4 1-4-1zm140.5-24h15l1 1h4l6 2q11 4.5 17.5 13.5l5 9 1 6 1 1v4l1 1V411h-27v-71.5l-3-8-7.5-7.5-7-3q-5.5 1-8-1l-1 1h-6l-9 4-6.5 6.5-4 10V411h-25.5l-.5-.5V299h25v11.5l1.5.5 9-8 6-3 6-1 1-1h4zm-1113 2h20l1 1 7 1 11 6 8 8 .5-16h24.5l.5.5V411h-25v-13.5l-.5-.5-8 8-11 6-6 2q-4.7-1.2-6 1h-12l-1-1h-5l-9-3-8-4-14.5-13.5-7-12-3-9q1-4-1-5v-9l-1-3 1-1v-9q2-1 1-5l4-9v-2l4-7 9.5-10.5 13-8h2l3-2 7-1zm13.5 21-1 1h-6l-3 1-9 5-8 9-3 6-1 7-1 1v12q2 1 1 5l6 12 9 7 9 4h16l10-4 4-3 5-6 5-12v-18l-2-6-5-9q-5-7-13-10zm84-21h26.5l.5.5V411h-26.5l-.5-.5zm430 0h26.5l.5 1.5 3 9 2 3 5 17 2 3 4 14 2 3 5 17 2 3 4 14 1.5 1.5 1.5-1.5 4-14 2-3 5-17 2-3 5-17 2-3 4-14 2-3 3-10.5h26.5q.8-.2.5 2.5l-3 6-3 10-2 3-3 10-2 3-4 13-4 8-4 13-4 8-4 13-4 8-4 13-1.5 1.5h-30l-1.5-1.5-4-13-4-8-4-13-4-8-4-13-2-3-3-10-7-16-1-5-7-16zm164.5 0h20l1 1h3l6 2q10.6 4.4 17 13l.5-16h24.5l.5.5V411h-25v-13.5l-.5-.5-8 8-11 6-6 2q-4.7-1.2-6 1h-12l-1-1h-5l-1-1-6-1-10-5-10.5-8.5-7-9-6-13v-3l-2-5-1-16 1-1v-7l1-1v-3l3-9q5.3-11.7 14.5-19.5l15-9 10-2zm13.5 21-1 1h-6l-6 2-5 3-9 10-5 13v14l1 1 1 6 5 9 7 6 11 5h16l10-4 5-4 4-5 5-13v-16l-1-1-1-6-6-10q-5-6-12-9zm172-21h25.5l.5.5V411h-25.5l-.5-.5zm406 142h9.5l.5.5v91l1.5.5 57-46 3-2h11q1.5 1-1 2l-59.5 48.5 63 60-10.5.5-63-58h-1.5v57.5l-.5.5h-9.5zm-702 8h8.5l1.5 1.5L918.5 578l.5-129h9.5l.5.5V596h-8.5l-.5-1.5-5-6L833.5 467l-.5 129h-9.5l-.5-.5zm273 7h10v29h36.5l.5.5v7.5h-38v70.5l1 1v5l2 6 7.5 8.5 7 3q4.8-1.2 6 1h15.5v7.5l-.5.5h-23l-12-5-7.5-7.5-4-8-1-9-1-1V493h-21v-8h14.5l6.5-3.5 1-2zm-86.5 26 17 2 6 3h2q8.8 4.7 15.5 11.5 7.9 8.6 12 21l1 8 1 1V543h-96.5q-.9-.1-.5 3.5l1 1v5l1 1v3l2 6q4.3 9.8 11.5 16.5l7 5 13 5h21l1-1 7-1 8-4 6.5-5.5 8.5-13.5q5 1 7.5 4.5-5.1 12.9-15.5 20.5l-11 6-6 2q-3.2-.7-4 1h-6l-1 1h-12l-1-1-9-1-12-5q-9.2-5.3-15.5-13.5l-4-6-6-14-1-8-1-1v-17l1-1 1-9 4-10 5-8 7.5-8.5q6.8-6.2 16-10l6-2h3l1-1h7zm-3.5 9-1 1h-4l-6 2-10 6-10 11-6 13q1 3-1 4v6l-1 1h87l-1-12-2-6-5-9-9-10-5-3h-2l-6-3h-5l-1-1zm364.5-9q4-1 5 1h8l1 1 10 2q13.7 5.8 22.5 16.5l6 9 3 7 2 6v4l1 1v9l1 3-1 1v9q-2 1-1 5l-4 9v2l-7 11-8.5 8.5-4 3-16 7q-3.2-.7-4 1h-6l-1 1h-10l-1-1h-6q-.7-1.7-4-1l-14-6q-7.8-4.7-13.5-11.5l-5-7-7-17q1-4-1-5v-19l1-1v-5l3-9 4-8 10.5-12.5 8-6 11-5h3l5-2h8zm-1.5 9-1 1h-6l-9 3-7 4-5 5h-2v2l-6 7-4 8-1 6-1 1v4l-1 1v16q2 1 1 6l2 6 6 11 11 10 5 3 11 4h6l1 1h8l1-1h6q0-2 4-1 8-3 15-8l10-12 3-6 2-6v-4l1-1v-20l-1-1-2-10-7-12-6-7-12-7-6-1-1-1h-6l-1-1zm131.5-9h3.5v10h-6.5l-1 1-6 1-11 6-5.5 5.5-3 4-4 9V596h-9.5l-.5-.5V485h9v18.5l.5.5 2.5-2.5 5.5-7.5q5.9-5.6 14-9l6-2h5zm-350 3h10q.8-.2.5 2.5l2 4v3l3 8 2 11 2 4 1 7 2 4 1 7 2 4 1 7 5 15v3l4 12 1 7 1.5 1.5 11.5-34.5v-3l8-22v-3l8-22v-3l4-10V485h12.5q.8-.2.5 2.5l16 48v3l8 22v3l7.5 20.5 3.5-9.5 1-7 2-4 2-11 2-4 1-7 5-15v-3l4-12 1-7 2-4 1-7 2-4v-3l1.5-1.5h9.5v3.5l-4 11-1 7-2 4v3l-2 4v3l-2 4v3l-2 4-2 10-2 4-1 7-2 4v3l-2 4v3l-2 4v3l-2 4v3l-2 4-2 10-1.5 1.5h-11l-.5-1.5-32.5-97.5-13.5 38.5v3l-13 37v3l-6 17.5h-12.5q-.7.3-.5-2.5l-4-12v-3l-2-4v-3l-2-4v-3l-2-4v-3l-2-4v-3l-2-4v-3l-5-15v-3l-2-4v-3l-2-4v-3l-2-4v-3l-2-4-1-7-2-4v-3z"/><path fill="#3b3d41" stroke="#3b3d41" d="m1549.5 256 1.5.5-1.5.5zm-4 2v1zM0 263l70 .5-69 .5v147h65.5v1H0zm76.5 1v1zm4 1v1zm1491 1 53.5 53.5-.5.5-53.5-53.5zm-1485 1v1zm1452 0v1zm-1450 1v1zm2 1v1zm952 1 .5 17.5h-1zm26 0 .5 28.5h-1zm-974 2 5.5 5.5-.5.5-5.5-5.5zm7 8v1zm1 2v1zm1 2v1zm-76 1v1z" opacity=".7"/><path fill="#3b3d41" stroke="#3b3d41" d="m60.5 285 2.5.5-2.5.5zm1484 0 56 56 .5-.5.5-1.5.5 3.5-.5.5-57.5-57.5zm-1478 1v1zm38 1v1zm-32 2 3.5 3.5-.5.5-3.5-3.5zm33 2 .5 1.5h-1zm936 1v1zm-2 4v1zm-858 1v1zm261 0 1.5.5-1.5.5zm19 0 1.5.5-1.5.5zm111 0 1.5.5-1.5.5zm19 0 1.5.5-1.5.5zm102 0 1.5.5-1.5.5zm21 0 1.5.5-1.5.5zm496 0 1.5.5-1.5.5zm21 0 1.5.5-1.5.5zm120 0 1.5.5-1.5.5zm19 0 1.5.5-1.5.5zm-1292 1v1zm99 0v1zm70 0 9.5.5-9.5.5zm191 0v1zm28 0v1zm102 0v1zm28 0v1zm92 0 1.5.5-1.5.5zm32 0v1zm219 0 9.5.5-9.5.5zm266 0v1zm31 0 1.5.5-1.5.5zm111 0v1zm28 0v1zm-1201 1v1zm65 0 1.5.5-1.5.5zm24 0v1zm172 0v1zm35 0v1zm94 0v1zm35 0v1zm86 0v1zm39 0v1zm207 0 1.5.5-1.5.5zm23 0 1.5.5-1.5.5zm164 0 .5 112 26 .5-27 .5zm83 0v1zm39 0v1zm60 0 .5 112h26v-68.5h1V412h-28zm44 0v1zm35 0v1zm-1144 1v1zm32 0v1zm165 0v1zm40 0v1zm90 0v1zm40 0v1zm80 0v1zm45 0v1zm41 0v1zm116 0v1zm43 0v1zm32 0v1zm239 0v1zm45 0v1zm98 0v1zm40 0v1zm-1149 1v1zm38 0v1zm160 0v1zm174 0v1zm75 0v1zm245 0v1zm38 0v1zm284 0v1zm93 0v1zm-1110 1v1zm199 0v1zm48 0v1zm130 0v1zm71 0v1zm55 0v1zm65 0v1zm58 0v1zm66 0v1zm272 0v1zm55 0v1zm89 0v1zm48 0v1zm-1219 1v1zm61 0v1zm251 0v1zm78 0v1zm119 0v1zm59 0v1zm185 0v1zm272 0v1zm59 0v1zm85 0v1zm52 0v1zm-1162 1v1zm384 0v1zm64 0v1zm579 0v1zm-1089 1v1zm60 0v1zm55 0v1zm203 0 2.5 2.5-.5.5-2.5-2.5zm72 0v1zm217 0v1zm28 0v1zm56 0v1zm28 0v1zm33 0v1zm55 0v1zm362 0q1.5 1-1 2-1.5-1 1-2Zm-1227 1v1zm317 0q1.5 1-1 2-1.5-1 1-2Zm248 0v1zm69 0v1zm174 0v1zm273 0v1zm69 0v1zm136 0 5.5 5.5-.5.5-5.5-5.5zm-1110 1q2.5 1 1 2-2.5-1-1-2Zm332 0 3.5 3.5-.5.5-3.5-3.5zm-395 1q1.5 1-1 2-1.5-1 1-2Zm449 0v1zm75 0q2.5 1 1 2-2.5-1-1-2Zm29 0v1zm28 0v1zm54 0v1zm28 0v1zm29 0q1.5 1-1 2-1.5-1 1-2Zm64 0 6.5 6.5-.5.5-6.5-6.5zm209 0q1.5 1-1 2-1.5-1 1-2Zm75 0v1zm-710 1q1.5 1-1 2-1.5-1 1-2Zm-470 1v1zm26 0v1zm382 0 2.5 2.5-.5.5-2.5-2.5zm286 0v1zm108 0v1zm-80 1v1zm52 0v1zm53 1 .5.5-3.5 3.5-.5-.5zm358 0 2.5 2.5-.5.5-2.5-2.5zm-1160 1v1zm184 0q2.5 1 1 2-2.5-1-1-2Zm374 0v1zm112 0v1zm106 0v1zm-803 1v1zm543 0v1zm182 0v1zm50 0v1zm-749 1v1zm388 0v1zm909 0v1zm-1325 2q1.5 1-1 2-1.5-1 1-2Zm27 0v1zm390 0v1zm311 0v1zm48 0v1zm324 0q1.5 1-1 2-1.5-1 1-2Zm226 0v1zm-648 1q2.5 1 1 2-2.5-1-1-2Zm23 0v1zm102 0v1zm-670 1v1zm285 0v1zm164 0v1zm193 0v1zm50 0q1.5 1-1 2-1.5-1 1-2Zm370 0v1zm132 0v1zm-1331 1v1zm29 0v1zm156 0v1zm189 0v1zm130 0v1zm373 0v1zm406 0v1zm263 0v1zm-1368 1v1zm15 0v1zm175 0v1zm13 0 1.5.5-1.5.5zm42 0v1zm74 0v1zm14 0v1zm117 0v1zm13 0 1.5.5-1.5.5zm65 0v1zm100 0v1zm63 0 1.5.5-1.5.5zm15 0 1.5.5-1.5.5zm260 0v1zm13 0 1.5.5-1.5.5zm119 0 1.5.5-1.5.5zm14 0v1zm42 0v1zm-1336 1v1zm116 0 1.5.5-1.5.5zm23 0v1zm39 0v1zm22 0v1zm168 0v1zm130 0v1zm20 0v1zm39 0v1zm31 0v1zm40 0v1zm21 0v1zm40 0v1zm49 0v1zm44 0v1zm88 0v1zm22 0v1zm82 0v1zm130 0v1zm40 0v1zm21 0v1zm40 0v1zm72 0v1zm-1280 1v1zm115 0v1zm64 0v1zm27 0v1zm163 0v1zm25 0v1zm234 0v1zm27 0v1zm157 0v1zm59 0v1zm27 0v1zm273 0v1zm107 0v1zm25 0v1zm244 0v1zm-1514 1 .5.5-2.5 2.5-.5-.5zm79 0v1zm65 0v1zm31 0v1zm159 0v1zm259 0v1zm31 0v1zm243 0v1zm206 0v1zm36 0v1zm134 0v1zm64 0v1zm-1231 1v1zm31 0v1zm35 0v1zm222 0v1zm98 0q1.5 1-1 2-1.5-1 1-2Zm32 0 4.5 4.5-.5.5-4.5-4.5zm34 0v1zm28 0v1zm35 0v1zm35 0v1zm83 0v1zm42 0v1zm48 0v1zm35 0v1zm308 0v1zm35 0v1zm96 0v1zm-1095 1v1zm153 0 .5.5-4.5 4.5-.5-.5zm351 0v1zm96 0v1zm92 0v1zm236 0v1zm134 0 .5.5-4.5 4.5-.5-.5zm-1134 1v1zm293 0v1zm156 0v1zm74 0 4.5 4.5-.5.5-4.5-4.5zm169 0v1zm33 0 .5.5-4.5 4.5-.5-.5zm314 0q2.5 1 1 2-2.5-1-1-2Zm33 0v1zm130 0v1zm-1237 1 .5.5-4.5 4.5-.5-.5zm67 0 .5.5-3.5 3.5-.5-.5zm391 0 .5 1.5h-1zm58 0 .5.5-4.5 4.5-.5-.5zm123 0v1zm40 0v1zm353 0 .5.5-3.5 3.5-.5-.5zm-1109 1v1zm111 0v1zm77 0v1zm372 0v1zm129 0v1zm94 0v1zm20 0v1zm382 0v1zm329 0v1zm-1139 1v1zm909 0v1zm-1287 1v1zm409 0 .5 1.5h-1zm56 0v1zm228 0v1zm27 0v1zm38 0v1zm27 0v1zm20 0v1zm353 0q2.5 1 1 2-2.5-1-1-2Zm31 0v1zm327 0v1zm-1007 1v1zm164 0v1zm405 0v1zm240 0 .5 1.5h-1zm-1318 1v1zm194 0q2.5 1 1 2-2.5-1-1-2Zm140 0v1zm552 0v1zm357 0v1zm-1241 1v1zm110 0v1zm30 0v1zm321 0v1zm47 0v1zm29 0 .5 1.5h-1zm22 0v1zm113 0v1zm20 0v1zm27 0v1zm36 0v1zm27 0v1zm20 0v1zm303 0v1zm83 0v1zm325 0v1zm-1511 1v1zm70 0v1zm259 0v1zm257 0v1zm55 0v1zm188 0v1zm244 0v1zm84 0v1zm81 0v1zm-1046 1v1zm185 0v1zm507 0v1zm402 0v1zm-1283 1v1zm66 0v1zm67 0v1zm322 0v1zm49 0v1zm49 0v1zm86 0v1zm76 0v1zm34 0v1zm47 0v1zm29 0v1zm273 0v1zm86 0v1zm50 0v1zm-1130 1v1zm86 0v1zm135 0v1zm343 0v1zm214 0v1zm187 0v1zm-1066 1 5.5 5.5-.5.5-5.5-5.5zm62 0v1zm67 0v1zm449 0v1zm59 0v1zm49 0v1zm27 0v1zm32 0v1zm27 0v1zm49 0v1zm273 0v1zm-906 1v1zm184 0v1zm79 0 .5 1.5h-1zm830 0v1zm-779 1 .5 2.5h-1zm47 0 .5 1.5h-1zm28 0v1zm215 0 .5 1.5h-1zm362 0v1zm28 0v1zm-1082 1v1zm28 0v1zm193 0 .5 70-27-.5 26-.5zm317 0v1zm28 0v1zm21 0v1zm27 0v1zm30 0v1zm27 0v1zm294 0 .5 1.5h-1zm28 0v1zm-1032 1 .5 1.5h-1zm128 0v1zm692 0v1zm-305 1v1zm112 0v1zm82 0v1zm49 0 .5 1.5h-1zm336 0v1zm-1028 1v1zm512 0v1zm76 0v1zm28 0v1zm349 0v1zm-1162 1v1zm37 0 1.5.5-1.5.5zm1216 0 .5 2.5h-1zm-1211 1v1zm218 0v1zm358 0 .5 2.5h-1zm141 0v1zm80 0v1zm113 0 .5 1.5h-1zm-874 1v1zm567 0 .5 1.5h-1zm92 0 .5 2.5h-1zm49 0v1zm26 0v1zm49 0 .5 2.5h-1zm-692 1 .5 3.5h-1zm719 0 .5 1.5h-1zm246 0 .5 4.5h-1zm92 0 .5 1.5h-1zm-1178 1v1zm31 0v1zm117 0 .5 1.5h-1zm514 0 .5 2.5h-1zm50 0v1zm78 0v1zm323 0 .5 1.5h-1zm-374 1v1zm24 0v1zm-50 1v1zm76 0v1zm-756 2v1zm707 0v1zm22 0v1zm-48 1v1zm74 0v1zm-782 1v1zm28 1v1zm707 0v1zm345 0 .5 4.5h-1zm-1079 1v1zm114 0 .5 3.5h-1zm541 0 .5 2.5h-1zm-514 1 .5 1.5h-1zm594 0v1zm18 0v1zm353 0 .5 1.5h-1zm-424 1 .5 2.5h-1zm27 0v1zm70 0v1zm27 0 .5 2.5h-1zm27 0 .5 1.5h-1zm338 0 .5 1.5h-1zm-1170 1v1zm27 0v1zm535 0 .5 2.5h-1zm27 0 .5 1.5h-1zm-385 1 .5 1.5h-1zm531 0v1zm16 0v1zm145 0v1zm301 0 .5 2.5h-1zm-488 1v1zm68 0v1zm-124 1 .5 1.5h-1zm-512 1v1zm569 0v1zm26 0v1zm14 0v1zm26 0v1zm57 0 .5 1.5h-1zm273 0v1zm63 0v1zm-579 1v1zm305 0 .5 1.5h-1zm-894 1 .5 1.5h-1zm202 0v1zm876 0 .5 1.5h-1zm-965 1v1zm28 0v1zm421 0 .5 1.5h-1zm89 0v1zm28 0v1zm31 0v1zm26 0v1zm12 0v1zm26 0v1zm31 0 .5 1.5h-1zm301 0v1zm-516 1v1zm605 0v1zm-994 1v1zm-59 1v1zm449 0v1zm120 0v1zm26 0v1zm10 0v1zm87 0v1zm273 0v1zm59 0v1zm-1052 1v1zm86 0v1zm363 0 .5 1.5h-1zm115 0v1zm214 0v1zm187 0v1zm-936 1v1zm449 0v1zm120 0v1zm60 0v1zm34 0v1zm29 0v1zm273 0v1zm57 0v1zm29 0v1zm-1195 1v1zm200 0v1zm539 0v1zm8 0v1zm145 0v1zm93 0v1zm-391 1v1zm84 0v1zm159 0v1zm244 0v1zm84 0v1zm-1049 1v1zm30 0v1zm419 0v1zm83 0v1zm66 0v1zm58 0v1zm36 0v1zm303 0v1zm83 0v1zm-1195 1v1zm199 0v1zm692 0v1zm96 0v1zm-959 1 .5 1.5h-1zm650 0v1zm405 0v1zm-1084 1v1zm150 0 3.5 3.5-.5.5-3.5-3.5zm449 0 3.5 3.5-.5.5-3.5-3.5zm144 0v1zm4 0v1zm64 0v1zm31 0 4.5 4.5-.5.5-4.5-4.5zm322 0 .5.5-3.5 3.5-.5-.5zm-517 1 .5.5-2.5 2.5-.5-.5zm313 0 .5 1.5h-1zm125 0v1zm31 0q2.5 1 1 2-2.5-1-1-2Zm-996 1v1zm598 0v1zm54 0v1zm40 0v1zm178 0 3.5 3.5-.5.5-3.5-3.5zm204 0v1zm-450 1v1zm2 0v1zm-718 1v1zm93 0v1zm1072 0v1zm-1000 1v1zm412 0v1zm37 0v1zm77 0v1zm26 0v1zm26 0v1zm114 0v1zm236 0v1zm-1127 1v1zm128 0v1zm35 0v1zm692 0v1zm112 0v1zm196 0v1zm-998 1v1zm31 0v1zm418 0v1zm31 0v1zm36 0v1zm45 0v1zm50 0v1zm227 0v1zm91 0v1zm67 0v1zm-1165 1v1zm133 0v1zm38 0v1zm27 0v1zm422 0v1zm27 0v1zm178 0v1zm38 0v1zm147 0v1zm153 0v1zm-1166 1v1zm39 0v1zm137 0v1zm22 0v1zm388 0v1zm40 0v1zm21 0v1zm221 0v1zm22 0v1zm85 0v1zm167 0v1zm21 0v1zm40 0v1zm-1244 1v1zm35 0 2.5.5-2.5.5zm186 0v1zm14 0 1.5.5-1.5.5zm436 0v1zm13 0v1zm43 0v1zm48 0v1zm48 0v1zm90 0v1zm14 0 1.5.5-1.5.5zm217 0v1zm43 0 1.5.5-1.5.5zm13 0 1.5.5-1.5.5zm-1121 1v1zm100 0v1zm692 0v1zm-242 1q2.5 1 1 2-2.5-1-1-2Zm613 0q1.5 1-1 2-1.5-1 1-2Zm-517 1q1.5 1-1 2-1.5-1 1-2Zm51 0v1zm370 0 2.5 2.5-.5.5-2.5-2.5zm-1069 1v1zm104 0 2.5 2.5-.5.5-2.5-2.5zm692 0q2.5 1 1 2-2.5-1-1-2Zm-96 1v1zm44 0v1zm-746 2 .5.5-4.5 4.5-.5-.5zm945 0q2.5 1 1 2-2.5-1-1-2Zm-759 1 .5.5-6.5 6.5-.5-.5zm517 0v1zm42 0v1zm-102 2 .5.5-2.5 2.5-.5-.5zm233 0 .5.5-4.5 4.5-.5-.5zm202 0 2.5 2.5-.5.5-2.5-2.5zm-515 1q2.5 1 1 2-2.5-1-1-2Zm-449 1q2.5 1 1 2-2.5-1-1-2Zm1043 0v1zm-452 1v1zm38 0v1zm64 0v1zm-815 1v1zm646 0v1zm445 0v1zm-965 1v1zm450 0v1zm385 0v1zm200 0v1zm-583 1v1zm65 0v1zm71 0v1zm36 0v1zm69 0v1zm275 0v1zm65 0v1zm-1030 1v1zm55 0v1zm637 0v1zm55 0v1zm-884 1v1zm723 0v1zm34 0v1zm217 0v1zm-977 1v1zm980 0v1zm131 0v1zm-1114 1v1zm149 0v1zm44 0v1zm407 0v1zm49 0v1zm337 0v1zm130 0v1zm49 0v1zm-1170 1v1zm156 0v1zm495 0v1zm84 0 1 1h30l1.5-.5-1.5 1.5h-30q-2.5-1-1-2Zm113 0v1zm147 0v1zm129 0v1zm44 0v1zm-1112 1 26.5.5-26.5.5zm103 0v1zm34 0v1zm21 0 24.5.5-24.5.5zm50 0 26.5.5-26.5.5zm131 0 26.5.5-26.5.5zm51 0 26.5.5-26.5.5zm79 0 26.5.5-26.5.5zm86 0v1zm37 0v1zm203 0v1zm34 0v1zm21 0 24.5.5-24.5.5zm97 0 20.5.5-20.5.5zm124 0v1zm37 0v1zm140 0 26.5.5-26.5.5zm-1141 1v1zm26 0 1.5.5-1.5.5zm425 0 1.5.5-1.5.5zm30 0v1zm210 0 1.5.5-1.5.5zm27 0v1zm250 0v1zm29 0 1.5.5-1.5.5zm-992 1 1.5.5-1.5.5zm16 0 1.5.5-1.5.5zm436 0 1.5.5-1.5.5zm18 0 1.5.5-1.5.5zm222 0 1.5.5-1.5.5zm16 0 1.5.5-1.5.5zm260 0 2.5.5-2.5.5zm18 0 1.5.5-1.5.5zm306 28 .5 90.5h-1zm-712 7h8l1.5 1.5-1.5-.5h-8zm96 0h10l.5.5V597l-10-.5 9-.5V449.5l-.5-.5h-9zm-85 4v1zm2 3v1zm2 3v1zm2 3v1zm2 3v1zm2 3v1zm-9 3v1zm11 0v1zm-9 3v1zm11 0v1zm-9 3v1zm11 0v1zm245 2v1zm-254 1v1zm11 0v1zm-9 3v1zm11 0v1zm151 0 3.5.5-3.5.5zm10 0 2.5.5-2.5.5zm351 0 2.5.5-2.5.5zm10 0 3.5.5-3.5.5zm121 0 1.5.5-1.5.5zm-498 1 1.5.5-1.5.5zm24 0v1zm68 0v1zm268 0 1.5.5-1.5.5zm26 0v1zm107 0 1.5.5-1.5.5zm-497 1v1zm32 0v1zm47 0 13.5.5-13.5.5zm32 0 36.5.5-36.5.5zm44 0 10.5.5-10.5.5zm70 0 12.5.5-12.5.5zm72 0 10.5.5-10.5.5zm63 0v1zm34 0v1zm66.5 0 10 .5-9 .5v110.5l.5.5h9v1h-10l-.5-.5zm33.5 0v1zm107 0 13.5.5-2.5 2.5-.5-.5.5-1.5h-11l-1 1q-1.5-1 1-2Zm-751 1v1zm11 0v1zm136 0v1zm38 0v1zm322 0v1zm40 0v1zm95 0v1zm-497 1v1zm171 0v1zm141 0v1zm47 0v1zm46 0v1zm-360 1v1zm115 0v1zm69 0v1zm14 0v1zm114 0v1zm50 0v1zm86 0v1zm-636 1v1zm11 0v1zm179 0v1zm253 0v1zm55 0v1zm136 0v1zm110 0q1.5 1-1 2-1.5-1 1-2Zm-607 1v1zm317 0 .5 1.5h-1zm42 0v1zm58 0v1zm202 0q1.5 1-1 2-1.5-1 1-2Zm-621 1v1zm58 0v1zm111 0 .5 1.5h-1zm11 0v1zm56 0v1zm16 0v1zm169 0v1zm75 0q1.5 1-1 2-1.5-1 1-2Zm-629 1q2.5 1 1 2-2.5-1-1-2Zm11 0q2.5 1 1 2-2.5-1-1-2Zm146 0 2.5.5-2.5.5zm9 0 2.5.5-2.5.5zm325 0v1zm28 0 8.5.5-8.5.5zm-367 1v1zm21 0v1zm21 0q2.5 1 1 2-2.5-1-1-2Zm246 0v1zm73 0v1zm20 0v1zm24 0q2.5 1 1 2-2.5-1-1-2Zm91 0 1.5.5-1.5.5zm89 0q1.5 1-1 2-1.5-1 1-2Zm-608 1v1zm19 0v1zm28 0v1zm49 0 20.5.5-20.5.5zm32 0 36.5.5-37 .5-.5 69-.5-68.5zm57 0 .5 1.5h-1zm54 0v1zm18 0v1zm65 0v1zm37 0v1zm21 0v1zm28 0v1zm107 0v1zm105 0q1.5 1-1 2-1.5-1 1-2Zm-570 1v1zm124 0v1zm203 0v1zm34 0v1zm101 0v1zm-638 1v1zm11 0v1zm425 0v1zm65 0v1zm135 0v1zm-272 1v1zm20 0v1zm63 0 .5 1.5h-1zm95 0v1zm17 0 4.5 4.5-.5.5-4.5-4.5zm170 0q1.5 1-1 2-1.5-1 1-2Zm-547 1v1zm130 0v1zm320 0v1zm109 0 .5.5-2.5 2.5-.5-.5zm-739 1v1zm11 0v1zm122 0v1zm166 0v1zm194 0v1zm123 0q1.5 1-1 2-1.5-1 1-2Zm-433 1q2.5 1 1 2-2.5-1-1-2Zm178 0v1zm10 0v1zm12 0v1zm50 0v1zm112 0q2.5 1 1 2-2.5-1-1-2Zm82 0v1zm96 0q1.5 1-1 2-1.5-1 1-2Zm-350 1v1zm71 0v1zm46 0q1.5 1-1 2-1.5-1 1-2Zm-488 1v1zm11 0v1zm116 0 .5.5-4.5 4.5-.5-.5zm69 0q2.5 1 1 2-2.5-1-1-2Zm102 0v1zm11 0v1zm-196 1q1.5 1-1 2-1.5-1 1-2Zm245 0v1zm10 0v1z" opacity=".7"/><path fill="#3b3d41" stroke="#3b3d41" d="M1467.5 502q1.5 1-1 2-1.5-1 1-2Zm10 0 .5.5-2.5 2.5-.5-.5zm110 0q1.5 1-1 2-1.5-1 1-2Zm-359 1v1zm10 0v1zm48 0v1zm41 0q1.5 1-1 2-1.5-1 1-2Zm77 0 2.5 2.5-.5.5-2.5-2.5zm168 0q1.5 1-1 2-1.5-1 1-2Zm-714 1v1zm11 0v1zm428 0v1zm121 0v1zm-375 1q2.5 1 1 2-2.5-1-1-2Zm12 0v1zm100 0v1zm11 0v1zm47 0v1zm10 0v1zm-257 1v1zm263 0v1zm10 0v1zm46 0 .5 1.5h-1zm297 0q1.5 1-1 2-1.5-1 1-2Zm-722 1v1zm11 0v1zm425 0v1zm28 0v1zm96 0v1zm147 0q1.5 1-1 2-1.5-1 1-2Zm-411 1v1zm11 0v1zm45 0v1zm10 0v1zm114 0v1zm136 0v1zm-496 1v1zm70 0v1zm184 0v1zm10 0v1zm83 0v1zm86 0v1zm-547 1v1zm11 0v1zm411 0v1zm-321 1v1zm258 0v1zm74 0v1zm175 0v1zm92 0q1.5 1-1 2-1.5-1 1-2Zm14 0q1.5 1-1 2-1.5-1 1-2Zm-602 1v1zm183 0v1zm11 0v1zm43 0v1zm20 0v1zm10 0v1zm170 0v1zm12 0v1zm-559 1v1zm11 0v1zm87 0v1zm507 0v1zm-496 1v1zm247 0v1zm63 0v1zm11 0v1zm38 0v1zm-272 1v1zm98 0v1zm52 0v1zm22 0v1zm10 0v1zm78 0v1zm237 0q1.5 1-1 2-1.5-1 1-2Zm14 0q1.5 1-1 2-1.5-1 1-2Zm-705 1v1zm11 0v1zm95 0v1zm197 0v1zm162 0v1zm137 0v1zm-418 1v1zm169 0v1zm63 0 .5 1.5h-1zm37 0v1zm106 0v1zm-465 1v1zm11 0v1zm90 0v1zm148 0v1zm24 0v1zm10 0v1zm50 0v1zm37 0v1zm223 0q1.5 1-1 2-1.5-1 1-2Zm-685 1v1zm11 0v1zm280 0v1zm11 0v1zm256 0v1zm41 0v1zm99 0q1.5 1-1 2-1.5-1 1-2Zm-515 1v1zm267 0v1zm97 0v1zm-456 1v1zm11 0v1zm92 0v1zm146 0v1zm10 0v1zm16 0v1zm10 0v1zm37 0v1zm11 0v1zm37 0v1zm-459 1v1zm11 0v1zm279 0v1zm388 0q1.5 1-1 2-1.5-1 1-2Zm-496 1v1zm119 0v1zm157 0 .5 1.5h-1zm88 0v1zm11 0v1zm-469 1 .5 1.5h-1zm11 0v1zm238 0v1zm10 0v1zm18 0v1zm10 0v1zm72 0v1zm243 0q1.5 1-1 2-1.5-1 1-2Zm-688 1v1zm11 0v1zm397 0v1zm11 0v1zm-228 1 .5 1.5h-1zm98 0v1zm256 0v1zm126 0q1.5 1-1 2-1.5-1 1-2Zm-490 1 .5 1.5h-1zm119 0v1zm34 0v1zm10 0v1zm20 0v1zm91 0v1zm101 0 .5 1.5h-1zm-554 1v1zm11 0v1zm83 0v1zm278 0v1zm44 0v1zm26 0 .5 1.5h-1zm239 0q1.5 1-1 2-1.5-1 1-2Zm-598 1 .5 1.5h-1zm205 0v1zm117 0v1zm-106 1v1zm32 0v1zm10 0v1zm22 0 .5 1.5h-1zm301 0q1.5 1-1 2-1.5-1 1-2Zm-662 1v1zm11 0v1zm360 0v1zm171 0v1zm-140 1v1zm11 0v1zm37 0 .5 1.5h-1zm224 0q1.5 1-1 2-1.5-1 1-2Zm-387 1v1zm41 0v1zm10 0v1zm-336 1q2.5 1 1 2-2.5-1-1-2Zm11 0v1zm285 0v1zm64 0v1zm10 0v1zm181 0 .5 4.5h-1zm-141 1v1zm259 0v1zm-483 1 .5 6.5h-1zm100 0 .5 1.5h-1zm49 0v1zm64 0v1zm-386 1v1zm312 0v1zm36 0v1zm10 0v1zm-368 1v1zm294 0v1zm140 0 .5 4.5h-1zm-103 1v1zm75 0v1zm248 0 .5 58-11-.5 10-.5zm16 0 6.5 6.5-.5.5-6.5-6.5zm-386 1v1zm37 0v1zm38 0v1zm10 0v1zm26 0v1zm-393 1v1zm11 0v1zm282 0 .5 1.5h-1zm363 0 5.5 5.5-.5.5-5.5-5.5zm-328 1v1zm75 0 .5 1.5h-1zm143 0 .5 4.5h-1zm-228 1v1zm40 0v1zm10 0v1zm24 0 .5 1.5h-1zm-390 1v1zm11 0v1zm71 0 .5 2.5h-1zm199 0v1zm11 1v1zm33 0v1zm-10 1v1zm42 0v1zm10 0v1zm33 0v1zm-398 1v1zm11 0v1zm269 0v1zm107 0v1zm52 0 .5 1.5h-1zm-117 1v1zm-31 1v1zm21 0v1zm44 0v1zm175 0v1zm-529 1v1zm11 0v1zm57 0 .5 1.5h-1zm296 0v1zm31 0v1zm-316 1 .5 1.5h-1zm200 0v1zm40 0v1zm65 0v1zm43 0 .5 1.5h-1zm-137 1 .5 1.5h-1zm19 0v1zm46 0v1zm307 0 5.5 5.5-.5.5-5.5-5.5zm-660 1v1zm11 0v1zm352 0v1zm29 0v1zm44 0v1zm101 0v1zm-259 1v1zm38 0v1zm65 0 .5 1.5h-1zm145 0v1zm150 0 6.5 6.5-.5.5-6.5-6.5zm-370 1v1zm48 0v1zm-352 1v1zm11 0v1zm54 0v1zm11 0v1zm211 0v1zm75 0v1zm62 0 .5 1.5h-1zm11 0 .5 1.5h-1zm-122 1 .5 1.5h-1zm76 0v1zm134 0v1zm11 0v1zm-257 1v1zm26 0v1zm50 0v1zm25 0v1zm-376 1v1zm11 0v1zm64 0v1zm286 0v1zm-297 1v1zm222 0v1zm100 0v1zm37 0v1zm97 0v1zm-244 1v1zm34 0v1zm42 0v1zm179 0v1zm-529 1v1zm11 0v1zm287 0v1zm62 0v1zm13 0v1zm60 0v1zm-370 1v1zm93 0v1zm266 0v1zm244 0 5.5 5.5-.5.5-5.5-5.5zm-591 1v1zm210 0v1zm22 0v1zm44 0v1zm32 0v1zm51 0v1zm-432 1v1zm11 0v1zm51 0v1zm97 0v1zm114 0v1zm22 0v1zm64 0v1zm62 0v1zm-347 1v1zm87 0v1zm209 0v1zm63 0v1zm92 0v1zm-329 1 .5 1.5h-1zm88 0v1zm20 0v1zm46 0v1zm30 0v1zm-378 1v1zm11 0v1zm139 0v1zm55 0 .5 1.5h-1zm67 0v1zm20 0v1zm66 0v1zm152 0v1zm12 0v1zm-362 1v1zm207 0v1zm315 0 6.5 6.5-.5.5-6.5-6.5zm-381 1v1zm48 0v1zm172 0v1zm-519 1v1zm11 0v1zm62 0q2.5 1 1 2-2.5-1-1-2Zm208 0v1zm8 0v1zm68 0v1zm18 0v1zm131 0v1zm-302 1v1zm67 0v1zm162 0q2.5 1 1 2-2.5-1-1-2Zm-371 1v1zm83 0q1.5 1-1 2-1.5-1 1-2Zm48 0v1zm105 0v1zm50 0v1zm16 0v1zm57 0v1zm96 0v1zm-515 1v1zm11 0v1zm275 0v1zm86 0v1zm298 0 5.5 5.5-.5.5-5.5-5.5zm-517 1v1zm117 0v1zm10 0v1zm76 0v1zm158 0q1.5 1-1 2-1.5-1 1-2Zm-452 1v1zm130 0v1zm12 0v1zm91 0v1zm52 0v1zm74 0v1zm79 0q1.5 1-1 2-1.5-1 1-2Zm-498 1v1zm150 0q1.5 1-1 2-1.5-1 1-2Zm133 0v1zm76 0v1zm-80 1v1zm76 0v1zm14 0v1zm-165 1 3.5 3.5-.5.5-3.5-3.5zm65 0v1zm23 0v1zm54 0v1zm90 0q2.5 1 1 2-2.5-1-1-2Zm-373 1 6.5 6.5-.5.5-6.5-6.5zm15 0q2.5 1 1 2-2.5-1-1-2Zm204 0v1zm76 0 .5 1.5h-1zm135 0q1.5 1-1 2-1.5-1 1-2Zm15 0 .5.5-5.5 5.5-.5-.5zm-505 1v1zm130 0v1zm14 0 .5.5-6.5 6.5-.5-.5zm209 0v1zm12 0v1zm55 0 3.5 3.5-.5.5-3.5-3.5zm-153 1 .5 1.5h-1zm10 0q2.5 1 1 2-2.5-1-1-2Zm11 0v1zm56 0 .5 1.5h-1zm93 0v1zm-310 1v1zm227 0v1zm-352 1v1zm79 0v1zm44 0v1zm66 0q2.5 1 1 2-2.5-1-1-2Zm498 0 7.5 7.5-.5.5-7.5-7.5zm-606 1v1zm40 0v1zm164 0v1zm77 0v1zm79 0v1zm234 0 5.5 5.5-.5.5-5.5-5.5zm-591 1v1zm34 0v1zm93 0v1zm55 0v1zm77 0v1zm100 0v1zm34 0v1zm-475 1v1zm85 0v1zm28 0v1zm102 0h15.5v10l-21-.5 20-.5v-8h-14.5zm229 0v1zm28 0v1zm-383 1v1zm19 0 1.5.5-1.5.5zm174 0v1zm77 0 .5 1.5h-1zm65 0v1zm24 0v1zm20 0v1zm24 0v1zm-426 1v1zm126 0q2.5 1 1 2-2.5-1-1-2Zm73 0 .5 1.5h-1zm77 0v1zm112 0 8.5.5-8.5.5zm-452 1v1zm128 0v1zm297 0v1zm62 0v1zm-420 1v1zm212 0v1zm-210 1v1zm272 0v1zm15 0v1zm-354 1v1zm69 0v1zm193 0v1zm-191 1v1zm47 0v1zm79 0v1zm79 0v1zm155 0v1zm-315 1v1zm84 0 1.5.5-1.5.5zm140 0 1 1h11l1.5-.5-1.5 1.5h-11q-2.5-1-1-2Zm93 0v1zm42 0v1zm-570 1 9.5.5-9.5.5zm171 0 1.5.5-1.5.5zm37 0v1zm150 0 12.5.5-12.5.5zm173 0v1zm36 0v1zm209 0 12.5.5-12.5.5zm-601 1v1zm28 0 1.5.5-1.5.5zm332 0 1.5.5-1.5.5zm28 0v1zm-382 1 1.5.5-1.5.5zm15 0 2.5.5-2.5.5zm345 0 1.5.5-1.5.5zm15 0 1.5.5-1.5.5z" opacity=".7"/></svg>
+    <div class="title">Persistent Pain</div>
+    <div class="badge">Course</div>
+  </header>
+
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-text" id="progress-text">Welcome</div>
+  </div>
+
+  <div class="module-stage" id="module-stage">
+    <section class="module" data-kind="intro" data-index="0">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Welcome</div>
+    <h1>Persistent Pain</h1>
+    <p class="tagline">When pain stays past the healing window, the system, not the tissue, is doing the talking.</p>
+    <p class="lede">Persistent pain is not failed acute pain. It&#x27;s a different state of the nervous system, with its own biology, psychology, and social fingerprint. This course covers what&#x27;s actually happening when pain refuses to go quietly, and why none of it means you&#x27;re imagining things.</p>
+    <div class="key-facts">
+      <h4>What you'll learn</h4>
+      <ul><li>Why pain outlasts the injury</li><li>Central sensitization without the jargon</li><li>Neuroplasticity cuts both ways</li><li>Fear-avoidance: when protecting yourself becomes the problem</li><li>Catastrophizing: the thought pattern that turns up the volume</li><li>Biology, psychology, society: the model that actually explains pain</li><li>Sleep, stress, and pain: the loop that keeps tightening</li><li>Mood, anxiety, and the shared circuitry</li><li>Pain as a threat assessment</li></ul>
+    </div>
+  </div>
+</section><section class="module" data-kind="module" data-index="1">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 1 of 9</div>
+    <div class="mod-title">Why pain outlasts the injury</div>
+    <div class="mod-objective">Explain the main mechanisms that allow pain to persist after tissue healing is complete.</div>
+    <div class="body-text"><p>When you sprain an ankle, several things happen in parallel. Tissue gets damaged. Inflammation rises.</p><p>Sensory nerves lower their firing threshold so you&#x27;ll protect the part. The brain raises its protective output, pain.</p><p>Over the following weeks, the tissue heals, inflammation falls, the nerves return to baseline, and the pain fades. That&#x27;s the textbook trajectory. In persistent pain, one or more of those steps don&#x27;t reset.</p><h4 class="body-heading">What stays stuck</h4><ul class="body-list"><li>The tissue heals on schedule but the nerves stay sensitized.</li><li>The inflammation calms locally but the spinal cord and brain have already turned up their gain.</li><li>The original injury heals fully but new patterns of muscle guarding, fear, and avoidance create their own ongoing nociceptive input.</li></ul><p>Often these happen together.</p><h4 class="body-heading">Peripheral and central sensitization</h4><p>Researchers call this peripheral and central sensitization. <strong>Peripheral sensitization</strong> is when nerves at the site of injury stay more excitable than they should, so even normal touch or temperature triggers them. <strong>Central sensitization</strong> is the same idea one level up, in the spinal cord and brain, where neurons that process incoming signals start amplifying.</p><p>A whisper at the body level becomes a shout by the time it reaches consciousness.</p><p>Clifford Woolf, who&#x27;s studied this for forty years, has shown that central sensitization is a measurable change in the nervous system. Receptors multiply on cell surfaces. Inhibitory pathways that normally damp signals weaken.</p><p>The brain&#x27;s representation of the painful area can spread, so areas next to the original injury start to hurt too. None of this requires fresh damage.</p><h4 class="body-heading">Other contributors</h4><p>Sleep disruption lowers pain thresholds. Chronic stress weakens descending pain inhibition. The brain&#x27;s predictive machinery learns to expect pain in certain postures and produces it preemptively.</p><p>Persistent pain is a nervous system that has gotten skilled at making pain.</p><blockquote class="body-quote">The good news is that nervous systems remain plastic and can learn to make less.</blockquote><p>Recovery is rarely fast and rarely complete in a single intervention, but durable improvement is realistic for many people with persistent musculoskeletal pain.</p></div>
+    <div class="reveal-stack"><div class="reveal-card" data-revealed="false" tabindex="0"><div class="reveal-front"><span>Nerves at the injury site stay touchier than they should.</span></div><div class="reveal-back">This is peripheral sensitization. Think of a kitchen smoke detector that&#x27;s been set off so many times it now goes off when you toast bread, even when there&#x27;s no fire.</div></div><div class="reveal-card" data-revealed="false" tabindex="0"><div class="reveal-front"><span>The spinal cord turns up the volume.</span></div><div class="reveal-back">This is central sensitization. A whisper at the spinal level gets amplified into a shout, so signals that wouldn&#x27;t normally register as painful start to.</div></div><div class="reveal-card" data-revealed="false" tabindex="0"><div class="reveal-front"><span>The brain&#x27;s pain map can grow.</span></div><div class="reveal-back">Cortical reorganization studies show the area of the brain that represents a painful body part can expand, blur, and overlap with neighbors. That&#x27;s part of why chronic pain often spreads or feels harder to localize.</div></div><div class="reveal-card" data-revealed="false" tabindex="0"><div class="reveal-front"><span>Sleep, stress, and mood feed the loop.</span></div><div class="reveal-back">Each of these influences pain, and pain influences each of them right back. A bad night&#x27;s sleep lowers tomorrow&#x27;s pain threshold, which raises stress, which feeds the next bad night.</div></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Central sensitization involves enhanced responsiveness of nociceptive neurons in the central nervous system to normal or subthreshold input, lasting beyond the inciting stimulus (Woolf, 2011).</li><li>Persistent pain involves both peripheral and central nervous system changes, including receptor upregulation and loss of descending inhibition (Latremoliere &amp; Woolf, 2009).</li><li>Sleep disruption reduces pain thresholds and increases pain reports the following day in both healthy adults and people with chronic pain (Finan, Goodin, &amp; Smith, 2013).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Pain that lasts past healing means the original injury didn&#x27;t heal. Reality: The injury usually has healed, and the pain reflects ongoing changes in how the nervous system processes input.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Woolf, C. J. (2011). Central sensitization: Implications for the diagnosis and treatment of pain. Pain, 152(3 Suppl), S2-S15.</li><li>Latremoliere, A., &amp; Woolf, C. J. (2009). Central sensitization: A generator of pain hypersensitivity by central neural plasticity. Journal of Pain, 10(9), 895-926.</li><li>Finan, P. H., Goodin, B. R., &amp; Smith, M. T. (2013). The association of sleep and pain: An update and a path forward. Journal of Pain, 14(12), 1539-1552.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="2">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 2 of 9</div>
+    <div class="mod-title">Central sensitization without the jargon</div>
+    <div class="mod-objective">Explain central sensitization in everyday terms and recognize its clinical fingerprints.</div>
+    <div class="body-text"><p>If you&#x27;ve ever had a noisy neighbor and started hearing every footstep through the floor that you used to ignore, you&#x27;ve experienced something a lot like central sensitization. Your auditory system, after weeks of focusing on those sounds, has turned up the gain.</p><p>The volume isn&#x27;t in the upstairs apartment. It&#x27;s in your processing.</p><h4 class="body-heading">What&#x27;s happening in the nervous system</h4><p>Central sensitization is the same idea applied to pain pathways. Neurons in the spinal cord and brain that handle input from a body region get more excitable.</p><p>Their thresholds drop. Their resting activity rises.</p><p>A signal that wouldn&#x27;t normally reach awareness now does. A signal that would feel like pressure now feels like pain.</p><p>Worth flagging: central sensitization is a mechanism, while <strong>nociplastic pain</strong> is the clinical descriptor. Central sensitization can show up in nociceptive and neuropathic conditions too. It often, but not always, drives nociplastic-pattern presentations.</p><h4 class="body-heading">Clinical fingerprints</h4><p>Clinicians look for several signs when they suspect central sensitization is involved:</p><ul class="body-list"><li><strong>Allodynia</strong>: pain from things that shouldn&#x27;t hurt, like a soft touch, a bedsheet, the breeze on bare skin.</li><li><strong>Hyperalgesia</strong>: more pain than expected from things that should hurt a little.</li><li>Pain spreading beyond the original site.</li><li>Pain that gets worse with stress, fatigue, or emotional load even when nothing has changed in the tissue.</li><li>Multi-sensory hypersensitivity. Bright lights become piercing, loud sounds unbearable, smells overwhelming. The eyes, ears, and nose haven&#x27;t changed. The central processing has.</li></ul><p>Fibromyalgia is the textbook case, and central sensitization shows up across many chronic pain conditions: long-standing back pain, irritable bowel, chronic pelvic pain, tension-type headache, post-surgical chronic pain, complex regional pain syndrome.</p><blockquote class="body-quote">The same plasticity that lets the nervous system learn pain lets it unlearn pain.</blockquote><p>The system isn&#x27;t damaged the way a cut nerve is damaged. It&#x27;s miscalibrated. Calibration can change with consistent, multi-component work over weeks to months.</p></div>
+    <div class="slider-explore" data-visualization="body_figure" data-states="[{&quot;title&quot;: &quot;Low gain&quot;, &quot;body&quot;: &quot;Only real damage hurts. The painful area on the body figure is small and matches the actual injury, and everyday inputs like a warm shower or a bedsheet feel neutral.&quot;, &quot;intensity&quot;: 0.15}, {&quot;title&quot;: &quot;Moderate gain&quot;, &quot;body&quot;: &quot;The painful zone widens beyond the injury site. Minor stimuli, like a light touch or a snug waistband, start to register as painful, and overall sensory load creeps up.&quot;, &quot;intensity&quot;: 0.55}, {&quot;title&quot;: &quot;High gain&quot;, &quot;body&quot;: &quot;The body figure shows pain spread well beyond any original injury. Soft sensations are intolerable, and the sensory load thermometer reads loud, bright, and overwhelming.&quot;, &quot;intensity&quot;: 1.0}]"><div class="se-label">Nervous system gain</div><input type="range" class="bn-slider" min="0" max="100" value="0" step="1" aria-label="Nervous system gain"><div class="se-anchors"><span>Low gain</span><span>High gain</span></div><div class="se-visual"><svg class="se-body-figure" viewBox="0 0 140 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bnPainGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E06287" stop-opacity="0.95"/><stop offset="50%" stop-color="#F1B434" stop-opacity="0.55"/><stop offset="100%" stop-color="#F1B434" stop-opacity="0"/></radialGradient></defs><g class="body-silhouette" fill="rgba(64,126,201,.18)" stroke="#1B365D" stroke-width="1.2"><ellipse cx="70" cy="26" rx="14" ry="16"/><rect x="60" y="42" width="20" height="9" rx="2"/><path d="M48,52 L92,52 L96,108 L44,108 Z"/><path d="M44,108 L96,108 L92,148 L48,148 Z"/><rect x="51" y="148" width="14" height="68" rx="4"/><rect x="75" y="148" width="14" height="68" rx="4"/><rect x="22" y="56" width="14" height="56" rx="4"/><rect x="104" y="56" width="14" height="56" rx="4"/><ellipse cx="29" cy="118" rx="8" ry="9"/><ellipse cx="111" cy="118" rx="8" ry="9"/><rect x="49" y="216" width="18" height="8" rx="2"/><rect x="73" y="216" width="18" height="8" rx="2"/></g><ellipse class="pain-region" cx="70" cy="125" rx="0" ry="0" fill="url(#bnPainGrad)" opacity="0"/></svg><div class="se-vis-caption">Painful area</div></div><div class="se-output"></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Central sensitization is characterized by hypersensitivity to multiple stimulus types and is identifiable through specific clinical signs including allodynia and hyperalgesia (Nijs et al., 2014).</li><li>The Central Sensitization Inventory is a validated patient-reported tool that helps identify central sensitization across pain conditions (Mayer et al., 2012).</li><li>Central sensitization is reversible with interventions including pain neuroscience education, graded exercise, and stress regulation (Nijs et al., 2017).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: If pain spreads or hurts more than expected, you must have multiple new injuries. Reality: This pattern is a signature of central sensitization, where the nervous system has turned up the volume.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Nijs, J., Torres-Cueco, R., van Wilgen, C. P., Girbes, E. L., Struyf, F., Roussel, N., et al. (2014). Applying modern pain neuroscience in clinical practice: Criteria for the classification of central sensitization pain. Pain Physician, 17(5), 447-457.</li><li>Mayer, T. G., Neblett, R., Cohen, H., Howard, K. J., Choi, Y. H., Williams, M. J., et al. (2012). The development and psychometric validation of the Central Sensitization Inventory. Pain Practice, 12(4), 276-285.</li><li>Nijs, J., Leysen, L., Vanlauwe, J., Logghe, T., Ickmans, K., Polli, A., et al. (2017). Treatment of central sensitization in patients with chronic pain: Time for change? Expert Opinion on Pharmacotherapy, 20(16), 1961-1970.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="3">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 3 of 9</div>
+    <div class="mod-title">Neuroplasticity cuts both ways</div>
+    <div class="mod-objective">Understand how the same brain plasticity that allows pain to persist also allows it to resolve.</div>
+    <div class="body-text"><p>Neuroplasticity is the brain&#x27;s ability to change itself based on experience. It&#x27;s the reason you can learn to ride a bike, recover language after a stroke, and pick up a new accent if you move countries.</p><p>It&#x27;s also the reason chronic pain happens. The same machinery that lets the brain get better at things lets it get better at producing pain.</p><h4 class="body-heading">How pain gets practiced into place</h4><p>If a pain pattern fires often enough, the neurons involved get more efficient at firing together. The connections strengthen. The pattern becomes easier to trigger.</p><p>This is sometimes summarized as &#x27;neurons that fire together, wire together,&#x27; from Donald Hebb&#x27;s 1949 work.</p><p>In persistent pain, a stretch that originally hurt because of an injury can keep hurting after healing because the brain has learned the pattern. The body part has its own enlarged real estate in the sensory cortex.</p><p>Threat-detection circuits get faster. The descending inhibitory pathways, which normally turn down pain signals before they reach awareness, weaken from disuse.</p><p>This is why persistent pain often spreads, becomes triggered by harmless things, and feels increasingly automatic.</p><h4 class="body-heading">The flip side that matters most</h4><p>Neuroplasticity is not a one-way street. Patterns that have been practiced can be unlearned. New patterns can be practiced into place.</p><p>This is what&#x27;s happening when these treatments work:</p><ul class="body-list"><li>Graded exposure therapy</li><li>Pain reprocessing therapy</li><li>Pain neuroscience education combined with movement</li><li>Meditation and mindfulness training</li></ul><p>The mechanisms differ, the underlying principle is shared. The nervous system has the same machinery for getting better at calm that it had for getting better at pain.</p><p>Brain imaging in successfully treated chronic pain patients shows measurable changes (Seminowicz et al., 2011). Gray matter that had thinned in pain-related regions partially thickens back.</p><p>Connectivity normalizes. The pain network becomes less easily triggered.</p><p>None of this happens overnight, and none of it happens without effort. Effect sizes vary by condition and person, and not everyone responds equally. But the door is open.</p><blockquote class="body-quote">The brain that learned chronic pain can, in many cases, learn out of it.</blockquote></div>
+    <div class="before-after"><div class="ba-tabs"><button class="ba-tab active" data-tab="before">Before</button><button class="ba-tab" data-tab="after">After</button></div><div class="ba-panels"><div class="ba-panel active" data-panel="before"><h5>The pain pathway is well-traveled</h5><p>Thick, well-worn pathways carry the pain pattern, while the routes for safe movement, a calm body, and normal sensation are thin and faded. Every repetition of the pain pattern reinforces it.</p></div><div class="ba-panel" data-panel="after"><h5>Other pathways thicken with practice</h5><p>With repeated practice of safe movement and calm-body experiences, the safe pathways thicken and the pain pathway thins. Neuroplasticity builds whatever pattern you use most, in either direction.</p></div></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Chronic pain is associated with structural and functional brain changes that partially reverse with successful treatment (Seminowicz et al., 2011).</li><li>Hebbian plasticity (&#x27;neurons that fire together, wire together&#x27;) applies to both adaptive learning and maladaptive pain learning (Mansour et al., 2014).</li><li>Pain reprocessing therapy and pain neuroscience education produce measurable changes in pain-related brain activity in people with chronic back pain (Ashar et al., 2022).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Once your brain learns chronic pain, you&#x27;re stuck with it. Reality: The same plasticity that built the pain pattern can build a calmer one.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Seminowicz, D. A., Wideman, T. H., Naso, L., Hatami-Khoroushahi, Z., Fallatah, S., Ware, M. A., et al. (2011). Effective treatment of chronic low back pain in humans reverses abnormal brain anatomy and function. Journal of Neuroscience, 31(20), 7540-7550.</li><li>Mansour, A. R., Farmer, M. A., Baliki, M. N., &amp; Apkarian, A. V. (2014). Chronic pain: The role of learning and brain plasticity. Restorative Neurology and Neuroscience, 32(1), 129-139.</li><li>Ashar, Y. K., Gordon, A., Schubiner, H., Uipi, C., Knight, K., Anderson, Z., et al. (2022). Effect of pain reprocessing therapy vs placebo and usual care for patients with chronic back pain: A randomized clinical trial. JAMA Psychiatry, 79(1), 13-23.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="4">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 4 of 9</div>
+    <div class="mod-title">Fear-avoidance: when protecting yourself becomes the problem</div>
+    <div class="mod-objective">Understand the fear-avoidance model and how it can convert acute pain into long-term disability.</div>
+    <div class="body-text"><p>Imagine throwing your back out lifting a box. It hurts a lot. Two paths open up.</p><p>On one path, you take it relatively easy for a few days, gradually return to normal activity, and within a few weeks you&#x27;re back to baseline.</p><p>On the other path, the pain scares you. You decide lifting is dangerous. You stop bending.</p><p>You ask others to carry things. You avoid the gym, the garden, picking up your kids.</p><p>Each avoidance is logical in the moment. Each one also tells your nervous system that the back is fragile and movement is the enemy.</p><h4 class="body-heading">The fear-avoidance loop</h4><p>Vlaeyen and Linton (2000) called the second path the <strong>fear-avoidance model</strong>. It&#x27;s one of the most replicated findings in pain psychology, with the caveat that it doesn&#x27;t apply universally. Some patients with persistent pain have low fear-avoidance and stay highly active, often in an &#x27;endurance&#x27; pattern that has its own costs.</p><p>For people who do fit, the model traces a sequence:</p><ol class="body-list-num"><li>Pain</li><li>Catastrophic interpretation of pain</li><li>Fear of movement</li><li>Avoidance of activity</li><li>Deconditioning and depression</li><li>More pain, deeper avoidance</li></ol><p>The cruel part is that avoidance feels protective in the short term. Each time you don&#x27;t bend, the back doesn&#x27;t hurt that day, and your brain learns the avoidance worked. The cost is invisible until weeks later, when you can&#x27;t carry the laundry basket anymore.</p><h4 class="body-heading">The way out</h4><p>The way out isn&#x27;t pushing through pain blindly, that can backfire too. The way out is <strong>graded exposure</strong>: starting with movements that feel manageable, doing them often, slowly expanding the menu. Each successful movement teaches the nervous system the body can handle this.</p><p>Screening tools like the TSK (Tampa Scale of Kinesiophobia) and the PCS exist precisely because the model needs to fit the person. Fear of movement and catastrophizing are measurable, modifiable, and often predict outcomes better than imaging does (Wertli et al., 2014). A clinician who screens for them and addresses them generally gets better results than one who only treats the tissue.</p><p>This is part of why modern guidelines for low back pain emphasize early reassurance, education, and movement, with imaging only when red flags are present.</p><blockquote class="body-quote">The instinct to protect a sore back is healthy. Following that instinct for too long is what hurts.</blockquote></div>
+    <div class="diagram"><div style="font-size:13px;color:var(--bn-muted);margin-bottom:10px">Two paths from the same starting point.</div><svg class="diagram-svg" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg"><line x1="152.0" y1="66.66666666666667" x2="304.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="66.66666666666667" x2="456.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="456.0" y1="66.66666666666667" x2="608.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="608.0" y1="66.66666666666667" x2="152.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="152.0" y1="133.33333333333334" x2="304.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="133.33333333333334" x2="456.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="456.0" y1="133.33333333333334" x2="608.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><g class="diagram-hotspot" data-label="Acute pain" data-info="Both paths begin here. The same injury, same sensation, same starting point, what comes next determines whether it fades or sticks." tabindex="0"><circle cx="152.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Acute pain</text></g><g class="diagram-hotspot" data-label="No catastroph." data-info="On the recovery loop, the person doesn&#x27;t read disaster into the pain. They notice it, take it seriously, and stay open to moving on." tabindex="0"><circle cx="304.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">No catastroph.</text></g><g class="diagram-hotspot" data-label="Confront, move" data-info="They gradually return to normal activity, using movement as information rather than as a threat. The nervous system gets repeated evidence that the body is safe." tabindex="0"><circle cx="456.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Confront, move</text></g><g class="diagram-hotspot" data-label="Recovery" data-info="Pain settles, function returns, and the episode ends. The recovery loop closes itself." tabindex="0"><circle cx="608.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="608.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Recovery</text></g><g class="diagram-hotspot" data-label="Catastrophize" data-info="On the chronic loop, the person reads the pain as a sign of serious damage or permanent disability. The threat reading turns up the volume on everything that follows." tabindex="0"><circle cx="152.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Catastrophize</text></g><g class="diagram-hotspot" data-label="Fear of move" data-info="Movement feels dangerous, so the person braces, hesitates, and tightens up. Even thinking about activity becomes uncomfortable." tabindex="0"><circle cx="304.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Fear of move</text></g><g class="diagram-hotspot" data-label="Avoidance" data-info="They stop doing the things that hurt or might hurt. Work, hobbies, exercise, and social activities slowly contract around the pain." tabindex="0"><circle cx="456.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Avoidance</text></g><g class="diagram-hotspot" data-label="Disuse, mood" data-info="Deconditioning, weight changes, and depression start to pile up, which raise pain sensitivity even more. The loop closes back on catastrophic thinking, and the cycle repeats." tabindex="0"><circle cx="608.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="608.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Disuse, mood</text></g></svg><div class="diagram-info">Two paths from the same starting point.</div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>The fear-avoidance model proposes that catastrophic interpretation of pain leads to fear of movement, avoidance, deconditioning, and worse pain outcomes (Vlaeyen &amp; Linton, 2000).</li><li>Kinesiophobia (fear of movement) is among the strongest predictors of chronic disability in low back pain (Wertli et al., 2014).</li><li>Graded exposure therapy targeting feared movements is effective for reducing fear, disability, and pain in chronic musculoskeletal conditions (Lopez-de-Uralde-Villanueva et al., 2016).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Resting and avoiding painful movements helps you heal. Reality: Past the early acute phase, prolonged avoidance trains the nervous system to treat normal movement as dangerous.</p></div>
+    <div class="clinician-note"><h4>Clinical note</h4><p>Graded exposure should not be used before red flags have been ruled out, and it should be paced cautiously in inflammatory arthritis flares, unhealed fractures, post-operative restrictions, or active radiculopathy with progressive neurological deficit. For these conditions, work with a clinician on an individualized plan.</p></div>
+    <details class="citations"><summary>References</summary><ol><li>Vlaeyen, J. W. S., &amp; Linton, S. J. (2000). Fear-avoidance and its consequences in chronic musculoskeletal pain: A state of the art. Pain, 85(3), 317-332.</li><li>Wertli, M. M., Rasmussen-Barr, E., Held, U., Weiser, S., Bachmann, L. M., &amp; Brunner, F. (2014). Fear-avoidance beliefs: A moderator of treatment efficacy in patients with low back pain: A systematic review. Spine Journal, 14(11), 2658-2678.</li><li>Lopez-de-Uralde-Villanueva, I., Munoz-Garcia, D., Gil-Martinez, A., Pardo-Montero, J., Munoz-Plata, R., Angulo-Diaz-Parreno, S., et al. (2016). A systematic review and meta-analysis on the effectiveness of graded activity and graded exposure for chronic nonspecific low back pain. Pain Medicine, 17(1), 172-188.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="5">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 5 of 9</div>
+    <div class="mod-title">Catastrophizing: the thought pattern that turns up the volume</div>
+    <div class="mod-objective">Identify pain catastrophizing as a measurable psychological process that reliably predicts worse outcomes and can be changed.</div>
+    <div class="body-text"><p>Pain catastrophizing isn&#x27;t being dramatic about pain. It&#x27;s a specific pattern of thinking that Sullivan and colleagues (1995) identified and measured, and that has since been studied in tens of thousands of patients.</p><h4 class="body-heading">The three components</h4><ul class="body-list"><li><strong>Rumination</strong>: &#x27;I can&#x27;t stop thinking about how much it hurts.&#x27;</li><li><strong>Magnification</strong>: &#x27;I&#x27;m afraid something serious is happening.&#x27;</li><li><strong>Helplessness</strong>: &#x27;There&#x27;s nothing I can do.&#x27;</li></ul><p>The term itself is contested. Some clinicians and patients find &#x27;catastrophizing&#x27; stigmatizing, and the field is increasingly using alternatives like &#x27;pain-related rumination, magnification, and helplessness&#x27; or &#x27;negative pain cognition.&#x27; The construct is the same, the language is shifting. We use &#x27;catastrophizing&#x27; here because it&#x27;s still the dominant term in the research literature.</p><h4 class="body-heading">Why the pattern matters</h4><p>People score higher or lower on these tendencies, and the score predicts a lot. Higher catastrophizing predicts more pain, more disability, more medication use, longer recovery from surgery, and worse response to most pain treatments (Quartana, Campbell, &amp; Edwards, 2009).</p><p>Catastrophizing is not a personality flaw. It&#x27;s a learned response, often shaped by past experiences with pain, illness, or trauma. People raised in households where pain was minimized or maximized, people who had a frightening medical event, people who watched a parent suffer with chronic pain, all of these can develop catastrophic patterns without choosing to.</p><h4 class="body-heading">What changes it</h4><p>It&#x27;s changeable, and three approaches have evidence:</p><ul class="body-list"><li>Cognitive behavioral therapy specifically targets the thought patterns.</li><li>Pain neuroscience education reduces it by changing the meaning of pain. If pain doesn&#x27;t equal damage, it&#x27;s less catastrophic by definition.</li><li>Mindfulness training changes the relationship to thoughts rather than the thoughts themselves (Schutze et al., 2018).</li></ul><p>A skeptic might ask whether catastrophizing causes worse outcomes or just reflects worse pain. The answer is both, but the causal arrow is real. Trials that change catastrophizing through intervention see corresponding improvements in pain and function.</p><blockquote class="body-quote">Recognizing catastrophic thinking in yourself isn&#x27;t a moral failing. It&#x27;s useful information.</blockquote><p>The thoughts &#x27;I can&#x27;t stop thinking about it,&#x27; &#x27;this is going to wreck my life,&#x27; and &#x27;nothing helps&#x27; are flags that the nervous system has been told the situation is worse than it likely is. Naming the thoughts is the first step in loosening their grip.</p></div>
+    <div class="mquiz"><div class="mquiz-q"><div class="mquiz-prompt">Which of these is rumination?</div><div class="mquiz-opts"><button class="mquiz-opt" data-correct="true">I keep replaying how much the pain hurt yesterday</button><button class="mquiz-opt" data-correct="false">I think I might have a tumor</button><button class="mquiz-opt" data-correct="false">Nothing I do helps</button><button class="mquiz-opt" data-correct="false">I&#x27;m angry at my doctor</button></div><div class="mquiz-explain">Rumination is the loop of replaying a painful experience over and over. The other options are different patterns, like magnification or helplessness.</div></div><div class="mquiz-q"><div class="mquiz-prompt">A coworker says, after a back twinge, &#x27;I bet this is the start of permanent disability.&#x27; This is mostly:</div><div class="mquiz-opts"><button class="mquiz-opt" data-correct="false">Rumination</button><button class="mquiz-opt" data-correct="true">Magnification</button><button class="mquiz-opt" data-correct="false">Helplessness</button><button class="mquiz-opt" data-correct="false">Realism</button></div><div class="mquiz-explain">Magnification is jumping from a small signal to a worst-case interpretation. A twinge becomes permanent disability in one mental leap.</div></div><div class="mquiz-q"><div class="mquiz-prompt">Which is most accurate about catastrophizing?</div><div class="mquiz-opts"><button class="mquiz-opt" data-correct="false">It&#x27;s a personality trait you can&#x27;t change</button><button class="mquiz-opt" data-correct="false">It mainly affects people who are weak-willed</button><button class="mquiz-opt" data-correct="true">It&#x27;s a learned thinking pattern that responds to therapy</button><button class="mquiz-opt" data-correct="false">It only matters if your pain is mild</button></div><div class="mquiz-explain">Catastrophizing is a learned pattern, not a fixed trait or a character flaw, and approaches like CBT and pain reprocessing therapy reliably reduce it.</div></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>The Pain Catastrophizing Scale measures rumination, magnification, and helplessness, and is one of the most-used instruments in pain research (Sullivan, Bishop, &amp; Pivik, 1995).</li><li>Catastrophizing predicts worse outcomes across chronic pain conditions, surgical recovery, and pediatric pain, independent of pain intensity (Quartana, Campbell, &amp; Edwards, 2009).</li><li>Cognitive behavioral therapy and mindfulness-based interventions reliably reduce catastrophizing alongside reductions in pain and disability (Schutze et al., 2018).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Catastrophizing means you&#x27;re being weak or melodramatic. Reality: It&#x27;s a learned, measurable thinking pattern that responds to specific treatments, and the term itself (which some find stigmatizing) is being reframed in current literature as &#x27;negative pain cognition&#x27; or &#x27;pain-related rumination/magnification/helplessness.&#x27;</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Sullivan, M. J. L., Bishop, S. R., &amp; Pivik, J. (1995). The Pain Catastrophizing Scale: Development and validation. Psychological Assessment, 7(4), 524-532.</li><li>Quartana, P. J., Campbell, C. M., &amp; Edwards, R. R. (2009). Pain catastrophizing: A critical review. Expert Review of Neurotherapeutics, 9(5), 745-758.</li><li>Schutze, R., Rees, C., Smith, A., Slater, H., Campbell, J. M., &amp; O&#x27;Sullivan, P. (2018). How can we best reduce pain catastrophizing in adults with chronic noncancer pain? A systematic review and meta-analysis. Journal of Pain, 19(3), 233-256.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="6">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 6 of 9</div>
+    <div class="mod-title">Biology, psychology, society: the model that actually explains pain</div>
+    <div class="mod-objective">Apply the biopsychosocial model to understand persistent pain as a multi-input phenomenon.</div>
+    <div class="body-text"><p>George Engel, a physician at the University of Rochester, wrote a paper in 1977 that quietly reshaped medicine. He argued that the dominant biomedical model, which treated illness as a problem of broken biology, was missing too much.</p><p>Patients aren&#x27;t just bodies. They&#x27;re bodies embedded in psychology, in relationships, in cultures, in economic conditions. He called this the <strong>biopsychosocial model</strong>, and pain is where it proves itself most decisively.</p><h4 class="body-heading">What goes into pain</h4><ul class="body-list"><li><strong>Biology</strong>: tissues, nerves, inflammation, central sensitization, genetics.</li><li><strong>Psychology</strong>: catastrophizing, fear-avoidance, mood, expectations, attention, past trauma.</li><li><strong>Social</strong>: support, validation, work conditions, healthcare access, cultural beliefs about pain, financial stress.</li></ul><p>None of these are optional. None of them is sufficient on its own.</p><p>A patient whose disc bulge is identical to thousands of pain-free people may have severe pain because of a stressful job, a recent divorce, and a belief that the back is fragile. A patient with extensive arthritis may have minimal pain because of strong relationships, regular movement, and a non-catastrophic interpretation. Same biology, different outcomes, because the other inputs differ.</p><p>This isn&#x27;t a softer or fluffier view. It&#x27;s a more accurate one.</p><p>It&#x27;s also not a license to skip biology when biology is doing real work. Inflammatory arthritis, infection, malignancy, and structural instability still need biological treatment. The model is additive, not substitutive.</p><h4 class="body-heading">What this means for treatment</h4><p>Treatments that work best for persistent pain typically address multiple layers:</p><ul class="body-list"><li>Pain neuroscience education changes the psychological frame.</li><li>Exercise changes the biology.</li><li>Group programs change the social.</li><li>Medications change the biology.</li><li>Therapy changes the psychology.</li></ul><p>Programs that combine layers tend to outperform programs that pick one (Kamper et al., 2015). The model has been formally adopted by the IASP, NICE in the UK, and most national pain management guidelines.</p><p>The reason isn&#x27;t ideology, it&#x27;s data. Multidisciplinary biopsychosocial care produces better outcomes than single-modality care for persistent pain in most studies that compare them, with effect sizes that are modest but durable.</p><blockquote class="body-quote">If your pain isn&#x27;t responding to purely biological treatments, that doesn&#x27;t mean you&#x27;re a difficult case. It often means more inputs need to be addressed.</blockquote></div>
+    <div class="diagram"><div style="font-size:13px;color:var(--bn-muted);margin-bottom:10px">Biopsychosocial: three domains that overlap to make your pain experience.</div><svg class="diagram-svg" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg"><line x1="152.0" y1="66.66666666666667" x2="304.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="66.66666666666667" x2="456.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="456.0" y1="66.66666666666667" x2="608.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="608.0" y1="66.66666666666667" x2="152.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="152.0" y1="133.33333333333334" x2="304.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="133.33333333333334" x2="456.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><g class="diagram-hotspot" data-label="Biological" data-info="Tissue state, inflammation, central sensitization, sleep biology, genetics, and hormones. The hardware-and-wiring side of the picture." tabindex="0"><circle cx="152.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Biological</text></g><g class="diagram-hotspot" data-label="Psychological" data-info="Catastrophizing, fear, mood, expectations, attention, and past trauma. How the brain interprets, predicts, and reacts to bodily signals." tabindex="0"><circle cx="304.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Psychological</text></g><g class="diagram-hotspot" data-label="Social" data-info="Support network, work, finances, culture, healthcare access, and validation. The context the body lives inside." tabindex="0"><circle cx="456.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Social</text></g><g class="diagram-hotspot" data-label="Bio + Psych" data-info="Where biology and psychology meet, like how poor sleep raises pain sensitivity and how anxiety amplifies inflammation. Two-way street." tabindex="0"><circle cx="608.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="608.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Bio + Psych</text></g><g class="diagram-hotspot" data-label="Bio + Social" data-info="Where biology meets context, like how a physically demanding job interacts with tissue capacity, or how access to care shapes recovery." tabindex="0"><circle cx="152.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Bio + Social</text></g><g class="diagram-hotspot" data-label="Psych + Social" data-info="Where mind and context meet, like how having someone validate your pain changes how threatening it feels." tabindex="0"><circle cx="304.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Psych + Social</text></g><g class="diagram-hotspot" data-label="Your pain" data-info="The center, where all three overlap. Your pain experience is always the product of all three domains, which is why one-domain fixes so often disappoint." tabindex="0"><circle cx="456.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Your pain</text></g></svg><div class="diagram-info">Biopsychosocial: three domains that overlap to make your pain experience.</div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>The biopsychosocial model of pain has been formally adopted by major pain organizations and underpins current treatment guidelines (Gatchel et al., 2007).</li><li>Multidisciplinary biopsychosocial pain management produces better long-term outcomes than single-modality care for persistent pain (Kamper et al., 2015).</li><li>Social determinants such as job satisfaction, social support, and financial security independently predict chronic pain outcomes (Karran et al., 2020).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Adding psychology and social factors to a pain assessment means the doctor doesn&#x27;t believe the pain is physical. Reality: It means the doctor is using the model with the strongest evidence base.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Gatchel, R. J., Peng, Y. B., Peters, M. L., Fuchs, P. N., &amp; Turk, D. C. (2007). The biopsychosocial approach to chronic pain: Scientific advances and future directions. Psychological Bulletin, 133(4), 581-624.</li><li>Kamper, S. J., Apeldoorn, A. T., Chiarotto, A., Smeets, R. J., Ostelo, R. W., Guzman, J., &amp; van Tulder, M. W. (2015). Multidisciplinary biopsychosocial rehabilitation for chronic low back pain. Cochrane Database of Systematic Reviews, 9, CD000963.</li><li>Karran, E. L., Grant, A. R., &amp; Moseley, G. L. (2020). Low back pain and the social determinants of health: A systematic review and narrative synthesis. Pain, 161(11), 2476-2493.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="7">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 7 of 9</div>
+    <div class="mod-title">Sleep, stress, and pain: the loop that keeps tightening</div>
+    <div class="mod-objective">Recognize the bidirectional relationship between sleep, stress, and persistent pain.</div>
+    <div class="body-text"><p>Persistent pain rarely arrives alone. It usually shows up with disrupted sleep and elevated stress, and the three feed each other in ways that are now well-mapped.</p><h4 class="body-heading">How the loops feed each other</h4><p>Pain disrupts sleep through obvious mechanical routes (you can&#x27;t get comfortable) and less obvious neurochemical ones. Chronic pain shifts sleep architecture, reducing deep and REM sleep even when total sleep time looks normal.</p><p>Lousy sleep then lowers pain thresholds the next day. Experimental studies that partially deprive healthy volunteers of sleep show measurable drops in how much pressure or heat they can tolerate before reporting pain (Finan, Goodin, &amp; Smith, 2013).</p><p>Less sleep, more pain. More pain, less sleep. The loop tightens.</p><p>Stress works the same way. Acute stress in healthy people typically reduces pain through built-in stress analgesia. Your hand pressed to a hot stove still hurts, but your awareness of small aches drops while you&#x27;re running from a bear.</p><p>Chronic stress is different. Long-term elevation of cortisol and inflammatory cytokines makes the nervous system more, not less, sensitive (Hannibal &amp; Bishop, 2014). The descending inhibitory pathways that normally damp pain weaken under sustained stress.</p><p>Mood is in the same circuit. Both pain and mood involve the same brain regions (anterior cingulate, insula, amygdala). Both respond to overlapping medications.</p><p>Depression rates in chronic pain populations run roughly two to three times the general population rate, with bidirectional causal arrows.</p><h4 class="body-heading">Each strand cuts</h4><p>The clinical implication isn&#x27;t that you need to fix sleep, stress, and mood before you can work on pain. All of them are pain interventions:</p><ul class="body-list"><li>Targeting sleep with <strong>CBT-I</strong> (cognitive behavioral therapy for insomnia) reduces pain in fibromyalgia and chronic back pain (Tang et al., 2015).</li><li>Targeting stress with mindfulness or relaxation training reduces pain modestly.</li><li>Targeting depression with therapy or medication reduces pain.</li></ul><p>None of these are full cures, but each one cuts a strand.</p><blockquote class="body-quote">Cut enough strands and the loop loosens.</blockquote><p>The picture is rarely that one intervention turns it all around. It&#x27;s that several modest interventions, layered, give you back your life by degrees.</p></div>
+    <div class="diagram"><div style="font-size:13px;color:var(--bn-muted);margin-bottom:10px">The pain, sleep, and stress loop.</div><svg class="diagram-svg" viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg"><line x1="152.0" y1="66.66666666666667" x2="304.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="66.66666666666667" x2="456.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="456.0" y1="66.66666666666667" x2="608.0" y2="66.66666666666667" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="608.0" y1="66.66666666666667" x2="152.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="152.0" y1="133.33333333333334" x2="304.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><line x1="304.0" y1="133.33333333333334" x2="456.0" y2="133.33333333333334" stroke="rgba(64,126,201,.30)" stroke-width="1.5" stroke-dasharray="4 4"/><g class="diagram-hotspot" data-label="Pain to sleep" data-info="Pain disrupts deep sleep, even when total sleep time looks normal. The architecture of the night gets shallower and more fragmented." tabindex="0"><circle cx="152.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Pain to sleep</text></g><g class="diagram-hotspot" data-label="Sleep to pain" data-info="Poor sleep lowers pain thresholds the next day, so the same inputs feel worse. One bad night can show up clearly in tomorrow&#x27;s flare." tabindex="0"><circle cx="304.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Sleep to pain</text></g><g class="diagram-hotspot" data-label="Pain to stress" data-info="Chronic pain elevates cortisol and inflammatory markers. The body reads ongoing pain as an ongoing threat." tabindex="0"><circle cx="456.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Pain to stress</text></g><g class="diagram-hotspot" data-label="Stress to pain" data-info="Sustained stress weakens the body&#x27;s natural pain inhibition, the descending dimmer switch. With less inhibition, signals reach awareness more easily." tabindex="0"><circle cx="608.0" cy="66.66666666666667" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="608.0" y="71.66666666666667" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Stress to pain</text></g><g class="diagram-hotspot" data-label="Sleep &gt; stress" data-info="Short or fragmented sleep raises next-day stress reactivity. Small annoyances feel bigger after a rough night." tabindex="0"><circle cx="152.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="152.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Sleep &gt; stress</text></g><g class="diagram-hotspot" data-label="Stress &gt; sleep" data-info="A wired-up nervous system has trouble winding down, so falling asleep and staying asleep both get harder." tabindex="0"><circle cx="304.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="304.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Stress &gt; sleep</text></g><g class="diagram-hotspot" data-label="Break the loop" data-info="Three high-leverage entry points: protect sleep timing, build a daily wind-down to drop stress arousal, and use graded movement to shift pain out of the threat category." tabindex="0"><circle cx="456.0" cy="133.33333333333334" r="32" fill="rgba(64,126,201,.18)" stroke="#407EC9" stroke-width="2"/><text x="456.0" y="138.33333333333334" text-anchor="middle" fill="#1B365D" font-weight="700" font-size="13">Break the loop</text></g></svg><div class="diagram-info">The pain, sleep, and stress loop.</div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Sleep disturbance is bidirectionally linked to chronic pain, with prospective studies showing poor sleep predicts new and worsening pain (Finan et al., 2013).</li><li>Cognitive behavioral therapy for insomnia (CBT-I) improves both sleep and pain outcomes in chronic pain populations (Tang et al., 2015).</li><li>Chronic stress dysregulates the hypothalamic-pituitary-adrenal axis and weakens descending pain inhibition, contributing to pain chronification (Hannibal &amp; Bishop, 2014).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Bad sleep and stress are side effects of pain that will fix themselves once the pain is treated. Reality: They&#x27;re co-drivers of pain. Treating them is treating the pain.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Finan, P. H., Goodin, B. R., &amp; Smith, M. T. (2013). The association of sleep and pain: An update and a path forward. Journal of Pain, 14(12), 1539-1552.</li><li>Tang, N. K., Lereya, S. T., Boulton, H., Miller, M. A., Wolke, D., &amp; Cappuccio, F. P. (2015). Nonpharmacological treatments of insomnia for long-term painful conditions: A systematic review and meta-analysis of patient-reported outcomes in randomized controlled trials. Sleep, 38(11), 1751-1764.</li><li>Hannibal, K. E., &amp; Bishop, M. D. (2014). Chronic stress, cortisol dysfunction, and pain: A psychoneuroendocrine rationale for stress management in pain rehabilitation. Physical Therapy, 94(12), 1816-1825.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="8">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 8 of 9</div>
+    <div class="mod-title">Mood, anxiety, and the shared circuitry</div>
+    <div class="mod-objective">Understand why mood and anxiety disorders so often co-occur with persistent pain at a neurobiological level.</div>
+    <div class="body-text"><p>There&#x27;s a reason chronic pain and depression travel together so often. They overlap because they share circuitry.</p><p>The same brain regions that produce the unpleasantness of pain produce the heaviness of depression. The same regions that fire when you anticipate a painful procedure fire when you anticipate a feared social event. Anterior cingulate, insula, amygdala, parts of the prefrontal cortex.</p><h4 class="body-heading">When the metaphor turns out to be literal</h4><p>Eisenberger and colleagues (2003) showed in a now-classic experiment that social rejection activates many of the same brain regions as physical pain. The phrase &#x27;it hurt my feelings&#x27; turns out to be more literal than we knew. Brain regions don&#x27;t fully separate physical hurt from emotional hurt.</p><p>Important to be clear: this overlap doesn&#x27;t mean depression causes pain or that your pain is depression in disguise. The relationship is bidirectional, and the shared circuitry runs in both directions.</p><h4 class="body-heading">The numbers and the medications</h4><ul class="body-list"><li>People with chronic pain are roughly two to three times more likely to have depression or anxiety than people without it.</li><li>People with depression or anxiety are at higher risk of developing chronic pain.</li><li>Some antidepressants (notably <strong>duloxetine</strong> and <strong>amitriptyline</strong>) work for both, not by accident but because the underlying biology is shared (Hauser et al., 2012).</li></ul><p>Having mood symptoms alongside pain is common and biologically expected, not evidence that the pain is &#x27;in your head.&#x27; If an antidepressant helps your pain, that&#x27;s the shared circuitry doing its job, not a clue that the pain was depression all along.</p><h4 class="body-heading">What this means for treatment</h4><p>Treating one without attending to the other often leaves a person stuck. The hopeful flip side is that treatments addressing mood and anxiety, whether through therapy, medication, exercise, social connection, or sleep, tend to help pain even when they aren&#x27;t specifically aimed at pain.</p><p>Treatments for pain often help mood. People whose chronic pain improves often see their mood improve, and vice versa.</p><blockquote class="body-quote">You&#x27;re not treating two separate problems. You&#x27;re treating a system that has gotten miscalibrated, and the calibration affects both pain and mood at once.</blockquote><p>This is part of why multidisciplinary care works.</p></div>
+    <div class="cmp"><div class="cmp-grid cols-3"><div class="cmp-cell head">Brain region</div><div class="cmp-cell head">Physical pain</div><div class="cmp-cell head">Emotional pain</div><div class="cmp-cell">Anterior cingulate cortex</div><div class="cmp-cell">Tracks the unpleasantness of the sensation and the urge to act on it.</div><div class="cmp-cell">Active in social rejection, grief, and anxiety, registering the same kind of distress signal.</div><div class="cmp-cell">Insula</div><div class="cmp-cell">Maps the felt intensity of pain inside the body.</div><div class="cmp-cell">Lights up with strong emotion, gut feelings, and bodily awareness during distress.</div><div class="cmp-cell">Amygdala</div><div class="cmp-cell">Tags the experience with how dangerous it feels.</div><div class="cmp-cell">Drives fear, anxiety, and threat learning across emotional contexts.</div><div class="cmp-cell">Prefrontal cortex</div><div class="cmp-cell">Evaluates meaning, expectation, and what to do next.</div><div class="cmp-cell">Regulates mood, supports reappraisal, and shapes how an emotion is interpreted.</div><div class="cmp-cell">Periaqueductal gray</div><div class="cmp-cell">Modulates pain through the descending dimmer switch.</div><div class="cmp-cell">More pain-specific, with a smaller role in purely emotional states.</div><div class="cmp-cell">What this means</div><div class="cmp-cell">The pain network heavily overlaps with the emotion network.</div><div class="cmp-cell">Treatments that help mood, like therapy or exercise, often help pain too, because they&#x27;re working on shared circuitry.</div></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Pain and depression share substantial neural circuitry, including the anterior cingulate cortex, insula, and amygdala (Bushnell et al., 2013).</li><li>Social rejection activates pain-related brain regions, supporting the deep overlap between physical and emotional pain (Eisenberger, Lieberman, &amp; Williams, 2003).</li><li>Antidepressants such as duloxetine and amitriptyline are effective for both depression and several chronic pain conditions, reflecting shared underlying biology (Hauser et al., 2012).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: If antidepressants help your pain, the pain must have been depression all along. Reality: Pain and mood share circuitry, so medications targeting that circuitry help both, regardless of which started it.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Bushnell, M. C., Ceko, M., &amp; Low, L. A. (2013). Cognitive and emotional control of pain and its disruption in chronic pain. Nature Reviews Neuroscience, 14(7), 502-511.</li><li>Eisenberger, N. I., Lieberman, M. D., &amp; Williams, K. D. (2003). Does rejection hurt? An fMRI study of social exclusion. Science, 302(5643), 290-292.</li><li>Hauser, W., Wolfe, F., Tolle, T., Uceyler, N., &amp; Sommer, C. (2012). The role of antidepressants in the management of fibromyalgia syndrome: A systematic review and meta-analysis. CNS Drugs, 26(4), 297-307.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="module" data-index="9">
+  <div class="module-body">
+    <div class="mod-num"><span class="dot"></span>Module 9 of 9</div>
+    <div class="mod-title">Pain as a threat assessment</div>
+    <div class="mod-objective">Adopt Moseley&#x27;s threat-value framing as a unifying way to understand persistent pain.</div>
+    <div class="body-text"><p>Lorimer Moseley has spent two decades teaching people about pain, and his most useful contribution might be a single reframe. <strong>Pain is the brain&#x27;s protective response to credible evidence of danger, weighted by everything the brain knows.</strong></p><p>The amount of pain you feel reflects the amount of threat your brain has assessed, not the amount of damage in tissue.</p><h4 class="body-heading">Threat goes up, threat goes down</h4><p>This sounds abstract until you start applying it:</p><ul class="body-list"><li>Why does your back hurt more when your boss is yelling at you, even though nothing has changed in your back? The brain&#x27;s threat assessment has gone up.</li><li>Why does the same back feel fine on vacation, walking miles a day on uneven ground? The threat assessment has gone down.</li><li>Why does an MRI report describing &#x27;severe degeneration&#x27; make your back hurt more? The words just changed your brain&#x27;s threat assessment, even though nothing in your body changed.</li><li>Why does a careful explanation that the same MRI is normal for your age often reduce pain? Same reason in the other direction.</li></ul><h4 class="body-heading">The reframe is not magic</h4><p>It&#x27;s a clean restatement of what the underlying neuroscience already says. The brain is a prediction machine.</p><p>It uses tissue input as one source. It uses context, memory, expectation, mood, and meaning as other sources. The pain it produces is its best estimate of how much protection is warranted.</p><p>Anything that changes the estimate changes the output, though the size of the change varies by person and condition.</p><h4 class="body-heading">Why so many treatments work</h4><p>The threat-value frame explains why seemingly unrelated interventions all reduce pain:</p><ul class="body-list"><li>Reassurance from a trusted clinician (lowers threat).</li><li>Pain neuroscience education (lowers threat).</li><li>Graded movement (proves to the system that movement isn&#x27;t dangerous).</li><li>Mindfulness (changes the relationship to the sensation).</li><li>Sleep, social connection, treating depression (all change the inputs to the threat assessment).</li></ul><p>They aren&#x27;t competing treatments, they&#x27;re complementary inputs to the same calculation.</p><blockquote class="body-quote">Your pain isn&#x27;t in your head. It&#x27;s in a system that uses your head, your body, and your world to make a decision.</blockquote><p>And every part of that system is something you can work with.</p></div>
+    <div class="slider-explore" data-visualization="body_figure" data-states="[{&quot;title&quot;: &quot;Calm Saturday&quot;, &quot;body&quot;: &quot;Slept well, no big stressors, body feels safe. The same back twinge barely registers, the body figure shows minimal pain, and the story moves on.&quot;, &quot;intensity&quot;: 0.1}, {&quot;title&quot;: &quot;Stressful Monday&quot;, &quot;body&quot;: &quot;Short sleep, a tense morning, and a packed day weight the threat assessment higher. The same twinge starts to grab attention and the painful area on the body figure expands.&quot;, &quot;intensity&quot;: 0.45}, {&quot;title&quot;: &quot;After a scary scan&quot;, &quot;body&quot;: &quot;Beliefs about damage and disability now feed the threat assessment. The twinge feels like evidence of something serious, and the body figure shows much higher pain for the same physical event.&quot;, &quot;intensity&quot;: 0.85}, {&quot;title&quot;: &quot;After understanding the scan is normal&quot;, &quot;body&quot;: &quot;Beliefs flip, threat drops, and the body recalibrates. The same twinge is interpreted as a passing sensation rather than a warning, and pain settles back down.&quot;, &quot;intensity&quot;: 0.2}]"><div class="se-label">Threat dial</div><input type="range" class="bn-slider" min="0" max="100" value="0" step="1" aria-label="Threat dial"><div class="se-anchors"><span>Low threat</span><span>High threat</span></div><div class="se-visual"><svg class="se-body-figure" viewBox="0 0 140 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><radialGradient id="bnPainGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#E06287" stop-opacity="0.95"/><stop offset="50%" stop-color="#F1B434" stop-opacity="0.55"/><stop offset="100%" stop-color="#F1B434" stop-opacity="0"/></radialGradient></defs><g class="body-silhouette" fill="rgba(64,126,201,.18)" stroke="#1B365D" stroke-width="1.2"><ellipse cx="70" cy="26" rx="14" ry="16"/><rect x="60" y="42" width="20" height="9" rx="2"/><path d="M48,52 L92,52 L96,108 L44,108 Z"/><path d="M44,108 L96,108 L92,148 L48,148 Z"/><rect x="51" y="148" width="14" height="68" rx="4"/><rect x="75" y="148" width="14" height="68" rx="4"/><rect x="22" y="56" width="14" height="56" rx="4"/><rect x="104" y="56" width="14" height="56" rx="4"/><ellipse cx="29" cy="118" rx="8" ry="9"/><ellipse cx="111" cy="118" rx="8" ry="9"/><rect x="49" y="216" width="18" height="8" rx="2"/><rect x="73" y="216" width="18" height="8" rx="2"/></g><ellipse class="pain-region" cx="70" cy="125" rx="0" ry="0" fill="url(#bnPainGrad)" opacity="0"/></svg><div class="se-vis-caption">Painful area</div></div><div class="se-output"></div></div>
+    <div class="key-facts"><h4>Evidence</h4><ul><li>Pain is best understood as the brain&#x27;s protective response to credible evidence of danger, weighted by all available information (Moseley &amp; Butler, 2017).</li><li>Reducing perceived threat through reassurance, education, and graded exposure reduces pain in chronic conditions (Traeger et al., 2015).</li><li>Words and explanations from clinicians measurably change pain reports, demonstrating the role of meaning in pain output (Darlow et al., 2013).</li></ul></div>
+    <div class="myth-card"><h4>Myth check</h4><p>Myth: Either your pain is from real damage or it&#x27;s psychological. Reality: All pain reflects the brain&#x27;s threat assessment, which is built from real biology, real psychology, and real social context.</p></div>
+    
+    <details class="citations"><summary>References</summary><ol><li>Moseley, G. L., &amp; Butler, D. S. (2017). Explain Pain Supercharged. Noigroup Publications.</li><li>Traeger, A. C., Hubscher, M., Henschke, N., Moseley, G. L., Lee, H., &amp; McAuley, J. H. (2015). Effect of primary care-based education on reassurance in patients with acute low back pain: Systematic review and meta-analysis. JAMA Internal Medicine, 175(5), 733-743.</li><li>Darlow, B., Dowell, A., Baxter, G. D., Mathieson, F., Perry, M., &amp; Dean, S. (2013). The enduring impact of what clinicians say to people with low back pain. Annals of Family Medicine, 11(6), 527-534.</li></ol></details>
+  </div>
+</section><section class="module" data-kind="outro" data-index="end">
+  <div class="module-body completion">
+    <div class="completion-icon">✨</div>
+    <h1>Course complete</h1>
+    <p class="tagline">You've made it through Persistent Pain.</p>
+    <p class="lede">The next time pain shows up, you'll have a different lens for understanding what's actually happening, and you can share what you've learned with the people in your community.</p>
+    <div class="completion-stats">
+      <div class="stat"><div class="n">9</div><div class="l">Modules</div></div>
+      <div class="stat"><div class="n">100%</div><div class="l">Complete</div></div>
+    </div>
+    <div class="cert-actions" style="margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center">
+      <button class="btn" onclick="emailCertificate()">Email Certificate</button>
+      <button class="btn ghost" onclick="restartCourse()">Start Over</button>
+    </div>
+    <p style="font-size:13px;color:var(--bn-muted);margin-top:18px">Your progress is saved on this device for 60 days. Continue your learning by exploring the other courses in the series.</p>
+  </div>
+</section>
+  </div>
+
+  <div class="module-nav" id="module-nav">
+    <button type="button" class="btn ghost" id="btn-prev"><span class="arrow">←</span> Previous</button>
+    <button type="button" class="btn" id="btn-next">Continue <span class="arrow">→</span></button>
+  </div>
+</div>
+<script>
+window.COURSE_ID = "persistent";
+window.COURSE_TITLE = "Persistent Pain";
+window.COURSE_SUBTITLE = "Why it lasts and why it's not all in your head";
+
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.from((r||document).querySelectorAll(s))}
+function toast(msg){var t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove('show')},1800)}
+function fmtDate(){return new Date().toLocaleString()}
+
+// ---- click ripple anywhere ----
+document.addEventListener('click', function(e){
+  if(e.target.closest('.no-ripple')) return;
+  var r = document.createElement('span');
+  r.className = 'click-ripple';
+  r.style.left = e.clientX + 'px';
+  r.style.top = e.clientY + 'px';
+  document.body.appendChild(r);
+  setTimeout(function(){r.remove()}, 750);
+}, true);
+
+// ---- logo pulse ----
+function pulseLogo(){
+  var logo = $('.bn-logo');
+  if(!logo) return;
+  logo.classList.remove('pulse');
+  void logo.offsetWidth;
+  logo.classList.add('pulse');
+  setTimeout(function(){logo.classList.remove('pulse')}, 720);
+}
+
+// ---- module controller ----
+// ---- 60-day local storage ----
+var STORAGE_KEY = 'bn-course-' + (window.COURSE_ID || 'unknown');
+var STORAGE_TTL_MS = 60 * 24 * 60 * 60 * 1000; // 60 days
+
+function loadState(){
+  try{
+    var raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return null;
+    var data = JSON.parse(raw);
+    if(!data || !data.ts) return null;
+    if(Date.now() - data.ts > STORAGE_TTL_MS){ localStorage.removeItem(STORAGE_KEY); return null; }
+    return data;
+  } catch(e){ return null; }
+}
+function saveState(state){
+  try{
+    state.ts = Date.now();
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch(e){}
+}
+function clearState(){
+  try{ localStorage.removeItem(STORAGE_KEY); } catch(e){}
+}
+function snapshotState(){
+  var s = {ts: Date.now(), current: controller ? controller.current : 0, reveal:{}, quiz:{}, ba:{}, slider:{}, drag:{}, diagram:{}, timeline:{}};
+  // reveal cards
+  $$('.reveal-card').forEach(function(c, i){ if(c.dataset.revealed === 'true') s.reveal[i] = true; });
+  // before/after active tab
+  $$('.before-after').forEach(function(ba, i){
+    var active = $('.ba-tab.active', ba);
+    if(active) s.ba[i] = active.dataset.tab;
+  });
+  // quiz answers
+  $$('.mquiz-q').forEach(function(q, i){
+    var picked = $$('.mquiz-opt', q).findIndex(function(o){return o.classList.contains('correct')||o.classList.contains('incorrect')});
+    var anyDisabled = $$('.mquiz-opt[disabled]', q).length > 0;
+    if(anyDisabled){
+      // record which option was clicked (the one that has correct/incorrect class without partner)
+      var clicked = $$('.mquiz-opt', q).findIndex(function(o, idx){
+        // The clicked one is whichever doesn't equal the auto-correct hint
+        // Simpler: any disabled one is fine; record disabled state only.
+        return o.classList.contains('correct') || o.classList.contains('incorrect');
+      });
+      s.quiz[i] = { answered: true };
+    }
+  });
+  // slider explore values
+  $$('.slider-explore .bn-slider').forEach(function(sl, i){ s.slider[i] = Number(sl.value || 0); });
+  // drag-match: list matched item ids per slot
+  $$('.drag-match').forEach(function(dm, i){
+    var matched = $$('.dm-item.matched', dm).map(function(it){ return it.dataset.id; });
+    s.drag[i] = matched;
+  });
+  // diagram active hotspot
+  $$('.diagram').forEach(function(d, i){
+    var active = $('.diagram-hotspot.active', d);
+    if(active) s.diagram[i] = active.dataset.label;
+  });
+  // timeline active marker
+  $$('.timeline').forEach(function(tl, i){
+    var actives = $$('.tl-marker.active', tl);
+    if(actives.length) s.timeline[i] = actives.length - 1;
+  });
+  return s;
+}
+function persistDebounced(){
+  if(persistDebounced._t) clearTimeout(persistDebounced._t);
+  persistDebounced._t = setTimeout(function(){ if(controller) saveState(snapshotState()); }, 220);
+}
+function restoreState(){
+  var s = loadState();
+  if(!s) return null;
+  // Reveal cards
+  $$('.reveal-card').forEach(function(c, i){ if(s.reveal && s.reveal[i]) c.dataset.revealed = 'true'; });
+  // Before/after
+  $$('.before-after').forEach(function(ba, i){
+    if(!s.ba || !s.ba[i]) return;
+    var key = s.ba[i];
+    $$('.ba-tab', ba).forEach(function(t){ t.classList.toggle('active', t.dataset.tab === key); });
+    $$('.ba-panel', ba).forEach(function(p){ p.classList.toggle('active', p.dataset.panel === key); });
+  });
+  // Sliders
+  $$('.slider-explore').forEach(function(se, i){
+    if(s.slider && s.slider[i] != null){
+      var sl = $('.bn-slider', se);
+      if(sl){ sl.value = s.slider[i]; sl.dispatchEvent(new Event('input', {bubbles:true})); }
+    }
+  });
+  // Diagram hotspot
+  $$('.diagram').forEach(function(d, i){
+    var label = s.diagram && s.diagram[i];
+    if(!label) return;
+    var hs = $$('.diagram-hotspot', d).find(function(h){return h.dataset.label === label;});
+    if(hs) hs.click();
+  });
+  // Timeline marker
+  $$('.timeline').forEach(function(tl, i){
+    var idx = s.timeline && s.timeline[i];
+    if(idx == null) return;
+    var marker = $$('.tl-marker', tl)[idx];
+    if(marker) marker.click();
+  });
+  return s;
+}
+
+function ModuleController(){
+  this.stage = $('#module-stage');
+  this.modules = $$('.module');
+  this.current = 0;
+  this.transitioning = false;
+  var self = this;
+  this.modules.forEach(function(m,i){m.dataset.index = i; if(i===0){m.classList.add('active')} else {m.classList.add('stale')}});
+  // restore saved state if any
+  var saved = restoreState();
+  if(saved && typeof saved.current === 'number' && saved.current > 0 && saved.current < this.modules.length){
+    // jump straight to saved module without animation
+    var target = saved.current;
+    this.modules.forEach(function(m, i){
+      m.classList.remove('active','exiting-forward','exiting-back','entering-back');
+      if(i===target){ m.classList.add('active'); m.classList.remove('stale'); }
+      else { m.classList.add('stale'); }
+    });
+    this.current = target;
+    showResumeNotice();
+  }
+  this.lockHeightToActive();
+  this.updateNav();
+  $('#btn-prev').addEventListener('click', function(){self.prev()});
+  $('#btn-next').addEventListener('click', function(){self.next()});
+  document.addEventListener('keydown', function(e){
+    if(e.target.matches('input,textarea,select')) return;
+    if(e.key === 'Enter' || e.key === 'ArrowRight'){e.preventDefault(); self.next()}
+    if(e.key === 'ArrowLeft' || e.key === 'Escape'){e.preventDefault(); self.prev()}
+  });
+  window.addEventListener('resize', function(){if(!self.transitioning) self.lockHeightToActive()});
+}
+ModuleController.prototype.lockHeightToActive = function(){
+  var act = this.modules[this.current];
+  if(act) this.stage.style.height = act.offsetHeight + 'px';
+};
+ModuleController.prototype.measureModule = function(m){
+  this.stage.classList.add('measuring');
+  var wasStale = m.classList.contains('stale');
+  if(wasStale) m.classList.remove('stale');
+  var prev = {pos:m.style.position,opa:m.style.opacity,tr:m.style.transform,fl:m.style.filter,trs:m.style.transition,p:m.style.pointerEvents,v:m.style.visibility,d:m.style.display};
+  m.style.transition = 'none';
+  m.style.position = 'relative';
+  m.style.opacity = '0';
+  m.style.transform = 'none';
+  m.style.filter = 'none';
+  m.style.pointerEvents = 'none';
+  m.style.visibility = 'hidden';
+  m.style.display = 'block';
+  void m.offsetWidth;
+  var h = m.offsetHeight;
+  Object.keys(prev).forEach(function(k){
+    var pmap = {pos:'position',opa:'opacity',tr:'transform',fl:'filter',trs:'transition',p:'pointerEvents',v:'visibility',d:'display'};
+    m.style[pmap[k]] = prev[k] || '';
+  });
+  if(wasStale) m.classList.add('stale');
+  this.stage.classList.remove('measuring');
+  return h;
+};
+ModuleController.prototype.goTo = function(target, direction){
+  if(this.transitioning) return;
+  if(target < 0 || target >= this.modules.length) return;
+  var dir = direction || (target > this.current ? 'forward' : 'back');
+  this.transitioning = true;
+  pulseLogo();
+  var cur = this.modules[this.current], next = this.modules[target];
+  var curH = cur.offsetHeight;
+  this.stage.style.height = curH + 'px';
+  var nextH = this.measureModule(next);
+  next.classList.remove('stale');
+  cur.classList.remove('active');
+  cur.classList.add(dir === 'forward' ? 'exiting-forward' : 'exiting-back');
+  next.classList.remove('exiting-forward','exiting-back');
+  if(dir === 'back') next.classList.add('entering-back');
+  var self = this;
+  setTimeout(function(){
+    self.stage.style.height = nextH + 'px';
+    next.classList.remove('entering-back');
+    next.classList.add('active');
+  }, 100);
+  setTimeout(function(){
+    cur.classList.remove('exiting-forward','exiting-back');
+    cur.classList.add('stale');
+    self.stage.style.height = '';
+    self.transitioning = false;
+  }, 780);
+  this.current = target;
+  this.updateNav();
+  persistDebounced();
+};
+ModuleController.prototype.next = function(){
+  if(this.current < this.modules.length - 1) this.goTo(this.current + 1, 'forward');
+};
+ModuleController.prototype.prev = function(){
+  if(this.current > 0) this.goTo(this.current - 1, 'back');
+};
+ModuleController.prototype.updateNav = function(){
+  var total = this.modules.length;
+  var prevBtn = $('#btn-prev'), nextBtn = $('#btn-next');
+  prevBtn.classList.toggle('ghost-hidden', this.current === 0);
+  var isLast = this.current === total - 1;
+  if(isLast){nextBtn.innerHTML = 'Restart <span class="arrow">↻</span>';}
+  else{nextBtn.innerHTML = 'Continue <span class="arrow">→</span>';}
+  nextBtn.onclick = isLast ? function(){window.scrollTo({top:0,behavior:'smooth'}); controller.goTo(0,'back')} : function(){controller.next()};
+  // progress
+  var fill = $('#progress-fill'), txt = $('#progress-text');
+  if(fill) fill.style.width = (((this.current + 1) / total) * 100) + '%';
+  if(txt){
+    var mod = this.modules[this.current];
+    if(mod.dataset.kind === 'intro'){txt.textContent = 'Welcome'}
+    else if(mod.dataset.kind === 'outro'){txt.textContent = 'Course complete'}
+    else{txt.textContent = 'Module ' + (this.current) + ' of ' + (total - 2)}
+  }
+};
+var controller;
+
+// ---- interactive components ----
+function wireRevealCards(){
+  $$('.reveal-card').forEach(function(c){
+    c.addEventListener('click', function(){
+      c.dataset.revealed = c.dataset.revealed === 'true' ? 'false' : 'true';
+    });
+  });
+}
+function wireBeforeAfter(){
+  $$('.before-after').forEach(function(ba){
+    var tabs = $$('.ba-tab', ba);
+    var panels = $$('.ba-panel', ba);
+    tabs.forEach(function(t){
+      t.addEventListener('click', function(){
+        tabs.forEach(function(x){x.classList.remove('active')});
+        panels.forEach(function(x){x.classList.remove('active')});
+        t.classList.add('active');
+        var key = t.dataset.tab;
+        var p = ba.querySelector('.ba-panel[data-panel="'+key+'"]');
+        if(p) p.classList.add('active');
+      });
+    });
+  });
+}
+function wireDiagram(){
+  $$('.diagram').forEach(function(d){
+    var info = $('.diagram-info', d);
+    var hotspots = $$('.diagram-hotspot', d);
+    var defaultText = info ? info.innerHTML : '';
+    hotspots.forEach(function(h){
+      h.setAttribute('tabindex','0');
+      h.setAttribute('role','button');
+      function activate(){
+        hotspots.forEach(function(x){x.classList.remove('active')});
+        h.classList.add('active');
+        var key = h.dataset.label;
+        var content = h.dataset.info;
+        if(info && content){info.innerHTML = '<strong>' + key + '</strong>' + content;}
+      }
+      h.addEventListener('click', activate);
+      h.addEventListener('keydown', function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();activate()}});
+    });
+  });
+}
+function wireMicroQuiz(){
+  $$('.mquiz-q').forEach(function(q){
+    var opts = $$('.mquiz-opt', q);
+    var explain = $('.mquiz-explain', q);
+    opts.forEach(function(o){
+      o.addEventListener('click', function(){
+        if(o.disabled) return;
+        opts.forEach(function(x){x.disabled = true});
+        var correct = o.dataset.correct === 'true';
+        o.classList.add(correct ? 'correct' : 'incorrect');
+        if(!correct){
+          // also highlight the correct option
+          var rightOne = opts.filter(function(x){return x.dataset.correct === 'true'})[0];
+          if(rightOne) rightOne.classList.add('correct');
+        }
+        if(explain) explain.classList.add('show');
+      });
+    });
+  });
+}
+function wireSliderExplore(){
+  var allSliders = $$('.slider-explore');
+  allSliders.forEach(function(se, idx){
+    var slider = $('.bn-slider', se);
+    var output = $('.se-output', se);
+    if(!slider || !output){  return; }
+    var states;
+    try{ states = JSON.parse(se.dataset.states || '[]'); }catch(e){  states = []; }
+    if(!states.length){  return; }
+    var viz = se.dataset.visualization || '';
+    var painRegion = $('.se-body-figure .pain-region', se);
+    var breathCircle = $('.breath-circle', se);
+    var breathLabel = $('.breath-label', se);
+    var breathTimer1 = null, breathTimer2 = null;
+    var lastBreathStateIdx = -1;
+
+    function escText(t){ return (t==null?'':String(t)); }
+    function indexFromValue(v){
+      var pct = Math.max(0, Math.min(100, Number(v))) / 100;
+      var i = Math.round(pct * (states.length - 1));
+      return Math.max(0, Math.min(states.length - 1, i));
+    }
+    function continuousIntensity(v){
+      var pct = Math.max(0, Math.min(100, Number(v))) / 100;
+      var pos = pct * (states.length - 1);
+      var lo = Math.floor(pos), hi = Math.min(states.length - 1, lo + 1), t = pos - lo;
+      var iLo = (states[lo] && typeof states[lo].intensity === 'number') ? states[lo].intensity : pct;
+      var iHi = (states[hi] && typeof states[hi].intensity === 'number') ? states[hi].intensity : pct;
+      return iLo + (iHi - iLo) * t;
+    }
+    function updateBodyFigure(intensity){
+      if(!painRegion) return;
+      var i = Math.max(0, Math.min(1, intensity));
+      painRegion.setAttribute('rx', 6 + i * 56);
+      painRegion.setAttribute('ry', 8 + i * 90);
+      painRegion.setAttribute('cy', 130 - i * 8);
+      painRegion.style.opacity = Math.max(0.2, Math.min(1, i * 1.1));
+    }
+    function clearBreath(){
+      if(breathTimer1){ clearTimeout(breathTimer1); breathTimer1 = null; }
+      if(breathTimer2){ clearTimeout(breathTimer2); breathTimer2 = null; }
+    }
+    function startBreath(state){
+      if(!breathCircle) return;
+      clearBreath();
+      var inhale = (state && state.inhale) || 4, exhale = (state && state.exhale) || 4;
+      breathCircle.classList.remove('inhale','exhale');
+      function cycle(){
+        breathCircle.style.setProperty('--breath-dur', inhale + 's');
+        breathCircle.classList.remove('exhale'); breathCircle.classList.add('inhale');
+        if(breathLabel) breathLabel.textContent = 'Inhale';
+        breathTimer1 = setTimeout(function(){
+          breathCircle.style.setProperty('--breath-dur', exhale + 's');
+          breathCircle.classList.remove('inhale'); breathCircle.classList.add('exhale');
+          if(breathLabel) breathLabel.textContent = 'Exhale';
+          breathTimer2 = setTimeout(cycle, exhale * 1000);
+        }, inhale * 1000);
+      }
+      cycle();
+    }
+    function render(){
+      var v = Number(slider.value || 0);
+      var i = indexFromValue(v);
+      var s = states[i] || {title:'',body:''};
+      output.innerHTML = '<strong>' + escText(s.title) + '</strong>' + escText(s.body);
+      if(viz === 'body_figure') updateBodyFigure(continuousIntensity(v));
+      else if(viz === 'breath_pace'){
+        if(i !== lastBreathStateIdx){ lastBreathStateIdx = i; startBreath(s); }
+      }
+    }
+    slider.addEventListener('input', function(e){
+      render();
+    });
+    slider.addEventListener('change', function(){ render(); });
+    render();
+  });
+}
+function wireTimeline(){
+  $$('.timeline').forEach(function(tl){
+    var markers = $$('.tl-marker', tl);
+    var info = $('.tl-info', tl);
+    var fill = $('.tl-fill', tl);
+    function activate(idx){
+      markers.forEach(function(m,i){m.classList.toggle('active', i <= idx)});
+      var pct = markers.length > 1 ? (idx / (markers.length - 1)) * 100 : 0;
+      if(fill) fill.style.width = pct + '%';
+      var m = markers[idx];
+      if(m && info){
+        info.innerHTML = '<strong>' + (m.dataset.label||'') + '</strong>' + (m.dataset.info||'');
+      }
+    }
+    markers.forEach(function(m, i){
+      m.setAttribute('tabindex','0');
+      m.setAttribute('role','button');
+      m.addEventListener('click', function(){activate(i)});
+      m.addEventListener('keydown', function(e){if(e.key===' '||e.key==='Enter'){e.preventDefault();activate(i)}});
+    });
+    if(markers.length) activate(0);
+  });
+}
+function wireDragMatch(){
+  $$('.drag-match').forEach(function(dm){
+    var isBucket = dm.dataset.mode === 'bucket';
+    var items = $$('.dm-item', dm);
+    var slots = isBucket ? $$('.dm-bucket', dm) : $$('.dm-slot', dm);
+    var feedback = $('.dm-feedback', dm);
+    var dragged = null;
+    items.forEach(function(it){
+      it.draggable = true;
+      it.addEventListener('dragstart', function(e){dragged = it; it.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', it.dataset.id)});
+      it.addEventListener('dragend', function(){it.classList.remove('dragging'); dragged = null});
+      it.addEventListener('click', function(){
+        if(it.classList.contains('matched')) return;
+        items.forEach(function(x){x.classList.remove('selected')});
+        it.classList.add('selected');
+      });
+    });
+    function placeIntoBucket(item, bucket){
+      var holder = $('.dm-bucket-items', bucket);
+      if(!holder) return;
+      var clone = item.cloneNode(true);
+      clone.draggable = false;
+      clone.classList.remove('dragging','selected');
+      clone.classList.add('matched');
+      holder.appendChild(clone);
+      item.classList.add('matched');
+      item.draggable = false;
+      item.style.display = 'none';
+      checkAllMatched();
+    }
+    slots.forEach(function(s){
+      s.addEventListener('dragover', function(e){e.preventDefault(); s.classList.add('over')});
+      s.addEventListener('dragleave', function(){s.classList.remove('over')});
+      s.addEventListener('drop', function(e){
+        e.preventDefault();
+        s.classList.remove('over');
+        if(!dragged) return;
+        var match = dragged.dataset.match === s.dataset.match;
+        if(match){
+          if(isBucket){
+            placeIntoBucket(dragged, s);
+          } else {
+            s.classList.add('filled');
+            s.innerHTML = '<span class="dm-target">' + s.dataset.label + '</span>' + dragged.textContent;
+            dragged.classList.add('matched');
+            dragged.draggable = false;
+            checkAllMatched();
+          }
+        } else {
+          // visual hint of wrong
+          s.classList.add('over');
+          setTimeout(function(){s.classList.remove('over')}, 200);
+          dragged.style.animation = 'shake 360ms';
+          setTimeout(function(){if(dragged) dragged.style.animation = ''}, 400);
+        }
+      });
+      s.addEventListener('click', function(){
+        var sel = $('.dm-item.selected', dm);
+        if(!sel) return;
+        var match = sel.dataset.match === s.dataset.match;
+        if(match){
+          if(isBucket){
+            placeIntoBucket(sel, s);
+          } else {
+            s.classList.add('filled');
+            s.innerHTML = '<span class="dm-target">' + s.dataset.label + '</span>' + sel.textContent;
+            sel.classList.add('matched');
+            sel.draggable = false;
+            sel.classList.remove('selected');
+            checkAllMatched();
+          }
+        } else {
+          sel.classList.remove('selected');
+        }
+      });
+    });
+    function checkAllMatched(){
+      var unmatched = items.filter(function(x){return !x.classList.contains('matched')});
+      if(unmatched.length === 0 && feedback){
+        feedback.classList.add('success');
+        feedback.textContent = feedback.dataset.success || 'All matched. Nice work.';
+      }
+    }
+  });
+}
+
+function showResumeNotice(){
+  setTimeout(function(){ toast('Welcome back, picking up where you left off'); }, 800);
+}
+function emailCertificate(){
+  var courseTitle = (window.COURSE_TITLE || document.title || 'Brainnovation Network course');
+  var courseSubtitle = (window.COURSE_SUBTITLE || '');
+  var modulesCompleted = $$('.module[data-kind="module"]').length;
+  var dateStr = new Date().toLocaleDateString(undefined, {year:'numeric', month:'long', day:'numeric'});
+  var subject = 'Certificate of Completion - ' + courseTitle + ' (Brainnovation Network)';
+  var body =
+    'CERTIFICATE OF COMPLETION\n' +
+    'Brainnovation Network\n\n' +
+    '----------------------------------------\n\n' +
+    'This confirms successful completion of:\n\n' +
+    courseTitle.toUpperCase() + '\n' +
+    (courseSubtitle ? courseSubtitle + '\n' : '') +
+    '\n' +
+    'Date completed: ' + dateStr + '\n' +
+    'Modules completed: ' + modulesCompleted + '\n\n' +
+    '----------------------------------------\n\n' +
+    'This course covered evidence-based pain science from peer-reviewed sources. The certificate is for personal records of self-directed learning. It is not a clinical credential, license, or substitute for professional medical advice.\n\n' +
+    'Continue your learning at the Brainnovation Network community.\n';
+  var href = 'mailto:?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(href, '_blank');
+  toast('Opening your email');
+}
+function restartCourse(){
+  clearState();
+  if(window.controller) window.controller.goTo(0,'back');
+  // reset interactive state
+  $$('.reveal-card').forEach(function(c){ c.dataset.revealed = 'false'; });
+  $$('.before-after').forEach(function(ba){
+    var tabs = $$('.ba-tab', ba), panels = $$('.ba-panel', ba);
+    tabs.forEach(function(t,i){ t.classList.toggle('active', i===0); });
+    panels.forEach(function(p,i){ p.classList.toggle('active', i===0); });
+  });
+  $$('.mquiz-opt').forEach(function(o){ o.disabled=false; o.classList.remove('correct','incorrect'); });
+  $$('.mquiz-explain').forEach(function(e){ e.classList.remove('show'); });
+  $$('.dm-item').forEach(function(i){ i.classList.remove('matched','selected'); i.draggable=true; i.style.display=''; });
+  $$('.dm-bucket-items').forEach(function(b){ b.innerHTML=''; });
+  $$('.dm-bucket').forEach(function(b){ b.classList.remove('over'); });
+  $$('.dm-slot').forEach(function(s){
+    s.classList.remove('filled','over');
+    s.innerHTML = '<span class="dm-target">' + (s.dataset.label||'') + '</span>';
+  });
+  $$('.dm-feedback').forEach(function(f){ f.classList.remove('success'); f.textContent=''; });
+  $$('.diagram-hotspot').forEach(function(h){ h.classList.remove('active'); });
+  $$('.tl-marker').forEach(function(m){ m.classList.remove('active'); });
+  $$('.tl-fill').forEach(function(f){ f.style.width='0%'; });
+}
+
+document.addEventListener('DOMContentLoaded', function(){
+  wireRevealCards();
+  wireBeforeAfter();
+  wireDiagram();
+  wireMicroQuiz();
+  wireSliderExplore();
+  wireTimeline();
+  wireDragMatch();
+  controller = new ModuleController();
+  // persist on any interaction
+  document.addEventListener('click', persistDebounced, true);
+  document.addEventListener('input', persistDebounced, true);
+});
+
+</script>
+</body>
+</html>
